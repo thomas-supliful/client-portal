@@ -1,0 +1,85 @@
+# Task ID: 11
+# Title: Implement Linear task synchronization system
+# Status: pending
+# Dependencies: 10
+# Priority: high
+# Description: Build comprehensive one-way sync system for Linear tasks with webhook support and error handling
+# Details:
+Create tasks table with linear_issue_id (unique), title, description, status, due_date, priority, assignee_name, labels (JSON), linear_url. Implement sync service: initial sync (all issues with pagination), incremental sync (webhook-triggered), manual sync button, scheduled fallback (15min). Handle Linear status mapping to portal statuses. Store labels as JSON array with names/colors. Create linear_sync_log table for tracking. Implement retry logic and rate limit handling. NO comments sync (explicitly exclude).
+
+# Test Strategy:
+Test initial sync with pagination for large projects. Verify incremental sync via webhooks. Test manual and scheduled sync triggers. Validate Linear status mapping and label handling. Test sync logging and error handling.
+
+# Subtasks:
+## 1. Design Linear tasks database schema [pending]
+### Dependencies: None
+### Description: Create comprehensive database schema for storing Linear task data including all required fields
+### Details:
+Design tasks table with linear_issue_id (unique), title, description, status, due_date, priority, assignee_name, labels (JSON), linear_url fields. Create linear_sync_log table for tracking sync operations. Define proper indexes, constraints, and relationships. Include timestamps for created_at, updated_at, synced_at.
+
+## 2. Implement Linear API client wrapper [pending]
+### Dependencies: 11.1
+### Description: Create service class for Linear API interactions with authentication and error handling
+### Details:
+Build Linear API client with authentication using API key. Implement methods for fetching issues, handling pagination, and processing webhooks. Include proper error handling, timeout configuration, and response validation. Add rate limiting awareness and retry mechanisms.
+
+## 3. Build Linear status mapping system [pending]
+### Dependencies: 11.1
+### Description: Implement mapping logic between Linear issue statuses and portal task statuses
+### Details:
+Create status mapping configuration that translates Linear workflow states to portal statuses (pending, in_progress, completed, blocked). Support custom mapping per project/team. Handle edge cases for unknown statuses. Include validation and fallback mechanisms.
+
+## 4. Implement initial sync functionality [pending]
+### Dependencies: 11.2, 11.3
+### Description: Build complete initial synchronization process to import all existing Linear issues
+### Details:
+Create initial sync process that fetches all Linear issues with pagination support. Handle large datasets efficiently with batching. Implement progress tracking and resumable sync. Include data validation and transformation before database insertion. Add sync statistics and reporting.
+
+## 5. Create webhook endpoint for incremental sync [pending]
+### Dependencies: 11.2, 11.3
+### Description: Build webhook handler for real-time Linear issue updates
+### Details:
+Implement webhook endpoint to receive Linear issue events. Parse webhook payloads and extract relevant changes. Queue webhook events for processing to handle burst traffic. Include webhook signature verification and security measures. Add event deduplication logic.
+
+## 6. Build incremental sync processor [pending]
+### Dependencies: 11.5
+### Description: Implement processing logic for webhook-triggered incremental updates
+### Details:
+Process queued webhook events to update existing tasks or create new ones. Handle different event types (created, updated, deleted). Implement conflict resolution for concurrent updates. Add change detection to avoid unnecessary updates. Include sync result logging and metrics.
+
+## 7. Implement manual sync functionality [pending]
+### Dependencies: 11.4, 11.6
+### Description: Create manual sync button and process for on-demand synchronization
+### Details:
+Build manual sync interface with progress indicators and real-time status updates. Implement sync scope selection (all projects vs specific project). Add sync preview showing what will be updated/created. Include sync validation and dry-run capabilities.
+
+## 8. Create scheduled sync mechanism [pending]
+### Dependencies: 11.4, 11.6
+### Description: Implement automated background sync process with configurable intervals
+### Details:
+Build scheduled sync using cron jobs or task queue system (15-minute default interval). Implement smart sync that detects and processes only recent changes. Add sync health monitoring and alerting. Include configurable sync intervals and enable/disable controls.
+
+## 9. Implement label and metadata handling [pending]
+### Dependencies: 11.2
+### Description: Build system for syncing Linear labels and metadata with proper JSON storage
+### Details:
+Implement label synchronization storing names and colors in JSON format. Handle label hierarchy and categorization. Sync Linear custom fields and metadata. Include label search and filtering capabilities. Add label usage analytics and cleanup routines.
+
+## 10. Build comprehensive sync logging system [pending]
+### Dependencies: 11.1
+### Description: Create detailed logging and monitoring for all sync operations
+### Details:
+Implement comprehensive sync logging in linear_sync_log table tracking all operations, errors, and performance metrics. Include sync duration, records processed, errors encountered, and recovery actions. Build log retention policies and analytics dashboard for sync health monitoring.
+
+## 11. Implement error handling and retry logic [pending]
+### Dependencies: 11.2
+### Description: Build robust error handling with exponential backoff and retry mechanisms
+### Details:
+Implement comprehensive error handling for API failures, network issues, and data validation errors. Build retry logic with exponential backoff and maximum retry limits. Add circuit breaker pattern for sustained failures. Include error categorization and alerting for critical issues.
+
+## 12. Implement rate limiting and performance optimization [pending]
+### Dependencies: 11.2, 11.4
+### Description: Add rate limiting awareness and optimize sync performance for large datasets
+### Details:
+Implement Linear API rate limit awareness and adaptive throttling. Optimize database queries and bulk operations for large datasets. Add caching mechanisms for frequently accessed data. Include performance monitoring and optimization recommendations. Implement connection pooling and resource management.
+

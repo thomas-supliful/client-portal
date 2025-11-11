@@ -1,0 +1,49 @@
+# Task ID: 18
+# Title: Implement client portal dashboard
+# Status: pending
+# Dependencies: 17
+# Priority: high
+# Description: Build client dashboard with project overview, recent activity, and key metrics in client timezone
+# Details:
+Create client dashboard showing: welcome message with client name, active projects overview with progress bars, recent updates feed, upcoming due dates, document counts, last login tracking. Display all dates/times in client's timezone using Luxon. Implement responsive card layout for statistics. Show project status badges and completion percentages. Include quick navigation to projects and recent documents.
+
+# Test Strategy:
+Test dashboard data accuracy for client context. Verify timezone display in client's local timezone. Test responsive layout across devices. Validate project progress calculations and recent activity feeds.
+
+# Subtasks:
+## 1. Create dashboard layout and structure [pending]
+### Dependencies: None
+### Description: Set up the main dashboard page component with responsive card layout structure and basic routing
+### Details:
+Create dashboard page component with responsive CSS Grid/Flexbox layout. Implement card containers for different metrics sections: welcome, projects overview, recent activity, upcoming dates. Set up proper routing and navigation integration. Use mobile-first responsive design approach with breakpoints for tablet and desktop views.
+
+## 2. Implement client-specific data aggregation [pending]
+### Dependencies: 18.1
+### Description: Build data fetching functions to aggregate client-specific metrics including project counts, document counts, and last login tracking
+### Details:
+Create database queries and API endpoints to fetch client-specific data: total projects count, active projects count, document counts by project, last login timestamp, upcoming due dates. Implement data aggregation functions that calculate statistics based on client context. Ensure proper error handling and loading states.
+
+## 3. Build project progress calculation system [pending]
+### Dependencies: 18.2
+### Description: Implement logic to calculate and display project completion percentages with status badges and progress bars
+### Details:
+Create functions to calculate project completion based on status, dates, and milestones. Implement progress bar components with visual indicators. Design status badge system with appropriate colors and labels. Calculate overall portfolio progress and individual project percentages. Handle edge cases for projects without clear completion metrics.
+
+## 4. Create recent activity feed component [pending]
+### Dependencies: 18.2
+### Description: Build component to display recent project updates, document uploads, and system activities in chronological order
+### Details:
+Create activity feed component that displays recent activities: project status changes, document uploads, notes additions. Implement proper sorting by timestamp, activity type filtering, and pagination for large activity lists. Design activity items with icons, descriptions, and timestamps. Include links to related projects or documents.
+
+## 5. Implement timezone-aware date displays [pending]
+### Dependencies: 18.3, 18.4
+### Description: Integrate Luxon library to display all dates and times in the client's configured timezone
+### Details:
+Install and configure Luxon for timezone handling. Create utility functions to convert UTC timestamps to client timezone. Update all date displays (last login, due dates, activity timestamps, project dates) to show in client's local timezone. Implement timezone detection or allow timezone configuration in client settings. Format dates consistently across the dashboard.
+
+## 6. Integrate navigation and polish dashboard [pending]
+### Dependencies: 18.5
+### Description: Add quick navigation links, finalize styling, and optimize dashboard performance with loading states
+### Details:
+Implement quick navigation buttons to projects list, recent documents, and settings. Add loading states and skeleton screens for data fetching. Optimize dashboard performance with proper data caching and efficient re-rendering. Polish visual design with consistent spacing, typography, and color scheme. Add hover states and animations for interactive elements.
+

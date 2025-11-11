@@ -1,0 +1,49 @@
+# Task ID: 6
+# Title: Implement private client notes system
+# Status: pending
+# Dependencies: 5
+# Priority: medium
+# Description: Build admin-only note system with rich text editing, project assignment, and pinning functionality
+# Details:
+Create client_notes table with client_id, project_id (nullable), admin_id, content, is_pinned, created_at, updated_at. Implement simplified rich text editor (bold, italic, lists, links - no images/videos). Build note management UI: add, edit, delete with confirmation dialogs. Implement pinning functionality (pinned notes appear first). Add project assignment dropdown. Include admin name/avatar and timestamps in display.
+
+# Test Strategy:
+Test note CRUD operations. Verify rich text editor functionality. Test pinning and project assignment features. Validate admin attribution and timestamp display.
+
+# Subtasks:
+## 1. Create client_notes database table with proper schema [pending]
+### Dependencies: None
+### Description: Design and implement the database table for storing client notes with all required fields and relationships
+### Details:
+Create client_notes table with columns: id (primary key), client_id (foreign key to clients), project_id (nullable foreign key to projects), admin_id (foreign key to admins), content (text field for rich text), is_pinned (boolean default false), created_at, updated_at. Add proper indexes on client_id, project_id, and is_pinned for query optimization. Ensure foreign key constraints are properly set up.
+
+## 2. Implement rich text editor component with essential formatting [pending]
+### Dependencies: 6.1
+### Description: Build or integrate a rich text editor with bold, italic, lists, and links functionality
+### Details:
+Implement a simplified rich text editor supporting bold, italic, unordered/ordered lists, and hyperlinks. Use a lightweight library like Quill.js or TinyMCE with custom configuration to disable image/video uploads. Create proper sanitization for HTML content to prevent XSS attacks. Ensure the editor is responsive and works well on both desktop and mobile devices.
+
+## 3. Build note CRUD operations with validation and error handling [pending]
+### Dependencies: 6.2
+### Description: Implement create, read, update, and delete operations for client notes with proper validation
+### Details:
+Create API endpoints and service methods for note operations: create note with content validation (minimum length, maximum length), read notes with filtering by client/project, update note content and project assignment, soft delete with confirmation. Implement proper error handling, input validation, and admin permission checks. Ensure only admins can perform these operations.
+
+## 4. Implement note pinning functionality with proper sorting [pending]
+### Dependencies: 6.3
+### Description: Add ability to pin/unpin notes and ensure pinned notes appear first in listings
+### Details:
+Implement toggle pinning functionality that updates the is_pinned field. Modify note retrieval queries to sort by is_pinned DESC, then created_at DESC to show pinned notes first. Add visual indicators in the UI for pinned notes (pin icon). Implement bulk pinning/unpinning operations for admin efficiency.
+
+## 5. Build project assignment dropdown and filtering system [pending]
+### Dependencies: 6.4
+### Description: Implement project selection for notes and filtering capabilities by project
+### Details:
+Create project assignment dropdown that shows all projects for the current client. Allow notes to be assigned to specific projects or remain at client level (project_id null). Implement filtering system to view notes by project or show all notes. Add project name display in note listings and ensure proper relationship handling when projects are deleted.
+
+## 6. Create note management UI with admin attribution and timestamps [pending]
+### Dependencies: 6.5
+### Description: Build complete user interface for note management including admin details and time display
+### Details:
+Create note management interface showing admin name/avatar, creation and update timestamps, note content with rich text display, project assignment, and pinned status. Implement add/edit/delete modals with confirmation dialogs. Display notes in card format with proper spacing and responsive design. Include search functionality and pagination for large note lists. Show 'edited' indicator when notes are modified.
+

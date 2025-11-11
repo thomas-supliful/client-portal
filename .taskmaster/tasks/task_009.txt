@@ -1,0 +1,11 @@
+# Task ID: 9
+# Title: Configure Linear API integration with encrypted storage
+# Status: pending
+# Dependencies: 8
+# Priority: high
+# Description: Set up Linear integration with API key encryption, team selection, and webhook configuration
+# Details:
+Install Linear SDK. Create Linear configuration UI: API key input (password field), team selection dropdown (fetched after validation). Implement AES-256-GCM encryption for API key storage using Node.js crypto library. Store encrypted key and IV in database, encryption key in environment variable. Build API key validation via test Linear API calls. Generate webhook secret and display webhook URL for manual setup. Create connection testing functionality.
+
+# Test Strategy:
+Test Linear API key validation and encryption/decryption. Verify team fetching after successful authentication. Test webhook secret generation. Validate API key security (never logged or exposed).

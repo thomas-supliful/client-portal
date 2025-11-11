@@ -1,0 +1,43 @@
+# Task ID: 16
+# Title: Create admin dashboard interface
+# Status: pending
+# Dependencies: 13, 15
+# Priority: medium
+# Description: Build main admin dashboard with navigation, statistics, and timezone-aware displays
+# Details:
+Design admin dashboard layout with navigation sidebar, main content area, user profile dropdown. Display key statistics: total clients, active projects, recent activity, sync status. Implement timezone-aware date/time displays using Luxon library. Create responsive navigation with mobile support. Build quick action buttons and recent activity feed. Include Linear integration status indicators and quick sync controls.
+
+# Test Strategy:
+Test dashboard responsiveness across devices. Verify timezone-aware displays with different agency timezones. Test navigation functionality and quick actions. Validate statistics accuracy.
+
+# Subtasks:
+## 1. Design and implement dashboard layout structure [pending]
+### Dependencies: None
+### Description: Create the main dashboard layout with navigation sidebar, header, and content area components
+### Details:
+Build the overall dashboard layout structure including navigation sidebar with menu items, top header with user profile dropdown, main content area for statistics and widgets. Implement proper CSS Grid/Flexbox layout for responsive behavior. Create reusable layout components following existing design patterns.
+
+## 2. Implement dashboard statistics aggregation and display [pending]
+### Dependencies: 16.1
+### Description: Build statistics widgets showing total clients, active projects, recent activity, and sync status
+### Details:
+Create API endpoints to aggregate dashboard statistics from the database. Build dashboard widgets to display key metrics: total clients count, active projects count, recent activity timeline, Linear sync status indicators. Implement real-time updates where appropriate and caching for performance.
+
+## 3. Create timezone-aware date and time components [pending]
+### Dependencies: None
+### Description: Implement Luxon-based timezone handling for all dashboard timestamps and dates
+### Details:
+Integrate Luxon library for timezone management. Create reusable date/time components that display timestamps in the agency's configured timezone. Build timezone selector for user preferences. Implement relative time displays (e.g., '2 hours ago') and absolute timestamps with proper formatting.
+
+## 4. Build responsive navigation with mobile support [pending]
+### Dependencies: 16.1
+### Description: Implement responsive navigation system with mobile-friendly sidebar and menu interactions
+### Details:
+Create responsive navigation that collapses to hamburger menu on mobile devices. Implement smooth animations for sidebar open/close states. Add keyboard navigation support and accessibility features. Build breadcrumb navigation for deeper pages and active state indicators for current page.
+
+## 5. Implement quick actions and recent activity feed [pending]
+### Dependencies: 16.2, 16.3
+### Description: Build quick action buttons and real-time activity feed with Linear integration status
+### Details:
+Create quick action buttons for common tasks: add new client, sync Linear data, view reports. Build recent activity feed showing latest client actions, document uploads, Linear sync events. Include Linear integration status indicators and quick sync controls. Implement activity filtering and pagination.
+

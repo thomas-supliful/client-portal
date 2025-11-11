@@ -1,0 +1,55 @@
+# Task ID: 5
+# Title: Create client management CRUD operations
+# Status: pending
+# Dependencies: 4
+# Priority: high
+# Description: Build complete client management system with create, read, update, archive operations and unique portal URLs
+# Details:
+Implement client creation form with validation: full name (required), email (unique, format validation), company name, phone, timezone (IANA dropdown), portal subdomain (auto-generated, editable, immutable after creation). Build client list with filtering (Active/Archived), sorting, pagination (10/25/50 per page). Create client detail view with statistics, contact info, portal URL. Implement edit functionality (subdomain non-editable). Add soft delete (archive) with confirmation dialog.
+
+# Test Strategy:
+Test client CRUD operations with edge cases. Verify subdomain uniqueness and immutability. Test email format validation. Validate timezone handling and portal URL generation.
+
+# Subtasks:
+## 1. Create client data model and database schema [pending]
+### Dependencies: None
+### Description: Design and implement the client table structure with all required fields including validation constraints and indexes
+### Details:
+Create client table with fields: id (primary key), full_name (required), email (unique, indexed), company_name, phone, timezone (IANA format), portal_subdomain (unique, indexed), is_archived (boolean, default false), created_at, updated_at. Add database constraints for email uniqueness and subdomain uniqueness. Create indexes for performance on email, subdomain, and is_archived fields.
+
+## 2. Build client creation form with validation [pending]
+### Dependencies: 5.1
+### Description: Implement client creation form with comprehensive field validation and auto-generation of portal subdomain
+### Details:
+Create client creation form with fields: full name (required validation), email (format and uniqueness validation), company name (optional), phone (optional), timezone (IANA dropdown with search), portal subdomain (auto-generated from company/name, editable before save). Implement real-time validation feedback, subdomain availability checking, and form submission handling with error states.
+
+## 3. Implement client listing with filtering and pagination [pending]
+### Dependencies: 5.1
+### Description: Build client list view with Active/Archived filtering, sorting options, and configurable pagination
+### Details:
+Create client list component with filtering by status (Active/Archived), sorting by name/email/created date, pagination with 10/25/50 per page options. Include search functionality across name, email, and company fields. Display client summary cards with key information and quick action buttons. Implement responsive design for mobile and desktop views.
+
+## 4. Create client detail view with statistics [pending]
+### Dependencies: 5.1
+### Description: Build comprehensive client detail page displaying contact information, portal URL, and relevant statistics
+### Details:
+Create client detail view showing full contact information, generated portal URL with copy functionality, client creation date, last activity timestamps. Display relevant statistics like number of projects, document access counts, recent portal activity. Include navigation back to list and quick access to edit functionality.
+
+## 5. Implement client edit functionality with business rules [pending]
+### Dependencies: 5.2, 5.4
+### Description: Build client edit form with subdomain immutability rule and comprehensive field validation
+### Details:
+Create client edit form using similar validation as creation form but with subdomain field disabled after creation. Implement business rule enforcement preventing subdomain changes. Allow editing of all other fields with same validation rules. Include clear messaging about subdomain immutability and form submission handling with optimistic updates.
+
+## 6. Add soft delete functionality with confirmation [pending]
+### Dependencies: 5.3, 5.4
+### Description: Implement client archiving system with confirmation dialogs and restore capability
+### Details:
+Create soft delete system setting is_archived flag instead of hard deletion. Implement confirmation dialog with clear messaging about archiving consequences. Add restore functionality for archived clients. Update list filtering to properly handle archived status. Include audit trail for archive/restore actions with timestamps and admin user tracking.
+
+## 7. Create comprehensive CRUD testing and subdomain validation [pending]
+### Dependencies: 5.2, 5.3, 5.5, 5.6
+### Description: Implement complete testing suite covering all client management operations and edge cases
+### Details:
+Create unit tests for all CRUD operations, integration tests for form validation and business rules, end-to-end tests for complete user workflows. Test subdomain generation uniqueness, email validation edge cases, timezone handling, pagination edge cases, and concurrent access scenarios. Include performance testing for large client datasets and security testing for input validation.
+

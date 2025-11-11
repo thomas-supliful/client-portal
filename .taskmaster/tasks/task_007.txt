@@ -1,0 +1,55 @@
+# Task ID: 7
+# Title: Build comprehensive activity logging system
+# Status: pending
+# Dependencies: 5, 6
+# Priority: medium
+# Description: Implement automatic logging of all admin actions with permanent retention and export functionality
+# Details:
+Create activity_log table with admin_id, action, entity_type, entity_id, description, metadata (JSON), created_at. Log all CRUD operations: client/project/document/update/note creation/updates/deletion, failed actions, Linear sync operations. Build activity log viewer with filtering (date range, action type, entity type), pagination, and CSV export. Ensure logs are never deleted (permanent retention) even when entities are archived/deleted.
+
+# Test Strategy:
+Test automatic logging on all admin actions. Verify log persistence after entity deletion. Test filtering, pagination, and CSV export functionality. Validate log data integrity and searchability.
+
+# Subtasks:
+## 1. Design and create activity_log database table [pending]
+### Dependencies: None
+### Description: Create the core database table structure for storing all admin activity logs with proper indexing and constraints
+### Details:
+Create activity_log table with columns: id (primary key), admin_id (foreign key), action (varchar), entity_type (varchar), entity_id (integer), description (text), metadata (JSON), created_at (timestamp). Add proper indexes on admin_id, entity_type, entity_id, and created_at for query performance. Ensure created_at has default current timestamp and proper timezone handling.
+
+## 2. Implement automatic logging middleware [pending]
+### Dependencies: 7.1
+### Description: Create middleware or hooks to automatically capture and log all admin CRUD operations across the application
+### Details:
+Implement logging middleware that intercepts all admin actions including client/project/document/update/note creation, updates, and deletions. Capture failed actions with error details. Include Linear sync operations logging. Store relevant context in metadata JSON field including request details, user agent, and timestamps.
+
+## 3. Build activity log data access layer [pending]
+### Dependencies: 7.1
+### Description: Create service layer for querying and managing activity logs with filtering and pagination capabilities
+### Details:
+Implement ActivityLogService with methods for querying logs by date range, action type, entity type, and admin. Include pagination support for large datasets. Create efficient query methods using proper database indexes. Implement log creation methods for manual logging when needed.
+
+## 4. Create activity log viewer interface [pending]
+### Dependencies: 7.2, 7.3
+### Description: Build admin interface for viewing activity logs with advanced filtering, search, and pagination controls
+### Details:
+Create activity log page with table view showing admin name, action, entity type/ID, description, and timestamp. Implement filters for date range picker, action type dropdown, entity type filter, and admin selection. Add search functionality for descriptions and metadata. Include pagination controls and sorting options.
+
+## 5. Implement CSV export functionality [pending]
+### Dependencies: 7.4
+### Description: Add CSV export feature for activity logs with filtered results and proper formatting
+### Details:
+Create CSV export endpoint that respects current filter settings. Include all relevant columns: timestamp, admin name, action, entity type, entity ID, description, and formatted metadata. Handle large datasets with streaming or chunked export. Add proper filename with timestamp and filter criteria.
+
+## 6. Implement permanent retention policies [pending]
+### Dependencies: 7.2
+### Description: Ensure activity logs are never deleted even when related entities are archived or deleted
+### Details:
+Implement soft delete patterns for related entities to preserve log integrity. Create database constraints preventing log deletion. Implement archival strategies for old logs without deletion. Add cascade protection to prevent accidental log removal when entities are deleted.
+
+## 7. Optimize performance for large datasets [pending]
+### Dependencies: 7.3, 7.4
+### Description: Implement performance optimizations for activity log queries and storage to handle large volumes efficiently
+### Details:
+Implement database partitioning by date for activity_log table. Add composite indexes for common query patterns. Implement query result caching for frequent filter combinations. Add pagination limits and virtual scrolling for large result sets. Monitor and optimize slow queries.
+

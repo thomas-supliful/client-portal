@@ -1,0 +1,61 @@
+# Task ID: 12
+# Title: Build Linear webhook endpoint
+# Status: pending
+# Dependencies: 11
+# Priority: high
+# Description: Create webhook receiver for real-time Linear updates with signature verification and event processing
+# Details:
+Implement POST /api/webhooks/linear endpoint. Add Linear-Signature verification using webhook secret. Parse webhook payloads for issue created/updated/archived and project archived events. Trigger single-issue sync for issue events. Handle project archive events (auto-archive portal projects). Create sync log entries for webhook operations. Implement proper error handling (log errors but return 200 OK to prevent Linear retries).
+
+# Test Strategy:
+Test webhook signature verification. Verify processing of all Linear webhook event types. Test error handling and logging. Validate that failed syncs don't block webhook acknowledgment.
+
+# Subtasks:
+## 1. Create webhook endpoint and routing [pending]
+### Dependencies: None
+### Description: Set up POST /api/webhooks/linear endpoint with Express router configuration and basic request handling
+### Details:
+Create new webhook router file, define POST route for /api/webhooks/linear, set up Express middleware for JSON parsing, implement basic endpoint structure with request/response handling, add route to main app configuration
+
+## 2. Implement Linear signature verification [pending]
+### Dependencies: 12.1
+### Description: Add webhook signature verification using Linear-Signature header and webhook secret for security
+### Details:
+Implement HMAC SHA-256 signature verification using webhook secret from environment, parse Linear-Signature header, create signature validation middleware, handle signature mismatch with 401 response, add timing-safe comparison for security
+
+## 3. Build webhook payload parser and validator [pending]
+### Dependencies: 12.2
+### Description: Parse and validate incoming Linear webhook payloads to extract event type and data
+### Details:
+Create payload validation schema for Linear webhook structure, parse event type from webhook data, validate required fields for each event type, implement payload sanitization, handle malformed payloads with appropriate error responses
+
+## 4. Implement issue event handling logic [pending]
+### Dependencies: 12.3
+### Description: Handle Linear issue created, updated, and archived events with appropriate processing logic
+### Details:
+Create event handlers for issue.create, issue.update, and issue.remove events, extract issue data from webhook payload, validate issue belongs to mapped project, prepare data for sync system integration, implement event-specific logic for each type
+
+## 5. Implement project archive event handling [pending]
+### Dependencies: 12.3
+### Description: Handle Linear project archived events to auto-archive corresponding portal projects
+### Details:
+Create handler for project.remove events, identify corresponding portal project from Linear project ID, implement auto-archive logic for portal projects, update project status and related tasks, log project archive operations
+
+## 6. Build sync triggering integration [pending]
+### Dependencies: 12.4, 12.5
+### Description: Integrate webhook events with existing sync system to trigger single-issue synchronization
+### Details:
+Connect webhook handlers to Linear sync service, implement single-issue sync triggering for issue events, handle sync queue management, pass issue ID and event type to sync system, implement async processing to avoid webhook timeouts
+
+## 7. Implement error handling and logging [pending]
+### Dependencies: 12.6
+### Description: Add comprehensive error handling with proper HTTP responses and logging for webhook operations
+### Details:
+Implement try-catch blocks for all webhook operations, log errors without exposing sensitive data, always return 200 OK to prevent Linear retries, create detailed sync log entries for webhook operations, add monitoring for webhook failures
+
+## 8. Create comprehensive webhook testing suite [pending]
+### Dependencies: 12.7
+### Description: Build complete test suite covering all webhook functionality including security and error scenarios
+### Details:
+Create unit tests for signature verification, integration tests for event processing, mock Linear webhook payloads for all event types, test error handling scenarios, performance tests for webhook processing speed, security tests for signature validation
+

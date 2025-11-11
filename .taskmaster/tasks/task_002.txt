@@ -1,0 +1,61 @@
+# Task ID: 2
+# Title: Configure database schema with Prisma
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Design and implement complete database schema for all entities including clients, projects, documents, Linear integration, and authentication
+# Details:
+Create Prisma schema with tables: admins (Google OAuth), clients (magic link auth), projects (Linear mapping), documents (Vercel Blob), updates, client_notes (private), tasks (Linear sync), activity_log, auth_tokens (magic links), linear_sync_log. Include all fields from PRD: timezones (IANA format), encrypted Linear API keys, unique constraints (linear_project_id, subdomain). Set up row-level security patterns. Configure database connection (Supabase recommended).
+
+# Test Strategy:
+Generate Prisma client successfully. Run migrations without errors. Verify all relationships and constraints work. Test database connection and queries.
+
+# Subtasks:
+## 1. Design authentication tables schema (admins, clients, auth_tokens) [pending]
+### Dependencies: None
+### Description: Create Prisma schema for authentication-related tables including admins table for Google OAuth, clients table for magic link auth, and auth_tokens table for token management
+### Details:
+Define admins table with Google OAuth fields (id, email, name, google_id, created_at, updated_at). Create clients table with magic link auth fields (id, email, name, subdomain, timezone, created_at, updated_at, last_login_at). Design auth_tokens table with email, token, token_type, expires_at, used_at, created_at fields. Include proper indexes and constraints.
+
+## 2. Design core business entities schema (projects, documents, updates) [pending]
+### Dependencies: 2.1
+### Description: Create Prisma schema for main business logic tables including projects with Linear mapping, documents with Vercel Blob integration, and client updates
+### Details:
+Define projects table with Linear integration fields (id, name, description, client_id, linear_project_id, linear_team_id, created_at, updated_at). Create documents table for Vercel Blob storage (id, name, blob_url, file_type, file_size, project_id, uploaded_by, created_at). Design updates table (id, title, content, project_id, created_by, created_at, updated_at). Add unique constraints for linear_project_id and subdomain.
+
+## 3. Design Linear integration tables (tasks, linear_sync_log) [pending]
+### Dependencies: 2.2
+### Description: Create Prisma schema for Linear synchronization including tasks table and sync logging for webhook processing
+### Details:
+Define tasks table with Linear sync fields (id, title, description, status, priority, assignee, linear_task_id, project_id, created_at, updated_at, synced_at). Create linear_sync_log table for tracking synchronization (id, sync_type, linear_data, status, error_message, processed_at). Include encrypted Linear API key storage fields in projects table with proper encryption patterns.
+
+## 4. Design audit and logging tables (activity_log, client_notes) [pending]
+### Dependencies: 2.3
+### Description: Create Prisma schema for audit trail and private client notes with proper access control patterns
+### Details:
+Define activity_log table for audit trail (id, user_type, user_id, action, resource_type, resource_id, details, ip_address, user_agent, created_at). Create client_notes table for private admin notes (id, client_id, content, created_by, created_at, updated_at). Include proper indexing for performance and data retention policies.
+
+## 5. Configure database relationships and foreign keys [pending]
+### Dependencies: 2.4
+### Description: Set up all table relationships, foreign key constraints, and referential integrity rules across the schema
+### Details:
+Define one-to-many relationships: clients -> projects, projects -> documents/updates/tasks, admins -> activity_log. Set up many-to-one relationships with proper cascading rules. Configure foreign key constraints with ON DELETE and ON UPDATE rules. Ensure referential integrity across all tables with proper constraint naming.
+
+## 6. Implement row-level security patterns and constraints [pending]
+### Dependencies: 2.5
+### Description: Configure database-level security policies and validation constraints for data protection
+### Details:
+Design row-level security patterns for client data isolation using client_id. Implement validation constraints for IANA timezone format, email formats, and subdomain patterns. Add check constraints for enum fields (status, priority, token_type). Configure database-level security policies for multi-tenant data access.
+
+## 7. Configure Supabase database connection and environment setup [pending]
+### Dependencies: 2.6
+### Description: Set up database connection configuration with Supabase including connection pooling and environment variables
+### Details:
+Configure Prisma database connection URL for Supabase PostgreSQL. Set up connection pooling with pgBouncer. Configure environment variables for database credentials (DATABASE_URL, DIRECT_URL). Set up SSL connection requirements and connection timeout settings. Configure database migration environment settings.
+
+## 8. Generate and test Prisma client with migrations [pending]
+### Dependencies: 2.7
+### Description: Generate Prisma client, run initial migrations, and validate complete schema functionality
+### Details:
+Generate Prisma client and verify all models are properly typed. Create and run initial database migration. Test all relationships and constraints work in practice. Validate schema against sample data insertion and querying. Ensure migration rollback functionality works correctly. Document migration process and troubleshooting steps.
+

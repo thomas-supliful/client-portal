@@ -1,0 +1,213 @@
+{
+	"meta": {
+		"generatedAt": "2025-11-11T00:08:20.583Z",
+		"tasksAnalyzed": 25,
+		"totalTasks": 25,
+		"analysisCount": 25,
+		"thresholdScore": 5,
+		"projectName": "Taskmaster",
+		"usedResearch": true
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 1,
+			"taskTitle": "Setup development environment and project structure",
+			"complexityScore": 3,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Break down the project initialization into distinct setup phases: Next.js project creation, dependency installation and configuration, development tools setup (ESLint/Prettier), folder structure creation, and environment variables configuration.",
+			"reasoning": "This is a standard project setup task with well-documented tools and established patterns. While it involves multiple tools (Next.js, TypeScript, Tailwind, shadcn/ui), each has clear installation procedures and the task is mostly configuration-based."
+		},
+		{
+			"taskId": 2,
+			"taskTitle": "Configure database schema with Prisma",
+			"complexityScore": 7,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Divide schema design into logical entity groups: authentication tables (admins, clients, auth_tokens), core business entities (projects, documents, updates), Linear integration tables (tasks, linear_sync_log), and audit/logging tables (activity_log, client_notes). Include relationship setup and constraint validation.",
+			"reasoning": "High complexity due to extensive schema with multiple interconnected entities, complex relationships, encryption requirements for Linear API keys, and the need for row-level security patterns. Requires careful design for data integrity and security."
+		},
+		{
+			"taskId": 3,
+			"taskTitle": "Implement Google OAuth authentication for admin",
+			"complexityScore": 5,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Structure authentication implementation: NextAuth.js configuration with Google provider, admin allowlist implementation, middleware setup for route protection, session management with sliding expiry, admin profile database operations, and logout functionality.",
+			"reasoning": "Moderate complexity as NextAuth.js simplifies OAuth implementation, but requires proper session management, middleware configuration, and database integration. Security considerations add complexity."
+		},
+		{
+			"taskId": 4,
+			"taskTitle": "Build magic link authentication system for clients",
+			"complexityScore": 8,
+			"recommendedSubtasks": 9,
+			"expansionPrompt": "Break down magic link system: secure token generation and storage, email delivery integration with Resend, token validation endpoints with security measures, session management with sliding expiry, error handling for various scenarios, and comprehensive security testing.",
+			"reasoning": "High complexity due to security requirements, cryptographic token generation, email delivery integration, session management, and the need for robust error handling. Custom authentication systems require careful security considerations."
+		},
+		{
+			"taskId": 5,
+			"taskTitle": "Create client management CRUD operations",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Structure client management: form creation with validation logic, client listing with filtering and pagination, unique subdomain generation and validation, client detail views, edit functionality with business rules, soft delete implementation, and comprehensive testing.",
+			"reasoning": "Moderate-high complexity due to multiple CRUD operations, validation requirements, unique subdomain handling, pagination, filtering, and business logic around subdomain immutability after creation."
+		},
+		{
+			"taskId": 6,
+			"taskTitle": "Implement private client notes system",
+			"complexityScore": 5,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Organize notes system development: rich text editor integration and configuration, note CRUD operations with proper validation, pinning functionality implementation, project assignment features, admin attribution and timestamp handling, and UI/UX optimization.",
+			"reasoning": "Moderate complexity involving rich text editing capabilities, CRUD operations, pinning functionality, and proper data relationships. Rich text editors can be complex to implement and customize properly."
+		},
+		{
+			"taskId": 7,
+			"taskTitle": "Build comprehensive activity logging system",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Structure activity logging: automatic logging middleware/hooks implementation, activity log data model and storage, log viewer interface with advanced filtering, CSV export functionality, permanent retention policies, and performance optimization for large datasets.",
+			"reasoning": "Moderate-high complexity due to the need for comprehensive logging across all admin actions, advanced filtering capabilities, export functionality, and ensuring performance with large datasets. Requires careful integration throughout the application."
+		},
+		{
+			"taskId": 8,
+			"taskTitle": "Implement project management system",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Break down project management: project data model and relationships, CRUD operations with proper validation, status management and transitions, filtering and pagination systems, project statistics and reporting, soft delete with impact analysis, and comprehensive testing.",
+			"reasoning": "Moderate-high complexity involving multiple CRUD operations, status management, relationship handling with clients and Linear projects, and business logic around project archival and impact warnings."
+		},
+		{
+			"taskId": 9,
+			"taskTitle": "Configure Linear API integration with encrypted storage",
+			"complexityScore": 8,
+			"recommendedSubtasks": 9,
+			"expansionPrompt": "Structure Linear integration: Linear SDK installation and setup, API key encryption/decryption implementation with AES-256-GCM, Linear API validation and team fetching, secure configuration UI, webhook secret generation, connection testing functionality, and security validation.",
+			"reasoning": "High complexity due to encryption requirements, external API integration, security considerations for API key storage, webhook configuration, and the need for robust error handling and validation."
+		},
+		{
+			"taskId": 10,
+			"taskTitle": "Build Linear project mapping with 1:1 enforcement",
+			"complexityScore": 7,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Organize project mapping: Linear project fetching and caching, 1:1 relationship enforcement at database level, mapping UI with filtered dropdowns, new vs existing project handling, mapping validation and error handling, initial sync triggering, and comprehensive testing.",
+			"reasoning": "High complexity due to external API integration, complex business logic for 1:1 mapping enforcement, UI state management for filtered dropdowns, and the need for immediate sync triggering with error handling."
+		},
+		{
+			"taskId": 11,
+			"taskTitle": "Implement Linear task synchronization system",
+			"complexityScore": 9,
+			"recommendedSubtasks": 12,
+			"expansionPrompt": "Break down sync system: task data model design, initial sync with pagination handling, incremental webhook-based sync, manual and scheduled sync mechanisms, Linear status mapping logic, label and metadata handling, sync logging and monitoring, error handling and retry logic, rate limiting, and performance optimization.",
+			"reasoning": "Very high complexity involving multiple sync mechanisms, external API integration with pagination, webhook processing, status mapping, error handling, retry logic, and performance considerations for large datasets."
+		},
+		{
+			"taskId": 12,
+			"taskTitle": "Build Linear webhook endpoint",
+			"complexityScore": 7,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Structure webhook implementation: endpoint creation and routing, Linear signature verification, webhook payload parsing and validation, event type handling (issue/project events), sync triggering logic, error handling with proper HTTP responses, logging and monitoring, and comprehensive testing.",
+			"reasoning": "High complexity due to webhook signature verification, event processing logic, integration with sync system, proper error handling to prevent Linear retries, and security considerations."
+		},
+		{
+			"taskId": 13,
+			"taskTitle": "Create Linear sync status dashboard",
+			"complexityScore": 5,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Organize dashboard development: sync status monitoring interface, manual sync controls, mapped projects overview, sync history with filtering, real-time status updates, timezone-aware displays, and error reporting interface.",
+			"reasoning": "Moderate complexity involving dashboard UI development, real-time status updates, data aggregation, filtering capabilities, and timezone handling. Mostly UI-focused with some data integration complexity."
+		},
+		{
+			"taskId": 14,
+			"taskTitle": "Implement document management system",
+			"complexityScore": 7,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Structure document management: file upload validation and processing, Vercel Blob integration, duplicate filename handling, bulk upload processing, document metadata management, file preview functionality, document listing with filtering, and comprehensive security testing.",
+			"reasoning": "High complexity due to file handling, cloud storage integration, validation requirements, bulk processing, preview functionality, and security considerations for file uploads and access."
+		},
+		{
+			"taskId": 15,
+			"taskTitle": "Build updates system with rich text editor",
+			"complexityScore": 7,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Break down updates system: rich text editor integration with media support, update content management, publish/draft workflow, client vs project assignment logic, media upload and embedding, update feed display, content validation and sanitization, and comprehensive testing.",
+			"reasoning": "High complexity due to rich text editing with media support, content management workflows, media upload handling, content sanitization for security, and complex UI requirements."
+		},
+		{
+			"taskId": 16,
+			"taskTitle": "Create admin dashboard interface",
+			"complexityScore": 4,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Organize dashboard development: layout and navigation structure, statistics aggregation and display, timezone-aware components, responsive design implementation, and quick action functionality.",
+			"reasoning": "Moderate complexity primarily focused on UI development, data aggregation, and responsive design. Well-established patterns for dashboard interfaces reduce complexity."
+		},
+		{
+			"taskId": 17,
+			"taskTitle": "Build client portal interface foundation",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Structure portal foundation: subdomain routing implementation, client authentication middleware, portal navigation and layout, timezone detection and handling, session management, responsive design, and error boundary implementation.",
+			"reasoning": "Moderate-high complexity due to subdomain routing, authentication middleware, timezone handling, and the need for a robust foundation for the client portal. Routing and middleware complexity adds to the difficulty."
+		},
+		{
+			"taskId": 18,
+			"taskTitle": "Implement client portal dashboard",
+			"complexityScore": 5,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Break down client dashboard: data aggregation for client-specific metrics, project progress calculations, recent activity feeds, timezone-aware displays, responsive card layouts, and navigation integration.",
+			"reasoning": "Moderate complexity involving client-specific data aggregation, progress calculations, timeline displays, and timezone handling. Primarily UI-focused with some data processing complexity."
+		},
+		{
+			"taskId": 19,
+			"taskTitle": "Build client portal projects and tasks views",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Structure projects and tasks views: project listing with filtering, project detail views, task data integration from Linear sync, progress visualization, status badge implementation, timezone handling, and comprehensive testing.",
+			"reasoning": "Moderate-high complexity due to integration with Linear sync data, filtering and visualization requirements, progress calculations, and timezone handling across multiple views."
+		},
+		{
+			"taskId": 20,
+			"taskTitle": "Implement client portal documents and updates views",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Organize documents and updates views: document browser with filtering, PDF preview implementation, updates feed with rich content display, search functionality, pagination controls, timezone displays, and comprehensive testing.",
+			"reasoning": "Moderate-high complexity due to document preview functionality, rich content display, search implementation, and integration with multiple data sources. PDF preview and search add technical complexity."
+		},
+		{
+			"taskId": 21,
+			"taskTitle": "Implement responsive design and mobile optimization",
+			"complexityScore": 5,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Structure responsive implementation: breakpoint strategy and CSS organization, mobile navigation optimization, touch interaction enhancements, form optimization for mobile, accessibility compliance implementation, and cross-device testing.",
+			"reasoning": "Moderate complexity involving comprehensive responsive design across multiple interfaces, accessibility requirements, touch optimization, and cross-device testing. Well-established patterns but requires thorough implementation."
+		},
+		{
+			"taskId": 22,
+			"taskTitle": "Add loading states, error handling, and user feedback",
+			"complexityScore": 4,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Organize UX enhancements: loading skeleton implementation, toast notification system, error boundary setup, confirmation dialog components, and progress indicator integration throughout the application.",
+			"reasoning": "Moderate complexity focused on UX improvements and error handling. Mostly involves implementing established UI patterns and error handling strategies across the application."
+		},
+		{
+			"taskId": 23,
+			"taskTitle": "Implement performance optimization and caching",
+			"complexityScore": 6,
+			"recommendedSubtasks": 7,
+			"expansionPrompt": "Structure performance optimization: database query analysis and indexing, caching strategy implementation, asset optimization, lazy loading implementation, API optimization with retry logic, CDN configuration, and performance monitoring setup.",
+			"reasoning": "Moderate-high complexity requiring performance analysis, caching strategy implementation, database optimization, and comprehensive testing. Performance optimization often reveals complex interdependencies."
+		},
+		{
+			"taskId": 24,
+			"taskTitle": "Setup deployment and production configuration",
+			"complexityScore": 7,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Organize deployment setup: Vercel configuration and environment variables, production database setup, domain and SSL configuration, webhook endpoint configuration, security headers and policies, monitoring setup, CI/CD pipeline, and comprehensive production testing.",
+			"reasoning": "High complexity due to production environment configuration, security requirements, domain setup, webhook configuration, monitoring implementation, and the need for comprehensive testing in production environment."
+		},
+		{
+			"taskId": 25,
+			"taskTitle": "Create comprehensive testing and documentation",
+			"complexityScore": 8,
+			"recommendedSubtasks": 10,
+			"expansionPrompt": "Structure testing and documentation: unit test suite development, integration test implementation, end-to-end test scenarios, Linear integration testing, security testing and audit, admin user documentation, client user documentation, deployment guides, troubleshooting documentation, and launch preparation.",
+			"reasoning": "High complexity requiring comprehensive testing across multiple integration points, security auditing, documentation creation with screenshots, and preparation of operational procedures. Testing complex integrations like Linear sync adds significant complexity."
+		}
+	]
+}

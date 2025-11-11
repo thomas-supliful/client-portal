@@ -1,0 +1,11 @@
+# Task ID: 24
+# Title: Setup deployment and production configuration
+# Status: pending
+# Dependencies: 23
+# Priority: high
+# Description: Configure production deployment to Vercel with database, environment variables, and domain setup
+# Details:
+Configure Vercel deployment with proper environment variables, database connection (Supabase production), domain configuration for portal.storespark.co. Set up production Linear webhook endpoint configuration. Configure Resend for production email delivery. Implement proper security headers, CORS policies, rate limiting. Set up monitoring and error tracking. Configure automatic deployments from git repository. Test production environment thoroughly.
+
+# Test Strategy:
+Test full deployment pipeline from development to production. Verify all integrations work in production environment. Test domain routing and SSL certificates. Validate webhook functionality and email delivery in production.

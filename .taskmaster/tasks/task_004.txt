@@ -1,0 +1,67 @@
+# Task ID: 4
+# Title: Build magic link authentication system for clients
+# Status: pending
+# Dependencies: 2, 3
+# Priority: high
+# Description: Create secure magic link system for client authentication with email delivery
+# Details:
+Generate cryptographically secure tokens (32 bytes) with expiry and type (login/invite). Create auth_tokens table with email, token, token_type, expires_at, used_at fields. Implement token validation endpoint with single-use enforcement. Set up 24-hour invite links and 1-hour login links. Create 7-day sliding client sessions. Configure Resend API for email delivery. Handle expired/used link scenarios with clear error messages.
+
+# Test Strategy:
+Test magic link generation and email delivery. Verify token validation and single-use enforcement. Test session creation and sliding expiry. Validate security against token reuse and tampering.
+
+# Subtasks:
+## 1. Create auth_tokens database table with proper indexes [pending]
+### Dependencies: None
+### Description: Design and implement the auth_tokens table to store magic link tokens with all required fields and proper indexing for performance
+### Details:
+Create migration for auth_tokens table with columns: id (primary key), email (varchar), token (varchar, unique), token_type (enum: 'login', 'invite'), expires_at (timestamp), used_at (nullable timestamp), created_at (timestamp). Add indexes on token, email, and expires_at columns for query performance. Include foreign key constraints if linking to users table.
+
+## 2. Implement cryptographically secure token generation [pending]
+### Dependencies: None
+### Description: Create utility functions for generating secure 32-byte tokens with proper entropy and URL-safe encoding
+### Details:
+Use Node.js crypto.randomBytes(32) to generate cryptographically secure tokens. Implement URL-safe base64 encoding for tokens. Create utility functions: generateToken(), validateTokenFormat(). Ensure tokens are unpredictable and have sufficient entropy. Add token collision detection and regeneration logic.
+
+## 3. Build magic link generation API endpoint [pending]
+### Dependencies: 4.1, 4.2
+### Description: Create API endpoint to generate magic links for login and invite scenarios with proper validation
+### Details:
+Implement POST /api/auth/magic-link endpoint accepting email and token_type. Validate email format and check existing tokens. Generate new token with appropriate expiry (24h for invites, 1h for login). Store token in database and return success/error response. Include rate limiting to prevent abuse.
+
+## 4. Configure Resend API integration for email delivery [pending]
+### Dependencies: None
+### Description: Set up Resend API configuration and create email templates for magic link delivery
+### Details:
+Configure Resend API key in environment variables. Create email templates for login and invite magic links with branded design. Implement sendMagicLinkEmail() function with error handling and delivery confirmation. Include unsubscribe links and proper email headers. Add email delivery logging for debugging.
+
+## 5. Implement token validation and redemption endpoint [pending]
+### Dependencies: 4.1, 4.2
+### Description: Create secure endpoint to validate and consume magic link tokens with single-use enforcement
+### Details:
+Implement GET/POST /api/auth/verify endpoint accepting token parameter. Validate token exists, not expired, and not used. Mark token as used_at timestamp on successful validation. Return appropriate error messages for expired, used, or invalid tokens. Include timing attack protection.
+
+## 6. Create client session management system [pending]
+### Dependencies: 4.5
+### Description: Implement 7-day sliding session system for authenticated clients with secure cookie handling
+### Details:
+Create client sessions table with session_id, client_id, expires_at, last_activity. Implement session creation on successful magic link validation. Set up 7-day sliding expiry that extends on activity. Use secure HTTP-only cookies for session storage. Include session cleanup job for expired sessions.
+
+## 7. Build comprehensive error handling system [pending]
+### Dependencies: 4.3, 4.5
+### Description: Implement user-friendly error handling for all magic link scenarios with proper logging
+### Details:
+Create error handling for: expired tokens, already used tokens, invalid tokens, email delivery failures, rate limiting exceeded. Implement user-friendly error pages and messages. Add server-side logging for security events and debugging. Include CSRF protection and input validation throughout the flow.
+
+## 8. Create magic link email integration workflow [pending]
+### Dependencies: 4.3, 4.4
+### Description: Build complete workflow connecting token generation with email delivery and tracking
+### Details:
+Integrate magic link generation with email delivery. Create workflow: generate token → store in database → send email → track delivery status. Implement email delivery retries and failure handling. Add email open tracking and click tracking for analytics. Include bounce handling and invalid email detection.
+
+## 9. Implement comprehensive security testing and validation [pending]
+### Dependencies: 4.1, 4.2, 4.3, 4.5, 4.6, 4.7, 4.8
+### Description: Create security test suite covering token security, timing attacks, and authentication flow vulnerabilities
+### Details:
+Test for timing attacks in token validation. Verify token unpredictability and cryptographic strength. Test rate limiting effectiveness. Validate session hijacking protection. Test CSRF protection. Verify secure cookie settings. Include penetration testing for common authentication vulnerabilities like token reuse, brute force, and session fixation.
+

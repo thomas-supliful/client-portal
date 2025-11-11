@@ -1,0 +1,55 @@
+# Task ID: 19
+# Title: Build client portal projects and tasks views
+# Status: pending
+# Dependencies: 11, 18
+# Priority: high
+# Description: Create client-facing project list and task detail views with Linear task data
+# Details:
+Implement client projects list: show only active/completed projects (hide archived), display project titles, status badges, progress bars, start/end dates in client timezone. Build project detail view: project information, task list from Linear sync, progress visualization, associated documents and updates. Create task list with filtering by status, labels as badges, due dates in client timezone. NO task comments (Linear comments not synced). Include project timeline and completion status.
+
+# Test Strategy:
+Test project visibility rules (archived projects hidden). Verify task data from Linear sync. Test filtering and timezone displays. Validate progress calculations and status badges.
+
+# Subtasks:
+## 1. Create project listing page with filtering and display [pending]
+### Dependencies: None
+### Description: Build the main projects list view showing only active/completed projects with status filtering, progress bars, and client timezone dates
+### Details:
+Implement projects list component with filtering to hide archived projects. Display project titles, status badges (Active/Completed), progress bars showing completion percentage, start/end dates formatted in client timezone using Luxon. Add responsive card/table layout with proper loading states and empty states when no projects exist.
+
+## 2. Build project detail view with information display [pending]
+### Dependencies: 19.1
+### Description: Create detailed project view showing comprehensive project information, metadata, and navigation structure
+### Details:
+Implement project detail page component displaying project title, description, status, start/end dates, client information, and project metadata. Include breadcrumb navigation and back to projects link. Show project timeline with key milestones and completion status indicators.
+
+## 3. Integrate Linear task data into project views [pending]
+### Dependencies: 19.2
+### Description: Connect Linear sync data to display tasks within project context with proper data mapping
+### Details:
+Integrate with existing Linear sync system to fetch and display task data for each project. Map Linear task statuses to client-friendly status labels. Ensure task data is properly filtered and associated with correct projects. Handle cases where Linear sync may be unavailable or delayed.
+
+## 4. Create task list component with filtering capabilities [pending]
+### Dependencies: 19.3
+### Description: Build task listing component with status filtering, label badges, and due date display in client timezone
+### Details:
+Implement task list component displaying tasks from Linear sync data. Add filtering by task status (To Do, In Progress, Done, etc.). Show task labels as colored badges, due dates formatted in client timezone, and task priorities. Include sorting options by due date, status, and creation date.
+
+## 5. Implement progress visualization and status badges [pending]
+### Dependencies: 19.4
+### Description: Build visual progress indicators and status badge components for projects and tasks
+### Details:
+Create reusable progress bar component with percentage display and color coding based on project status. Implement status badge component with consistent styling for different states (Active, Completed, In Progress, etc.). Add progress calculations based on task completion rates and project milestones.
+
+## 6. Handle timezone display and formatting throughout views [pending]
+### Dependencies: 19.5
+### Description: Implement consistent timezone handling for all dates and times displayed in projects and tasks views
+### Details:
+Use Luxon library to format all dates and times in client's configured timezone. Implement timezone-aware date formatting functions for start dates, end dates, due dates, and creation timestamps. Ensure consistent date format across all project and task views.
+
+## 7. Add project timeline and completion tracking [pending]
+### Dependencies: 19.6
+### Description: Create project timeline visualization showing key milestones and overall completion status tracking
+### Details:
+Implement project timeline component showing project start, key milestones, current progress, and completion dates. Add completion percentage tracking based on task completion rates. Include visual indicators for project phases and important deadlines. Integrate with existing project data to show accurate progress.
+

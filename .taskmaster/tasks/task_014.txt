@@ -1,0 +1,61 @@
+# Task ID: 14
+# Title: Implement document management system
+# Status: pending
+# Dependencies: 8
+# Priority: high
+# Description: Build document upload, storage, and management system with Vercel Blob integration
+# Details:
+Create documents table with client_id, project_id (nullable), title, document_type, file_url, file_size, mime_type, uploaded_by. Implement single file upload: type validation (whitelist), 50MB size limit, duplicate filename detection with resolution options (keep both/replace). Build bulk upload (max 10 files) with sequential processing. Integrate Vercel Blob for storage with file compression. Create document list views with filtering, pagination, preview functionality (PDF native viewer).
+
+# Test Strategy:
+Test file upload validation and size limits. Verify duplicate filename handling. Test bulk upload with mixed file types. Validate Vercel Blob integration and file accessibility.
+
+# Subtasks:
+## 1. Create documents database table and schema [pending]
+### Dependencies: None
+### Description: Design and implement the documents table with all required fields for document metadata storage
+### Details:
+Create documents table with fields: id (primary key), client_id (foreign key), project_id (nullable foreign key), title, document_type, file_url, file_size, mime_type, uploaded_by (admin_id), created_at, updated_at. Add proper indexes and foreign key constraints. Include database migration script.
+
+## 2. Implement file upload validation system [pending]
+### Dependencies: 14.1
+### Description: Build comprehensive file validation including type checking, size limits, and security scanning
+### Details:
+Create file validation middleware with whitelist for allowed file types (PDF, DOC, DOCX, XLS, XLSX, JPG, PNG). Implement 50MB size limit validation. Add MIME type verification and file signature checking for security. Include malicious file detection and sanitization.
+
+## 3. Integrate Vercel Blob storage service [pending]
+### Dependencies: 14.2
+### Description: Set up Vercel Blob integration for secure cloud file storage with compression
+### Details:
+Configure Vercel Blob client with authentication. Implement file upload to Blob storage with automatic compression for supported formats. Create utility functions for file URL generation, deletion, and metadata retrieval. Handle upload errors and retry logic.
+
+## 4. Build duplicate filename detection and resolution [pending]
+### Dependencies: 14.3
+### Description: Implement system to detect duplicate filenames and provide resolution options
+### Details:
+Create duplicate detection logic that checks existing filenames within client/project scope. Implement resolution options: keep both (auto-rename with suffix), replace existing file (with confirmation), or cancel upload. Store original filename separately from storage filename.
+
+## 5. Implement single file upload functionality [pending]
+### Dependencies: 14.4
+### Description: Create single file upload interface with real-time progress and validation feedback
+### Details:
+Build upload component with drag-and-drop support, progress bar, and immediate validation feedback. Integrate with validation system and Blob storage. Include upload cancellation, error handling, and success confirmation. Add metadata form for title and document type.
+
+## 6. Build bulk upload processing system [pending]
+### Dependencies: 14.5
+### Description: Create bulk upload functionality supporting up to 10 files with sequential processing
+### Details:
+Implement bulk upload interface with file queue management. Process files sequentially to avoid overwhelming storage service. Show individual file progress and overall progress. Handle partial failures gracefully with retry options for failed files. Limit to 10 files maximum.
+
+## 7. Create document preview and listing system [pending]
+### Dependencies: 14.6
+### Description: Build document list views with filtering, pagination, and native PDF preview functionality
+### Details:
+Create document listing interface with filtering by document type, client, project, and date range. Implement pagination with configurable page sizes. Build native PDF preview modal with zoom controls. Add thumbnail generation for image files. Include search functionality by filename and metadata.
+
+## 8. Implement document security and access controls [pending]
+### Dependencies: 14.7
+### Description: Build comprehensive security testing and access control validation for document management
+### Details:
+Implement role-based access controls ensuring clients can only access their documents. Add download logging and access audit trails. Test for common security vulnerabilities: path traversal, unauthorized access, file inclusion attacks. Implement secure file serving with temporary URLs and access tokens.
+

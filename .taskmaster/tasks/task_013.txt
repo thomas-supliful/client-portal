@@ -1,0 +1,49 @@
+# Task ID: 13
+# Title: Create Linear sync status dashboard
+# Status: pending
+# Dependencies: 12
+# Priority: medium
+# Description: Build comprehensive Linear integration dashboard with sync history, status monitoring, and manual controls
+# Details:
+Create Linear integration dashboard showing: current sync status (last sync time, success/failure, records synced), next scheduled sync time, manual 'Sync Now' button. Display mapped projects table with client names, task counts, last sync timestamps. Build sync history table with pagination, filtering by status (success/failed), sync type indicators. Include error message display for failed syncs. Show all timestamps in agency timezone.
+
+# Test Strategy:
+Test dashboard data accuracy and real-time updates. Verify manual sync triggering. Test sync history filtering and pagination. Validate timestamp display in agency timezone.
+
+# Subtasks:
+## 1. Design dashboard layout and navigation structure [pending]
+### Dependencies: None
+### Description: Create the overall dashboard layout with navigation sidebar, main content areas, and responsive design framework for the Linear sync status dashboard
+### Details:
+Design and implement the main dashboard layout using React components. Create navigation sidebar with sections for sync status, mapped projects, and sync history. Implement responsive grid layout for main content areas. Set up routing structure for different dashboard sections. Create header with breadcrumbs and user context. Ensure mobile-responsive design with collapsible sidebar.
+
+## 2. Implement sync status monitoring interface [pending]
+### Dependencies: 13.1
+### Description: Build the real-time sync status display showing current sync state, last sync information, and next scheduled sync time
+### Details:
+Create sync status card component displaying current sync state (idle/running/error). Show last sync timestamp with success/failure indicator and records synced count. Display next scheduled sync time with countdown timer. Implement real-time status updates using WebSocket or polling. Add manual 'Sync Now' button with loading states and confirmation dialogs. Include sync duration and progress indicators.
+
+## 3. Create mapped projects overview table [pending]
+### Dependencies: 13.1
+### Description: Build the mapped projects table showing client names, task counts, and last sync timestamps with sorting and filtering capabilities
+### Details:
+Implement mapped projects table component with columns for client name, project name, task count, last sync timestamp, and sync status. Add sorting functionality for all columns. Implement filtering by sync status (success/failed/never synced). Add search functionality for client/project names. Include pagination controls. Display task count statistics and sync health indicators with color-coded status badges.
+
+## 4. Build sync history table with filtering and pagination [pending]
+### Dependencies: 13.1
+### Description: Create comprehensive sync history table with advanced filtering options, pagination, and detailed sync information display
+### Details:
+Implement sync history table showing sync timestamp, duration, status, records processed, sync type (manual/scheduled), and triggered by information. Add filtering controls for date range, sync status (success/failed), sync type, and specific projects. Implement pagination with configurable page sizes (10/25/50/100). Create expandable rows for detailed error messages and sync logs. Add export functionality for sync history data.
+
+## 5. Implement timezone-aware timestamp displays [pending]
+### Dependencies: 13.2, 13.3, 13.4
+### Description: Set up timezone-aware date/time formatting for all dashboard timestamps using the agency's configured timezone
+### Details:
+Implement timezone conversion utility using Luxon library for consistent timestamp formatting. Create reusable timestamp components for different display formats (relative time, full datetime, time only). Configure agency timezone settings and apply to all dashboard timestamps. Implement timezone indicator in dashboard header. Add relative time displays (e.g., '2 hours ago') with hover tooltips showing full timestamp.
+
+## 6. Add error reporting and notification system [pending]
+### Dependencies: 13.2, 13.4
+### Description: Implement comprehensive error display interface with detailed error messages, retry options, and notification system for sync failures
+### Details:
+Create error message display components for sync failures with detailed error information and suggested actions. Implement notification system for real-time sync error alerts. Add error categorization (connection errors, authentication failures, data validation errors). Create retry mechanisms for failed syncs with exponential backoff. Implement error logging and persistence for troubleshooting. Add error summary dashboard with error trends and resolution tracking.
+

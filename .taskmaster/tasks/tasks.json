@@ -1,0 +1,2167 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Setup development environment and project structure",
+        "description": "Initialize Next.js project with TypeScript, configure development tools, and set up basic project structure",
+        "details": "Create Next.js 14+ project with TypeScript and App Router. Install shadcn/ui component library with black/white design system. Configure Tailwind CSS, ESLint, Prettier. Set up folder structure: app/, lib/, components/, types/. Install necessary dependencies: NextAuth.js, Prisma, @vercel/blob, Linear SDK, Luxon for timezones, Resend for email. Configure environment variables structure.",
+        "testStrategy": "Verify project builds successfully with npm run build. Test development server starts without errors. Validate TypeScript compilation and linting passes.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create Next.js project with TypeScript and App Router",
+            "description": "Initialize a new Next.js 14+ project with TypeScript configuration and App Router enabled",
+            "dependencies": [],
+            "details": "Run `npx create-next-app@latest client-portal --typescript --tailwind --eslint --app --src-dir --import-alias '@/*'`. Verify TypeScript configuration is properly set up with strict mode. Ensure App Router is enabled and working. Clean up default files and components that won't be needed.",
+            "status": "pending",
+            "testStrategy": "Verify project creates successfully, TypeScript compiles without errors, and development server starts on localhost:3000"
+          },
+          {
+            "id": 2,
+            "title": "Install and configure core dependencies",
+            "description": "Install essential project dependencies including NextAuth.js, Prisma, and other required packages",
+            "dependencies": [
+              1
+            ],
+            "details": "Install NextAuth.js for authentication, Prisma for database ORM, @vercel/blob for file storage, Linear SDK for API integration, Luxon for timezone handling, and Resend for email services. Run `npm install next-auth prisma @vercel/blob @linear/sdk luxon resend` and their TypeScript types where needed.",
+            "status": "pending",
+            "testStrategy": "Verify all dependencies install without conflicts and TypeScript recognizes the imported modules"
+          },
+          {
+            "id": 3,
+            "title": "Set up shadcn/ui with black/white design system",
+            "description": "Install and configure shadcn/ui component library with a monochrome design system",
+            "dependencies": [
+              1
+            ],
+            "details": "Run `npx shadcn-ui@latest init` to set up the component library. Configure the design tokens for a black and white theme in the CSS variables. Install initial components that will be commonly used: Button, Input, Card, Dialog, Dropdown, Badge. Ensure Tailwind CSS is properly configured to work with shadcn/ui.",
+            "status": "pending",
+            "testStrategy": "Verify shadcn/ui components can be imported and rendered with the black/white theme applied correctly"
+          },
+          {
+            "id": 4,
+            "title": "Configure development tools and code quality",
+            "description": "Set up ESLint, Prettier, and TypeScript configuration for code quality and consistency",
+            "dependencies": [
+              1
+            ],
+            "details": "Configure ESLint with Next.js and TypeScript rules. Set up Prettier with consistent formatting rules (2 spaces, single quotes, trailing commas). Create .eslintrc.json, .prettierrc, and .prettierignore files. Configure TypeScript with strict mode enabled in tsconfig.json. Add scripts to package.json for linting and formatting.",
+            "status": "pending",
+            "testStrategy": "Run `npm run lint` and `npm run format` to verify tools work correctly without errors"
+          },
+          {
+            "id": 5,
+            "title": "Create project folder structure and environment configuration",
+            "description": "Establish organized folder structure and set up environment variables template",
+            "dependencies": [
+              2
+            ],
+            "details": "Create folder structure: app/ (Next.js App Router), lib/ (utilities and configurations), components/ (reusable UI components), types/ (TypeScript type definitions). Set up environment variables structure in .env.example with placeholders for: NEXTAUTH_URL, NEXTAUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, DATABASE_URL, LINEAR_API_KEY, RESEND_API_KEY, BLOB_READ_WRITE_TOKEN.",
+            "status": "pending",
+            "testStrategy": "Verify folder structure is created correctly and environment variables template includes all necessary keys for the project dependencies"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Configure database schema with Prisma",
+        "description": "Design and implement complete database schema for all entities including clients, projects, documents, Linear integration, and authentication",
+        "details": "Create Prisma schema with tables: admins (Google OAuth), clients (magic link auth), projects (Linear mapping), documents (Vercel Blob), updates, client_notes (private), tasks (Linear sync), activity_log, auth_tokens (magic links), linear_sync_log. Include all fields from PRD: timezones (IANA format), encrypted Linear API keys, unique constraints (linear_project_id, subdomain). Set up row-level security patterns. Configure database connection (Supabase recommended).",
+        "testStrategy": "Generate Prisma client successfully. Run migrations without errors. Verify all relationships and constraints work. Test database connection and queries.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design authentication tables schema (admins, clients, auth_tokens)",
+            "description": "Create Prisma schema for authentication-related tables including admins table for Google OAuth, clients table for magic link auth, and auth_tokens table for token management",
+            "dependencies": [],
+            "details": "Define admins table with Google OAuth fields (id, email, name, google_id, created_at, updated_at). Create clients table with magic link auth fields (id, email, name, subdomain, timezone, created_at, updated_at, last_login_at). Design auth_tokens table with email, token, token_type, expires_at, used_at, created_at fields. Include proper indexes and constraints.",
+            "status": "pending",
+            "testStrategy": "Validate schema generation and ensure all authentication tables have proper field types and constraints"
+          },
+          {
+            "id": 2,
+            "title": "Design core business entities schema (projects, documents, updates)",
+            "description": "Create Prisma schema for main business logic tables including projects with Linear mapping, documents with Vercel Blob integration, and client updates",
+            "dependencies": [
+              1
+            ],
+            "details": "Define projects table with Linear integration fields (id, name, description, client_id, linear_project_id, linear_team_id, created_at, updated_at). Create documents table for Vercel Blob storage (id, name, blob_url, file_type, file_size, project_id, uploaded_by, created_at). Design updates table (id, title, content, project_id, created_by, created_at, updated_at). Add unique constraints for linear_project_id and subdomain.",
+            "status": "pending",
+            "testStrategy": "Verify table relationships and unique constraints work correctly, test foreign key references"
+          },
+          {
+            "id": 3,
+            "title": "Design Linear integration tables (tasks, linear_sync_log)",
+            "description": "Create Prisma schema for Linear synchronization including tasks table and sync logging for webhook processing",
+            "dependencies": [
+              2
+            ],
+            "details": "Define tasks table with Linear sync fields (id, title, description, status, priority, assignee, linear_task_id, project_id, created_at, updated_at, synced_at). Create linear_sync_log table for tracking synchronization (id, sync_type, linear_data, status, error_message, processed_at). Include encrypted Linear API key storage fields in projects table with proper encryption patterns.",
+            "status": "pending",
+            "testStrategy": "Test Linear task synchronization schema and verify sync logging captures all necessary data"
+          },
+          {
+            "id": 4,
+            "title": "Design audit and logging tables (activity_log, client_notes)",
+            "description": "Create Prisma schema for audit trail and private client notes with proper access control patterns",
+            "dependencies": [
+              3
+            ],
+            "details": "Define activity_log table for audit trail (id, user_type, user_id, action, resource_type, resource_id, details, ip_address, user_agent, created_at). Create client_notes table for private admin notes (id, client_id, content, created_by, created_at, updated_at). Include proper indexing for performance and data retention policies.",
+            "status": "pending",
+            "testStrategy": "Verify audit logging captures all required fields and client notes have proper access restrictions"
+          },
+          {
+            "id": 5,
+            "title": "Configure database relationships and foreign keys",
+            "description": "Set up all table relationships, foreign key constraints, and referential integrity rules across the schema",
+            "dependencies": [
+              4
+            ],
+            "details": "Define one-to-many relationships: clients -> projects, projects -> documents/updates/tasks, admins -> activity_log. Set up many-to-one relationships with proper cascading rules. Configure foreign key constraints with ON DELETE and ON UPDATE rules. Ensure referential integrity across all tables with proper constraint naming.",
+            "status": "pending",
+            "testStrategy": "Test all table relationships work correctly, verify cascading deletes and updates function as expected"
+          },
+          {
+            "id": 6,
+            "title": "Implement row-level security patterns and constraints",
+            "description": "Configure database-level security policies and validation constraints for data protection",
+            "dependencies": [
+              5
+            ],
+            "details": "Design row-level security patterns for client data isolation using client_id. Implement validation constraints for IANA timezone format, email formats, and subdomain patterns. Add check constraints for enum fields (status, priority, token_type). Configure database-level security policies for multi-tenant data access.",
+            "status": "pending",
+            "testStrategy": "Test row-level security policies prevent unauthorized data access, verify all constraints work correctly"
+          },
+          {
+            "id": 7,
+            "title": "Configure Supabase database connection and environment setup",
+            "description": "Set up database connection configuration with Supabase including connection pooling and environment variables",
+            "dependencies": [
+              6
+            ],
+            "details": "Configure Prisma database connection URL for Supabase PostgreSQL. Set up connection pooling with pgBouncer. Configure environment variables for database credentials (DATABASE_URL, DIRECT_URL). Set up SSL connection requirements and connection timeout settings. Configure database migration environment settings.",
+            "status": "pending",
+            "testStrategy": "Test database connection stability and verify connection pooling works under load"
+          },
+          {
+            "id": 8,
+            "title": "Generate and test Prisma client with migrations",
+            "description": "Generate Prisma client, run initial migrations, and validate complete schema functionality",
+            "dependencies": [
+              7
+            ],
+            "details": "Generate Prisma client and verify all models are properly typed. Create and run initial database migration. Test all relationships and constraints work in practice. Validate schema against sample data insertion and querying. Ensure migration rollback functionality works correctly. Document migration process and troubleshooting steps.",
+            "status": "pending",
+            "testStrategy": "Run complete schema validation with sample data, test migration and rollback processes, verify client generation works without errors"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Implement Google OAuth authentication for admin",
+        "description": "Set up NextAuth.js with Google OAuth provider for admin authentication with session management",
+        "details": "Configure NextAuth.js with Google OAuth provider. Create admin allowlist (Mia's email). Implement middleware protection for /admin routes. Set up 30-day sliding session expiry. Store admin profile in database (google_id, email, name, avatar_url, last_login_at). Handle first-time login (create admin record) vs returning user (update timestamp). Add logout functionality with session cleanup.",
+        "testStrategy": "Test Google OAuth flow end-to-end. Verify only allowlisted emails can access admin panel. Test session persistence and expiry. Validate middleware protection on admin routes.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set up NextAuth.js configuration with Google OAuth provider",
+            "description": "Install NextAuth.js and configure it with Google OAuth provider, including environment variables setup",
+            "dependencies": [],
+            "details": "Install next-auth package. Create [...nextauth].ts API route. Configure Google OAuth provider with client ID and secret. Set up NEXTAUTH_SECRET and NEXTAUTH_URL environment variables. Configure callback URLs in Google Cloud Console.",
+            "status": "pending",
+            "testStrategy": "Test Google OAuth login flow and verify proper provider configuration"
+          },
+          {
+            "id": 2,
+            "title": "Create admin allowlist and authorization logic",
+            "description": "Implement admin allowlist system to restrict access to specific email addresses",
+            "dependencies": [
+              1
+            ],
+            "details": "Create admin allowlist configuration with Mia's email. Implement authorization callback in NextAuth configuration to check if user email is in allowlist. Handle unauthorized login attempts with appropriate error messages.",
+            "status": "pending",
+            "testStrategy": "Test with allowlisted and non-allowlisted emails to verify access control"
+          },
+          {
+            "id": 3,
+            "title": "Set up middleware for admin route protection",
+            "description": "Create NextAuth middleware to protect /admin routes from unauthorized access",
+            "dependencies": [
+              2
+            ],
+            "details": "Create middleware.ts file to protect /admin routes. Configure matcher patterns for admin pages. Implement session verification and redirect logic for unauthenticated users. Handle edge cases for API routes under /admin.",
+            "status": "pending",
+            "testStrategy": "Test route protection by accessing admin routes without authentication"
+          },
+          {
+            "id": 4,
+            "title": "Configure session management with 30-day sliding expiry",
+            "description": "Set up NextAuth session configuration with 30-day sliding expiry mechanism",
+            "dependencies": [
+              1
+            ],
+            "details": "Configure NextAuth session strategy and maxAge to 30 days. Implement sliding session renewal on activity. Set up proper JWT configuration if using JWT strategy. Configure session update frequency and renewal logic.",
+            "status": "pending",
+            "testStrategy": "Test session persistence and automatic renewal on user activity"
+          },
+          {
+            "id": 5,
+            "title": "Create admin profile database schema and operations",
+            "description": "Design and implement admin profile database table with CRUD operations for user data",
+            "dependencies": [
+              2
+            ],
+            "details": "Create admin_profiles table with google_id, email, name, avatar_url, last_login_at fields. Implement database operations for profile creation and updates. Add unique constraints and indexes. Create TypeScript types for admin profile data.",
+            "status": "pending",
+            "testStrategy": "Test profile creation, retrieval, and update operations with database"
+          },
+          {
+            "id": 6,
+            "title": "Implement login flow and logout functionality",
+            "description": "Build complete login/logout flow with first-time user handling and session cleanup",
+            "dependencies": [
+              3,
+              4,
+              5
+            ],
+            "details": "Implement signIn callback to handle first-time vs returning user login. Create or update admin profile record on successful login. Update last_login_at timestamp. Implement logout functionality with proper session cleanup and redirect to login page.",
+            "status": "pending",
+            "testStrategy": "Test complete login/logout flow for both new and existing admin users"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Build magic link authentication system for clients",
+        "description": "Create secure magic link system for client authentication with email delivery",
+        "details": "Generate cryptographically secure tokens (32 bytes) with expiry and type (login/invite). Create auth_tokens table with email, token, token_type, expires_at, used_at fields. Implement token validation endpoint with single-use enforcement. Set up 24-hour invite links and 1-hour login links. Create 7-day sliding client sessions. Configure Resend API for email delivery. Handle expired/used link scenarios with clear error messages.",
+        "testStrategy": "Test magic link generation and email delivery. Verify token validation and single-use enforcement. Test session creation and sliding expiry. Validate security against token reuse and tampering.",
+        "priority": "high",
+        "dependencies": [
+          2,
+          3
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create auth_tokens database table with proper indexes",
+            "description": "Design and implement the auth_tokens table to store magic link tokens with all required fields and proper indexing for performance",
+            "dependencies": [],
+            "details": "Create migration for auth_tokens table with columns: id (primary key), email (varchar), token (varchar, unique), token_type (enum: 'login', 'invite'), expires_at (timestamp), used_at (nullable timestamp), created_at (timestamp). Add indexes on token, email, and expires_at columns for query performance. Include foreign key constraints if linking to users table.",
+            "status": "pending",
+            "testStrategy": "Test table creation, verify indexes exist, validate constraints and data types work as expected"
+          },
+          {
+            "id": 2,
+            "title": "Implement cryptographically secure token generation",
+            "description": "Create utility functions for generating secure 32-byte tokens with proper entropy and URL-safe encoding",
+            "dependencies": [],
+            "details": "Use Node.js crypto.randomBytes(32) to generate cryptographically secure tokens. Implement URL-safe base64 encoding for tokens. Create utility functions: generateToken(), validateTokenFormat(). Ensure tokens are unpredictable and have sufficient entropy. Add token collision detection and regeneration logic.",
+            "status": "pending",
+            "testStrategy": "Test token uniqueness across multiple generations, verify cryptographic strength, test URL-safe encoding"
+          },
+          {
+            "id": 3,
+            "title": "Build magic link generation API endpoint",
+            "description": "Create API endpoint to generate magic links for login and invite scenarios with proper validation",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Implement POST /api/auth/magic-link endpoint accepting email and token_type. Validate email format and check existing tokens. Generate new token with appropriate expiry (24h for invites, 1h for login). Store token in database and return success/error response. Include rate limiting to prevent abuse.",
+            "status": "pending",
+            "testStrategy": "Test endpoint with valid/invalid emails, verify token storage, test rate limiting and duplicate request handling"
+          },
+          {
+            "id": 4,
+            "title": "Configure Resend API integration for email delivery",
+            "description": "Set up Resend API configuration and create email templates for magic link delivery",
+            "dependencies": [],
+            "details": "Configure Resend API key in environment variables. Create email templates for login and invite magic links with branded design. Implement sendMagicLinkEmail() function with error handling and delivery confirmation. Include unsubscribe links and proper email headers. Add email delivery logging for debugging.",
+            "status": "pending",
+            "testStrategy": "Test email delivery with valid/invalid emails, verify template rendering, test error handling for delivery failures"
+          },
+          {
+            "id": 5,
+            "title": "Implement token validation and redemption endpoint",
+            "description": "Create secure endpoint to validate and consume magic link tokens with single-use enforcement",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Implement GET/POST /api/auth/verify endpoint accepting token parameter. Validate token exists, not expired, and not used. Mark token as used_at timestamp on successful validation. Return appropriate error messages for expired, used, or invalid tokens. Include timing attack protection.",
+            "status": "pending",
+            "testStrategy": "Test valid token redemption, verify single-use enforcement, test expired token handling, validate error messages"
+          },
+          {
+            "id": 6,
+            "title": "Create client session management system",
+            "description": "Implement 7-day sliding session system for authenticated clients with secure cookie handling",
+            "dependencies": [
+              5
+            ],
+            "details": "Create client sessions table with session_id, client_id, expires_at, last_activity. Implement session creation on successful magic link validation. Set up 7-day sliding expiry that extends on activity. Use secure HTTP-only cookies for session storage. Include session cleanup job for expired sessions.",
+            "status": "pending",
+            "testStrategy": "Test session creation and sliding expiry, verify cookie security settings, test session cleanup and validation"
+          },
+          {
+            "id": 7,
+            "title": "Build comprehensive error handling system",
+            "description": "Implement user-friendly error handling for all magic link scenarios with proper logging",
+            "dependencies": [
+              3,
+              5
+            ],
+            "details": "Create error handling for: expired tokens, already used tokens, invalid tokens, email delivery failures, rate limiting exceeded. Implement user-friendly error pages and messages. Add server-side logging for security events and debugging. Include CSRF protection and input validation throughout the flow.",
+            "status": "pending",
+            "testStrategy": "Test all error scenarios, verify appropriate error messages displayed, validate logging captures security events"
+          },
+          {
+            "id": 8,
+            "title": "Create magic link email integration workflow",
+            "description": "Build complete workflow connecting token generation with email delivery and tracking",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Integrate magic link generation with email delivery. Create workflow: generate token → store in database → send email → track delivery status. Implement email delivery retries and failure handling. Add email open tracking and click tracking for analytics. Include bounce handling and invalid email detection.",
+            "status": "pending",
+            "testStrategy": "Test end-to-end magic link workflow, verify email delivery tracking, test retry mechanisms and failure scenarios"
+          },
+          {
+            "id": 9,
+            "title": "Implement comprehensive security testing and validation",
+            "description": "Create security test suite covering token security, timing attacks, and authentication flow vulnerabilities",
+            "dependencies": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8
+            ],
+            "details": "Test for timing attacks in token validation. Verify token unpredictability and cryptographic strength. Test rate limiting effectiveness. Validate session hijacking protection. Test CSRF protection. Verify secure cookie settings. Include penetration testing for common authentication vulnerabilities like token reuse, brute force, and session fixation.",
+            "status": "pending",
+            "testStrategy": "Run security test suite covering timing attacks, token strength, rate limiting, session security, and common auth vulnerabilities"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Create client management CRUD operations",
+        "description": "Build complete client management system with create, read, update, archive operations and unique portal URLs",
+        "details": "Implement client creation form with validation: full name (required), email (unique, format validation), company name, phone, timezone (IANA dropdown), portal subdomain (auto-generated, editable, immutable after creation). Build client list with filtering (Active/Archived), sorting, pagination (10/25/50 per page). Create client detail view with statistics, contact info, portal URL. Implement edit functionality (subdomain non-editable). Add soft delete (archive) with confirmation dialog.",
+        "testStrategy": "Test client CRUD operations with edge cases. Verify subdomain uniqueness and immutability. Test email format validation. Validate timezone handling and portal URL generation.",
+        "priority": "high",
+        "dependencies": [
+          4
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create client data model and database schema",
+            "description": "Design and implement the client table structure with all required fields including validation constraints and indexes",
+            "dependencies": [],
+            "details": "Create client table with fields: id (primary key), full_name (required), email (unique, indexed), company_name, phone, timezone (IANA format), portal_subdomain (unique, indexed), is_archived (boolean, default false), created_at, updated_at. Add database constraints for email uniqueness and subdomain uniqueness. Create indexes for performance on email, subdomain, and is_archived fields.",
+            "status": "pending",
+            "testStrategy": "Test database constraints for uniqueness violations, validate field types and nullability, test index performance"
+          },
+          {
+            "id": 2,
+            "title": "Build client creation form with validation",
+            "description": "Implement client creation form with comprehensive field validation and auto-generation of portal subdomain",
+            "dependencies": [
+              1
+            ],
+            "details": "Create client creation form with fields: full name (required validation), email (format and uniqueness validation), company name (optional), phone (optional), timezone (IANA dropdown with search), portal subdomain (auto-generated from company/name, editable before save). Implement real-time validation feedback, subdomain availability checking, and form submission handling with error states.",
+            "status": "pending",
+            "testStrategy": "Test all validation rules, subdomain generation logic, uniqueness checks, form submission success and error scenarios"
+          },
+          {
+            "id": 3,
+            "title": "Implement client listing with filtering and pagination",
+            "description": "Build client list view with Active/Archived filtering, sorting options, and configurable pagination",
+            "dependencies": [
+              1
+            ],
+            "details": "Create client list component with filtering by status (Active/Archived), sorting by name/email/created date, pagination with 10/25/50 per page options. Include search functionality across name, email, and company fields. Display client summary cards with key information and quick action buttons. Implement responsive design for mobile and desktop views.",
+            "status": "pending",
+            "testStrategy": "Test filtering functionality, pagination navigation, search queries, sorting behavior, and responsive layout"
+          },
+          {
+            "id": 4,
+            "title": "Create client detail view with statistics",
+            "description": "Build comprehensive client detail page displaying contact information, portal URL, and relevant statistics",
+            "dependencies": [
+              1
+            ],
+            "details": "Create client detail view showing full contact information, generated portal URL with copy functionality, client creation date, last activity timestamps. Display relevant statistics like number of projects, document access counts, recent portal activity. Include navigation back to list and quick access to edit functionality.",
+            "status": "pending",
+            "testStrategy": "Test data display accuracy, portal URL generation and copy functionality, statistics calculations, navigation flows"
+          },
+          {
+            "id": 5,
+            "title": "Implement client edit functionality with business rules",
+            "description": "Build client edit form with subdomain immutability rule and comprehensive field validation",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Create client edit form using similar validation as creation form but with subdomain field disabled after creation. Implement business rule enforcement preventing subdomain changes. Allow editing of all other fields with same validation rules. Include clear messaging about subdomain immutability and form submission handling with optimistic updates.",
+            "status": "pending",
+            "testStrategy": "Test edit form validation, subdomain immutability enforcement, field update functionality, business rule compliance"
+          },
+          {
+            "id": 6,
+            "title": "Add soft delete functionality with confirmation",
+            "description": "Implement client archiving system with confirmation dialogs and restore capability",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Create soft delete system setting is_archived flag instead of hard deletion. Implement confirmation dialog with clear messaging about archiving consequences. Add restore functionality for archived clients. Update list filtering to properly handle archived status. Include audit trail for archive/restore actions with timestamps and admin user tracking.",
+            "status": "pending",
+            "testStrategy": "Test archive confirmation flow, soft delete functionality, restore capability, audit trail logging, list filtering updates"
+          },
+          {
+            "id": 7,
+            "title": "Create comprehensive CRUD testing and subdomain validation",
+            "description": "Implement complete testing suite covering all client management operations and edge cases",
+            "dependencies": [
+              2,
+              3,
+              5,
+              6
+            ],
+            "details": "Create unit tests for all CRUD operations, integration tests for form validation and business rules, end-to-end tests for complete user workflows. Test subdomain generation uniqueness, email validation edge cases, timezone handling, pagination edge cases, and concurrent access scenarios. Include performance testing for large client datasets and security testing for input validation.",
+            "status": "pending",
+            "testStrategy": "Execute full test suite with 95%+ coverage, validate edge cases, test concurrent operations, verify security against injection attacks and data validation bypasses"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Implement private client notes system",
+        "description": "Build admin-only note system with rich text editing, project assignment, and pinning functionality",
+        "details": "Create client_notes table with client_id, project_id (nullable), admin_id, content, is_pinned, created_at, updated_at. Implement simplified rich text editor (bold, italic, lists, links - no images/videos). Build note management UI: add, edit, delete with confirmation dialogs. Implement pinning functionality (pinned notes appear first). Add project assignment dropdown. Include admin name/avatar and timestamps in display.",
+        "testStrategy": "Test note CRUD operations. Verify rich text editor functionality. Test pinning and project assignment features. Validate admin attribution and timestamp display.",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create client_notes database table with proper schema",
+            "description": "Design and implement the database table for storing client notes with all required fields and relationships",
+            "dependencies": [],
+            "details": "Create client_notes table with columns: id (primary key), client_id (foreign key to clients), project_id (nullable foreign key to projects), admin_id (foreign key to admins), content (text field for rich text), is_pinned (boolean default false), created_at, updated_at. Add proper indexes on client_id, project_id, and is_pinned for query optimization. Ensure foreign key constraints are properly set up.",
+            "status": "pending",
+            "testStrategy": "Test table creation, foreign key constraints, and basic CRUD operations. Verify proper indexing for performance."
+          },
+          {
+            "id": 2,
+            "title": "Implement rich text editor component with essential formatting",
+            "description": "Build or integrate a rich text editor with bold, italic, lists, and links functionality",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement a simplified rich text editor supporting bold, italic, unordered/ordered lists, and hyperlinks. Use a lightweight library like Quill.js or TinyMCE with custom configuration to disable image/video uploads. Create proper sanitization for HTML content to prevent XSS attacks. Ensure the editor is responsive and works well on both desktop and mobile devices.",
+            "status": "pending",
+            "testStrategy": "Test all formatting options work correctly. Verify HTML sanitization prevents malicious content. Test editor responsiveness across devices."
+          },
+          {
+            "id": 3,
+            "title": "Build note CRUD operations with validation and error handling",
+            "description": "Implement create, read, update, and delete operations for client notes with proper validation",
+            "dependencies": [
+              2
+            ],
+            "details": "Create API endpoints and service methods for note operations: create note with content validation (minimum length, maximum length), read notes with filtering by client/project, update note content and project assignment, soft delete with confirmation. Implement proper error handling, input validation, and admin permission checks. Ensure only admins can perform these operations.",
+            "status": "pending",
+            "testStrategy": "Test all CRUD operations with valid and invalid data. Verify admin-only access controls. Test error handling and validation messages."
+          },
+          {
+            "id": 4,
+            "title": "Implement note pinning functionality with proper sorting",
+            "description": "Add ability to pin/unpin notes and ensure pinned notes appear first in listings",
+            "dependencies": [
+              3
+            ],
+            "details": "Implement toggle pinning functionality that updates the is_pinned field. Modify note retrieval queries to sort by is_pinned DESC, then created_at DESC to show pinned notes first. Add visual indicators in the UI for pinned notes (pin icon). Implement bulk pinning/unpinning operations for admin efficiency.",
+            "status": "pending",
+            "testStrategy": "Test pinning/unpinning individual notes. Verify proper sorting with pinned notes appearing first. Test bulk operations and visual indicators."
+          },
+          {
+            "id": 5,
+            "title": "Build project assignment dropdown and filtering system",
+            "description": "Implement project selection for notes and filtering capabilities by project",
+            "dependencies": [
+              4
+            ],
+            "details": "Create project assignment dropdown that shows all projects for the current client. Allow notes to be assigned to specific projects or remain at client level (project_id null). Implement filtering system to view notes by project or show all notes. Add project name display in note listings and ensure proper relationship handling when projects are deleted.",
+            "status": "pending",
+            "testStrategy": "Test project assignment and filtering functionality. Verify proper handling of project deletions. Test client-level vs project-level note organization."
+          },
+          {
+            "id": 6,
+            "title": "Create note management UI with admin attribution and timestamps",
+            "description": "Build complete user interface for note management including admin details and time display",
+            "dependencies": [
+              5
+            ],
+            "details": "Create note management interface showing admin name/avatar, creation and update timestamps, note content with rich text display, project assignment, and pinned status. Implement add/edit/delete modals with confirmation dialogs. Display notes in card format with proper spacing and responsive design. Include search functionality and pagination for large note lists. Show 'edited' indicator when notes are modified.",
+            "status": "pending",
+            "testStrategy": "Test complete UI workflow for managing notes. Verify proper display of admin attribution and timestamps. Test responsive design and search/pagination functionality."
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Build comprehensive activity logging system",
+        "description": "Implement automatic logging of all admin actions with permanent retention and export functionality",
+        "details": "Create activity_log table with admin_id, action, entity_type, entity_id, description, metadata (JSON), created_at. Log all CRUD operations: client/project/document/update/note creation/updates/deletion, failed actions, Linear sync operations. Build activity log viewer with filtering (date range, action type, entity type), pagination, and CSV export. Ensure logs are never deleted (permanent retention) even when entities are archived/deleted.",
+        "testStrategy": "Test automatic logging on all admin actions. Verify log persistence after entity deletion. Test filtering, pagination, and CSV export functionality. Validate log data integrity and searchability.",
+        "priority": "medium",
+        "dependencies": [
+          5,
+          6
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design and create activity_log database table",
+            "description": "Create the core database table structure for storing all admin activity logs with proper indexing and constraints",
+            "dependencies": [],
+            "details": "Create activity_log table with columns: id (primary key), admin_id (foreign key), action (varchar), entity_type (varchar), entity_id (integer), description (text), metadata (JSON), created_at (timestamp). Add proper indexes on admin_id, entity_type, entity_id, and created_at for query performance. Ensure created_at has default current timestamp and proper timezone handling.",
+            "status": "pending",
+            "testStrategy": "Test table creation, verify all constraints and indexes are properly set, test JSON metadata storage and retrieval"
+          },
+          {
+            "id": 2,
+            "title": "Implement automatic logging middleware",
+            "description": "Create middleware or hooks to automatically capture and log all admin CRUD operations across the application",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement logging middleware that intercepts all admin actions including client/project/document/update/note creation, updates, and deletions. Capture failed actions with error details. Include Linear sync operations logging. Store relevant context in metadata JSON field including request details, user agent, and timestamps.",
+            "status": "pending",
+            "testStrategy": "Test automatic logging triggers on all CRUD operations, verify failed action logging, test metadata capture accuracy"
+          },
+          {
+            "id": 3,
+            "title": "Build activity log data access layer",
+            "description": "Create service layer for querying and managing activity logs with filtering and pagination capabilities",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement ActivityLogService with methods for querying logs by date range, action type, entity type, and admin. Include pagination support for large datasets. Create efficient query methods using proper database indexes. Implement log creation methods for manual logging when needed.",
+            "status": "pending",
+            "testStrategy": "Test filtering by various criteria, verify pagination performance with large datasets, test query efficiency and response times"
+          },
+          {
+            "id": 4,
+            "title": "Create activity log viewer interface",
+            "description": "Build admin interface for viewing activity logs with advanced filtering, search, and pagination controls",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Create activity log page with table view showing admin name, action, entity type/ID, description, and timestamp. Implement filters for date range picker, action type dropdown, entity type filter, and admin selection. Add search functionality for descriptions and metadata. Include pagination controls and sorting options.",
+            "status": "pending",
+            "testStrategy": "Test filter combinations, verify search functionality, test pagination navigation, validate sorting accuracy"
+          },
+          {
+            "id": 5,
+            "title": "Implement CSV export functionality",
+            "description": "Add CSV export feature for activity logs with filtered results and proper formatting",
+            "dependencies": [
+              4
+            ],
+            "details": "Create CSV export endpoint that respects current filter settings. Include all relevant columns: timestamp, admin name, action, entity type, entity ID, description, and formatted metadata. Handle large datasets with streaming or chunked export. Add proper filename with timestamp and filter criteria.",
+            "status": "pending",
+            "testStrategy": "Test CSV generation with various filter combinations, verify large dataset export performance, test file format and data accuracy"
+          },
+          {
+            "id": 6,
+            "title": "Implement permanent retention policies",
+            "description": "Ensure activity logs are never deleted even when related entities are archived or deleted",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement soft delete patterns for related entities to preserve log integrity. Create database constraints preventing log deletion. Implement archival strategies for old logs without deletion. Add cascade protection to prevent accidental log removal when entities are deleted.",
+            "status": "pending",
+            "testStrategy": "Test log persistence after entity deletion, verify soft delete implementation, test archival processes and data integrity"
+          },
+          {
+            "id": 7,
+            "title": "Optimize performance for large datasets",
+            "description": "Implement performance optimizations for activity log queries and storage to handle large volumes efficiently",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Implement database partitioning by date for activity_log table. Add composite indexes for common query patterns. Implement query result caching for frequent filter combinations. Add pagination limits and virtual scrolling for large result sets. Monitor and optimize slow queries.",
+            "status": "pending",
+            "testStrategy": "Performance test with large datasets, verify query response times under load, test pagination efficiency, validate caching effectiveness"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Implement project management system",
+        "description": "Build project management with CRUD operations, status tracking, and Linear project mapping preparation",
+        "details": "Create projects table with client_id, title, description, status (not_started/in_progress/completed/archived), start_date, end_date, linear_project_id (unique, nullable), completion_date. Build project CRUD operations: creation form with client dropdown, edit functionality, soft delete with impact warnings (documents become client-level). Implement project list with filtering by status/client, sorting, pagination. Create project detail view with statistics and related data sections.",
+        "testStrategy": "Test project CRUD operations. Verify status transitions and completion_date handling. Test relationship management (client association). Validate project list filtering and sorting functionality.",
+        "priority": "high",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create projects database table and Prisma schema",
+            "description": "Design and implement the projects table with all required fields including client relationships and Linear integration preparation",
+            "dependencies": [],
+            "details": "Create projects table with client_id (foreign key), title (string, required), description (text), status enum (not_started/in_progress/completed/archived), start_date, end_date, linear_project_id (unique, nullable), completion_date, created_at, updated_at. Define Prisma schema with proper relationships to clients table and indexes for performance. Include soft delete fields (deleted_at, deleted_by).",
+            "status": "pending",
+            "testStrategy": "Test database migrations and schema validation. Verify foreign key constraints and unique indexes work correctly."
+          },
+          {
+            "id": 2,
+            "title": "Implement project creation form with client dropdown",
+            "description": "Build project creation interface with client selection, form validation, and proper error handling",
+            "dependencies": [
+              1
+            ],
+            "details": "Create project creation form with client dropdown (populated from active clients), title field, description textarea, status selection, start/end date pickers. Implement form validation for required fields, date logic (end date after start date), and client selection. Add proper error handling and success feedback. Include form reset functionality.",
+            "status": "pending",
+            "testStrategy": "Test form validation rules and error messages. Verify client dropdown functionality and date picker constraints."
+          },
+          {
+            "id": 3,
+            "title": "Build project edit functionality with validation",
+            "description": "Implement project editing interface with pre-populated data and comprehensive validation",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Create project edit form with pre-populated fields, client change capability (with warnings if documents exist), status transitions with business logic (completion_date auto-set when status becomes completed). Implement validation for status transitions and date constraints. Add change tracking and audit functionality.",
+            "status": "pending",
+            "testStrategy": "Test pre-population of form data. Verify status transition logic and completion_date handling. Test client change impact warnings."
+          },
+          {
+            "id": 4,
+            "title": "Implement project status management and transitions",
+            "description": "Build status tracking system with proper transitions, completion date handling, and business logic",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement status transition logic with validation rules (e.g., archived projects can't become active without reason). Auto-set completion_date when status changes to completed, clear when changed from completed. Add status change audit trail. Implement status badges and visual indicators throughout the UI.",
+            "status": "pending",
+            "testStrategy": "Test status transition rules and validation. Verify completion_date automation. Test status change audit functionality."
+          },
+          {
+            "id": 5,
+            "title": "Create project list with filtering, sorting, and pagination",
+            "description": "Build comprehensive project listing interface with advanced filtering and navigation capabilities",
+            "dependencies": [
+              1,
+              4
+            ],
+            "details": "Implement project list view with filtering by status, client, date ranges. Add sorting by title, status, start_date, end_date, created_at. Implement pagination with configurable page sizes. Include search functionality for project titles and descriptions. Add bulk status update capabilities for admin users.",
+            "status": "pending",
+            "testStrategy": "Test filtering and sorting combinations. Verify pagination performance with large datasets. Test search functionality accuracy."
+          },
+          {
+            "id": 6,
+            "title": "Build project detail view with statistics and related data",
+            "description": "Create comprehensive project detail page showing statistics, related documents, and project timeline",
+            "dependencies": [
+              1,
+              4
+            ],
+            "details": "Design project detail view showing project information, client details, timeline visualization, related documents count and quick links, project notes section, status history. Include project statistics (duration, days remaining, completion percentage if applicable). Add quick actions for common tasks (edit, change status, archive).",
+            "status": "pending",
+            "testStrategy": "Test project detail data accuracy. Verify related data loading and performance. Test quick action functionality."
+          },
+          {
+            "id": 7,
+            "title": "Implement soft delete with impact analysis and warnings",
+            "description": "Build project archival system with comprehensive impact analysis and user warnings",
+            "dependencies": [
+              1,
+              6
+            ],
+            "details": "Implement soft delete functionality for projects with impact analysis showing related documents that will become client-level, notes that will be orphaned, and other affected data. Create confirmation dialogs with detailed impact summaries. Implement restore functionality for recently deleted projects. Add admin audit trail for deletion actions.",
+            "status": "pending",
+            "testStrategy": "Test impact analysis accuracy. Verify soft delete doesn't break data relationships. Test restoration functionality and audit trails."
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Configure Linear API integration with encrypted storage",
+        "description": "Set up Linear integration with API key encryption, team selection, and webhook configuration",
+        "details": "Install Linear SDK. Create Linear configuration UI: API key input (password field), team selection dropdown (fetched after validation). Implement AES-256-GCM encryption for API key storage using Node.js crypto library. Store encrypted key and IV in database, encryption key in environment variable. Build API key validation via test Linear API calls. Generate webhook secret and display webhook URL for manual setup. Create connection testing functionality.",
+        "testStrategy": "Test Linear API key validation and encryption/decryption. Verify team fetching after successful authentication. Test webhook secret generation. Validate API key security (never logged or exposed).",
+        "priority": "high",
+        "dependencies": [
+          8
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Build Linear project mapping with 1:1 enforcement",
+        "description": "Create Linear project mapping system with strict 1:1 relationship enforcement and project sync initiation",
+        "details": "Fetch Linear projects for selected team via API. Implement 1:1 mapping enforcement: filter dropdown to show only unmapped Linear projects, database unique constraint on linear_project_id. Build project mapping UI: client selection, Linear project dropdown (unmapped only), option to create new portal project or map to existing. Handle mapping creation/update with immediate initial sync trigger. Display clear error messages for attempted duplicate mappings.",
+        "testStrategy": "Test Linear project fetching and filtering. Verify 1:1 mapping enforcement at database and UI level. Test both new project creation and existing project mapping scenarios. Validate initial sync triggering.",
+        "priority": "high",
+        "dependencies": [
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set up Linear projects API fetching service",
+            "description": "Create service to fetch Linear projects for a selected team using the Linear API",
+            "dependencies": [],
+            "details": "Implement a service that uses the Linear SDK to fetch all projects for a given team. Include proper error handling, pagination support if needed, and caching mechanism to avoid excessive API calls. The service should return project data including id, name, description, and status.",
+            "status": "pending",
+            "testStrategy": "Test API connection, project fetching with valid team ID, error handling for invalid credentials, and verify caching functionality"
+          },
+          {
+            "id": 2,
+            "title": "Implement database schema for project mappings",
+            "description": "Create database tables and constraints for storing Linear project mappings with 1:1 enforcement",
+            "dependencies": [
+              1
+            ],
+            "details": "Create project_mappings table with columns: id, client_id, linear_project_id (unique), portal_project_id (unique), created_at, updated_at. Add unique constraints on linear_project_id to enforce 1:1 mapping. Include foreign key relationships and proper indexing for performance.",
+            "status": "pending",
+            "testStrategy": "Test unique constraint enforcement, foreign key relationships, and attempt duplicate mapping insertions to verify constraint violations"
+          },
+          {
+            "id": 3,
+            "title": "Build Linear project filtering logic",
+            "description": "Implement logic to filter Linear projects to show only unmapped projects in dropdowns",
+            "dependencies": [
+              2
+            ],
+            "details": "Create a service that compares fetched Linear projects with existing mappings in the database. Filter out already mapped projects and return only available projects for new mappings. Include efficient querying to minimize database calls.",
+            "status": "pending",
+            "testStrategy": "Test filtering with various mapping scenarios, verify performance with large datasets, and validate that mapped projects are properly excluded"
+          },
+          {
+            "id": 4,
+            "title": "Create project mapping UI form",
+            "description": "Build user interface for creating new project mappings with client and Linear project selection",
+            "dependencies": [
+              3
+            ],
+            "details": "Create a form with client selection dropdown, filtered Linear project dropdown (showing only unmapped projects), and radio buttons for 'Create new portal project' vs 'Map to existing project'. Include form validation, loading states, and proper error message display.",
+            "status": "pending",
+            "testStrategy": "Test form validation, dropdown filtering updates, UI state management, and form submission with various scenarios"
+          },
+          {
+            "id": 5,
+            "title": "Implement new portal project creation flow",
+            "description": "Build functionality to create new portal projects when mapping Linear projects",
+            "dependencies": [
+              4
+            ],
+            "details": "Implement service to create new portal projects with data from Linear project (name, description). Include project setup with default settings, proper permission assignment, and integration with existing project creation workflows.",
+            "status": "pending",
+            "testStrategy": "Test new project creation with Linear project data, verify default settings application, and validate project permissions setup"
+          },
+          {
+            "id": 6,
+            "title": "Build existing project mapping functionality",
+            "description": "Implement ability to map Linear projects to existing portal projects",
+            "dependencies": [
+              4
+            ],
+            "details": "Create dropdown for existing portal projects (excluding already mapped ones). Implement validation to prevent mapping conflicts and ensure proper project selection. Include project preview/details to help users make informed mapping decisions.",
+            "status": "pending",
+            "testStrategy": "Test existing project selection, validation of mapping conflicts, and proper project filtering to exclude already mapped projects"
+          },
+          {
+            "id": 7,
+            "title": "Implement mapping validation and error handling",
+            "description": "Add comprehensive validation and error handling for project mapping operations",
+            "dependencies": [
+              5,
+              6
+            ],
+            "details": "Implement server-side validation for all mapping operations. Create clear error messages for duplicate mapping attempts, invalid project selections, and API failures. Include rollback mechanisms for failed mapping creations and proper logging for debugging.",
+            "status": "pending",
+            "testStrategy": "Test validation for duplicate mappings, invalid inputs, API error scenarios, and verify proper error message display and logging"
+          },
+          {
+            "id": 8,
+            "title": "Build initial sync triggering system",
+            "description": "Implement immediate sync initiation when new project mappings are created",
+            "dependencies": [
+              7
+            ],
+            "details": "Create service to automatically trigger initial Linear task sync when a new project mapping is established. Include job queuing for background processing, progress tracking, and notification system to inform users when sync completes. Ensure sync can handle large projects efficiently.",
+            "status": "pending",
+            "testStrategy": "Test immediate sync triggering after mapping creation, verify background job processing, validate progress tracking, and test with various project sizes"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "title": "Implement Linear task synchronization system",
+        "description": "Build comprehensive one-way sync system for Linear tasks with webhook support and error handling",
+        "details": "Create tasks table with linear_issue_id (unique), title, description, status, due_date, priority, assignee_name, labels (JSON), linear_url. Implement sync service: initial sync (all issues with pagination), incremental sync (webhook-triggered), manual sync button, scheduled fallback (15min). Handle Linear status mapping to portal statuses. Store labels as JSON array with names/colors. Create linear_sync_log table for tracking. Implement retry logic and rate limit handling. NO comments sync (explicitly exclude).",
+        "testStrategy": "Test initial sync with pagination for large projects. Verify incremental sync via webhooks. Test manual and scheduled sync triggers. Validate Linear status mapping and label handling. Test sync logging and error handling.",
+        "priority": "high",
+        "dependencies": [
+          10
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Linear tasks database schema",
+            "description": "Create comprehensive database schema for storing Linear task data including all required fields",
+            "dependencies": [],
+            "details": "Design tasks table with linear_issue_id (unique), title, description, status, due_date, priority, assignee_name, labels (JSON), linear_url fields. Create linear_sync_log table for tracking sync operations. Define proper indexes, constraints, and relationships. Include timestamps for created_at, updated_at, synced_at.",
+            "status": "pending",
+            "testStrategy": "Validate schema design with database migrations. Test unique constraints and indexes. Verify proper field types and lengths."
+          },
+          {
+            "id": 2,
+            "title": "Implement Linear API client wrapper",
+            "description": "Create service class for Linear API interactions with authentication and error handling",
+            "dependencies": [
+              1
+            ],
+            "details": "Build Linear API client with authentication using API key. Implement methods for fetching issues, handling pagination, and processing webhooks. Include proper error handling, timeout configuration, and response validation. Add rate limiting awareness and retry mechanisms.",
+            "status": "pending",
+            "testStrategy": "Test API authentication and connection. Verify error handling for various API responses. Test pagination handling with mock data."
+          },
+          {
+            "id": 3,
+            "title": "Build Linear status mapping system",
+            "description": "Implement mapping logic between Linear issue statuses and portal task statuses",
+            "dependencies": [
+              1
+            ],
+            "details": "Create status mapping configuration that translates Linear workflow states to portal statuses (pending, in_progress, completed, blocked). Support custom mapping per project/team. Handle edge cases for unknown statuses. Include validation and fallback mechanisms.",
+            "status": "pending",
+            "testStrategy": "Test status mapping with various Linear workflow configurations. Verify fallback handling for unmapped statuses. Test custom mapping overrides."
+          },
+          {
+            "id": 4,
+            "title": "Implement initial sync functionality",
+            "description": "Build complete initial synchronization process to import all existing Linear issues",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Create initial sync process that fetches all Linear issues with pagination support. Handle large datasets efficiently with batching. Implement progress tracking and resumable sync. Include data validation and transformation before database insertion. Add sync statistics and reporting.",
+            "status": "pending",
+            "testStrategy": "Test initial sync with large Linear projects. Verify pagination handling and memory usage. Test resumable sync after interruptions."
+          },
+          {
+            "id": 5,
+            "title": "Create webhook endpoint for incremental sync",
+            "description": "Build webhook handler for real-time Linear issue updates",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Implement webhook endpoint to receive Linear issue events. Parse webhook payloads and extract relevant changes. Queue webhook events for processing to handle burst traffic. Include webhook signature verification and security measures. Add event deduplication logic.",
+            "status": "pending",
+            "testStrategy": "Test webhook signature verification. Verify event parsing and processing. Test webhook handling under load with queue system."
+          },
+          {
+            "id": 6,
+            "title": "Build incremental sync processor",
+            "description": "Implement processing logic for webhook-triggered incremental updates",
+            "dependencies": [
+              5
+            ],
+            "details": "Process queued webhook events to update existing tasks or create new ones. Handle different event types (created, updated, deleted). Implement conflict resolution for concurrent updates. Add change detection to avoid unnecessary updates. Include sync result logging and metrics.",
+            "status": "pending",
+            "testStrategy": "Test incremental updates with various Linear event types. Verify conflict resolution logic. Test change detection accuracy."
+          },
+          {
+            "id": 7,
+            "title": "Implement manual sync functionality",
+            "description": "Create manual sync button and process for on-demand synchronization",
+            "dependencies": [
+              4,
+              6
+            ],
+            "details": "Build manual sync interface with progress indicators and real-time status updates. Implement sync scope selection (all projects vs specific project). Add sync preview showing what will be updated/created. Include sync validation and dry-run capabilities.",
+            "status": "pending",
+            "testStrategy": "Test manual sync with progress tracking. Verify sync scope filtering. Test dry-run functionality and sync previews."
+          },
+          {
+            "id": 8,
+            "title": "Create scheduled sync mechanism",
+            "description": "Implement automated background sync process with configurable intervals",
+            "dependencies": [
+              4,
+              6
+            ],
+            "details": "Build scheduled sync using cron jobs or task queue system (15-minute default interval). Implement smart sync that detects and processes only recent changes. Add sync health monitoring and alerting. Include configurable sync intervals and enable/disable controls.",
+            "status": "pending",
+            "testStrategy": "Test scheduled sync execution and interval configuration. Verify smart sync change detection. Test sync monitoring and alerting systems."
+          },
+          {
+            "id": 9,
+            "title": "Implement label and metadata handling",
+            "description": "Build system for syncing Linear labels and metadata with proper JSON storage",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement label synchronization storing names and colors in JSON format. Handle label hierarchy and categorization. Sync Linear custom fields and metadata. Include label search and filtering capabilities. Add label usage analytics and cleanup routines.",
+            "status": "pending",
+            "testStrategy": "Test label synchronization and JSON storage. Verify custom field mapping. Test label filtering and search functionality."
+          },
+          {
+            "id": 10,
+            "title": "Build comprehensive sync logging system",
+            "description": "Create detailed logging and monitoring for all sync operations",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement comprehensive sync logging in linear_sync_log table tracking all operations, errors, and performance metrics. Include sync duration, records processed, errors encountered, and recovery actions. Build log retention policies and analytics dashboard for sync health monitoring.",
+            "status": "pending",
+            "testStrategy": "Test logging for all sync operation types. Verify log retention and cleanup processes. Test sync analytics and monitoring dashboard."
+          },
+          {
+            "id": 11,
+            "title": "Implement error handling and retry logic",
+            "description": "Build robust error handling with exponential backoff and retry mechanisms",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement comprehensive error handling for API failures, network issues, and data validation errors. Build retry logic with exponential backoff and maximum retry limits. Add circuit breaker pattern for sustained failures. Include error categorization and alerting for critical issues.",
+            "status": "pending",
+            "testStrategy": "Test error handling with various failure scenarios. Verify retry logic and backoff algorithms. Test circuit breaker functionality and recovery."
+          },
+          {
+            "id": 12,
+            "title": "Implement rate limiting and performance optimization",
+            "description": "Add rate limiting awareness and optimize sync performance for large datasets",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Implement Linear API rate limit awareness and adaptive throttling. Optimize database queries and bulk operations for large datasets. Add caching mechanisms for frequently accessed data. Include performance monitoring and optimization recommendations. Implement connection pooling and resource management.",
+            "status": "pending",
+            "testStrategy": "Test rate limiting compliance under load. Verify performance with large datasets. Test caching effectiveness and database optimization."
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "title": "Build Linear webhook endpoint",
+        "description": "Create webhook receiver for real-time Linear updates with signature verification and event processing",
+        "details": "Implement POST /api/webhooks/linear endpoint. Add Linear-Signature verification using webhook secret. Parse webhook payloads for issue created/updated/archived and project archived events. Trigger single-issue sync for issue events. Handle project archive events (auto-archive portal projects). Create sync log entries for webhook operations. Implement proper error handling (log errors but return 200 OK to prevent Linear retries).",
+        "testStrategy": "Test webhook signature verification. Verify processing of all Linear webhook event types. Test error handling and logging. Validate that failed syncs don't block webhook acknowledgment.",
+        "priority": "high",
+        "dependencies": [
+          11
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create webhook endpoint and routing",
+            "description": "Set up POST /api/webhooks/linear endpoint with Express router configuration and basic request handling",
+            "dependencies": [],
+            "details": "Create new webhook router file, define POST route for /api/webhooks/linear, set up Express middleware for JSON parsing, implement basic endpoint structure with request/response handling, add route to main app configuration",
+            "status": "pending",
+            "testStrategy": "Test endpoint accessibility and basic request handling with mock payloads"
+          },
+          {
+            "id": 2,
+            "title": "Implement Linear signature verification",
+            "description": "Add webhook signature verification using Linear-Signature header and webhook secret for security",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement HMAC SHA-256 signature verification using webhook secret from environment, parse Linear-Signature header, create signature validation middleware, handle signature mismatch with 401 response, add timing-safe comparison for security",
+            "status": "pending",
+            "testStrategy": "Test signature verification with valid and invalid signatures, verify timing attack protection"
+          },
+          {
+            "id": 3,
+            "title": "Build webhook payload parser and validator",
+            "description": "Parse and validate incoming Linear webhook payloads to extract event type and data",
+            "dependencies": [
+              2
+            ],
+            "details": "Create payload validation schema for Linear webhook structure, parse event type from webhook data, validate required fields for each event type, implement payload sanitization, handle malformed payloads with appropriate error responses",
+            "status": "pending",
+            "testStrategy": "Test payload parsing with various Linear event types and malformed data"
+          },
+          {
+            "id": 4,
+            "title": "Implement issue event handling logic",
+            "description": "Handle Linear issue created, updated, and archived events with appropriate processing logic",
+            "dependencies": [
+              3
+            ],
+            "details": "Create event handlers for issue.create, issue.update, and issue.remove events, extract issue data from webhook payload, validate issue belongs to mapped project, prepare data for sync system integration, implement event-specific logic for each type",
+            "status": "pending",
+            "testStrategy": "Test issue event processing with mock Linear webhook payloads for all event types"
+          },
+          {
+            "id": 5,
+            "title": "Implement project archive event handling",
+            "description": "Handle Linear project archived events to auto-archive corresponding portal projects",
+            "dependencies": [
+              3
+            ],
+            "details": "Create handler for project.remove events, identify corresponding portal project from Linear project ID, implement auto-archive logic for portal projects, update project status and related tasks, log project archive operations",
+            "status": "pending",
+            "testStrategy": "Test project archive event processing and portal project status updates"
+          },
+          {
+            "id": 6,
+            "title": "Build sync triggering integration",
+            "description": "Integrate webhook events with existing sync system to trigger single-issue synchronization",
+            "dependencies": [
+              4,
+              5
+            ],
+            "details": "Connect webhook handlers to Linear sync service, implement single-issue sync triggering for issue events, handle sync queue management, pass issue ID and event type to sync system, implement async processing to avoid webhook timeouts",
+            "status": "pending",
+            "testStrategy": "Test sync triggering from webhook events and verify async processing"
+          },
+          {
+            "id": 7,
+            "title": "Implement error handling and logging",
+            "description": "Add comprehensive error handling with proper HTTP responses and logging for webhook operations",
+            "dependencies": [
+              6
+            ],
+            "details": "Implement try-catch blocks for all webhook operations, log errors without exposing sensitive data, always return 200 OK to prevent Linear retries, create detailed sync log entries for webhook operations, add monitoring for webhook failures",
+            "status": "pending",
+            "testStrategy": "Test error scenarios and verify 200 OK responses prevent Linear retries"
+          },
+          {
+            "id": 8,
+            "title": "Create comprehensive webhook testing suite",
+            "description": "Build complete test suite covering all webhook functionality including security and error scenarios",
+            "dependencies": [
+              7
+            ],
+            "details": "Create unit tests for signature verification, integration tests for event processing, mock Linear webhook payloads for all event types, test error handling scenarios, performance tests for webhook processing speed, security tests for signature validation",
+            "status": "pending",
+            "testStrategy": "Comprehensive test suite covering security, functionality, performance, and error scenarios"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "title": "Create Linear sync status dashboard",
+        "description": "Build comprehensive Linear integration dashboard with sync history, status monitoring, and manual controls",
+        "details": "Create Linear integration dashboard showing: current sync status (last sync time, success/failure, records synced), next scheduled sync time, manual 'Sync Now' button. Display mapped projects table with client names, task counts, last sync timestamps. Build sync history table with pagination, filtering by status (success/failed), sync type indicators. Include error message display for failed syncs. Show all timestamps in agency timezone.",
+        "testStrategy": "Test dashboard data accuracy and real-time updates. Verify manual sync triggering. Test sync history filtering and pagination. Validate timestamp display in agency timezone.",
+        "priority": "medium",
+        "dependencies": [
+          12
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design dashboard layout and navigation structure",
+            "description": "Create the overall dashboard layout with navigation sidebar, main content areas, and responsive design framework for the Linear sync status dashboard",
+            "dependencies": [],
+            "details": "Design and implement the main dashboard layout using React components. Create navigation sidebar with sections for sync status, mapped projects, and sync history. Implement responsive grid layout for main content areas. Set up routing structure for different dashboard sections. Create header with breadcrumbs and user context. Ensure mobile-responsive design with collapsible sidebar.",
+            "status": "pending",
+            "testStrategy": "Test responsive layout across different screen sizes. Verify navigation functionality and routing. Test sidebar collapse/expand behavior."
+          },
+          {
+            "id": 2,
+            "title": "Implement sync status monitoring interface",
+            "description": "Build the real-time sync status display showing current sync state, last sync information, and next scheduled sync time",
+            "dependencies": [
+              1
+            ],
+            "details": "Create sync status card component displaying current sync state (idle/running/error). Show last sync timestamp with success/failure indicator and records synced count. Display next scheduled sync time with countdown timer. Implement real-time status updates using WebSocket or polling. Add manual 'Sync Now' button with loading states and confirmation dialogs. Include sync duration and progress indicators.",
+            "status": "pending",
+            "testStrategy": "Test real-time status updates. Verify manual sync trigger functionality. Test loading states and error handling during sync operations."
+          },
+          {
+            "id": 3,
+            "title": "Create mapped projects overview table",
+            "description": "Build the mapped projects table showing client names, task counts, and last sync timestamps with sorting and filtering capabilities",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement mapped projects table component with columns for client name, project name, task count, last sync timestamp, and sync status. Add sorting functionality for all columns. Implement filtering by sync status (success/failed/never synced). Add search functionality for client/project names. Include pagination controls. Display task count statistics and sync health indicators with color-coded status badges.",
+            "status": "pending",
+            "testStrategy": "Test table sorting and filtering functionality. Verify pagination controls. Test search functionality with various queries. Validate data accuracy and real-time updates."
+          },
+          {
+            "id": 4,
+            "title": "Build sync history table with filtering and pagination",
+            "description": "Create comprehensive sync history table with advanced filtering options, pagination, and detailed sync information display",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement sync history table showing sync timestamp, duration, status, records processed, sync type (manual/scheduled), and triggered by information. Add filtering controls for date range, sync status (success/failed), sync type, and specific projects. Implement pagination with configurable page sizes (10/25/50/100). Create expandable rows for detailed error messages and sync logs. Add export functionality for sync history data.",
+            "status": "pending",
+            "testStrategy": "Test filtering functionality with various combinations. Verify pagination controls and page size options. Test expandable rows and error message display. Validate export functionality."
+          },
+          {
+            "id": 5,
+            "title": "Implement timezone-aware timestamp displays",
+            "description": "Set up timezone-aware date/time formatting for all dashboard timestamps using the agency's configured timezone",
+            "dependencies": [
+              2,
+              3,
+              4
+            ],
+            "details": "Implement timezone conversion utility using Luxon library for consistent timestamp formatting. Create reusable timestamp components for different display formats (relative time, full datetime, time only). Configure agency timezone settings and apply to all dashboard timestamps. Implement timezone indicator in dashboard header. Add relative time displays (e.g., '2 hours ago') with hover tooltips showing full timestamp.",
+            "status": "pending",
+            "testStrategy": "Test timezone conversion accuracy with different agency timezones. Verify timestamp formatting consistency across all dashboard components. Test relative time updates and tooltip displays."
+          },
+          {
+            "id": 6,
+            "title": "Add error reporting and notification system",
+            "description": "Implement comprehensive error display interface with detailed error messages, retry options, and notification system for sync failures",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Create error message display components for sync failures with detailed error information and suggested actions. Implement notification system for real-time sync error alerts. Add error categorization (connection errors, authentication failures, data validation errors). Create retry mechanisms for failed syncs with exponential backoff. Implement error logging and persistence for troubleshooting. Add error summary dashboard with error trends and resolution tracking.",
+            "status": "pending",
+            "testStrategy": "Test error message display with various error types. Verify notification system functionality. Test retry mechanisms and error persistence. Validate error categorization and summary displays."
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "title": "Implement document management system",
+        "description": "Build document upload, storage, and management system with Vercel Blob integration",
+        "details": "Create documents table with client_id, project_id (nullable), title, document_type, file_url, file_size, mime_type, uploaded_by. Implement single file upload: type validation (whitelist), 50MB size limit, duplicate filename detection with resolution options (keep both/replace). Build bulk upload (max 10 files) with sequential processing. Integrate Vercel Blob for storage with file compression. Create document list views with filtering, pagination, preview functionality (PDF native viewer).",
+        "testStrategy": "Test file upload validation and size limits. Verify duplicate filename handling. Test bulk upload with mixed file types. Validate Vercel Blob integration and file accessibility.",
+        "priority": "high",
+        "dependencies": [
+          8
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create documents database table and schema",
+            "description": "Design and implement the documents table with all required fields for document metadata storage",
+            "dependencies": [],
+            "details": "Create documents table with fields: id (primary key), client_id (foreign key), project_id (nullable foreign key), title, document_type, file_url, file_size, mime_type, uploaded_by (admin_id), created_at, updated_at. Add proper indexes and foreign key constraints. Include database migration script.",
+            "status": "pending",
+            "testStrategy": "Test table creation, foreign key constraints, and field validations. Verify indexes are properly created."
+          },
+          {
+            "id": 2,
+            "title": "Implement file upload validation system",
+            "description": "Build comprehensive file validation including type checking, size limits, and security scanning",
+            "dependencies": [
+              1
+            ],
+            "details": "Create file validation middleware with whitelist for allowed file types (PDF, DOC, DOCX, XLS, XLSX, JPG, PNG). Implement 50MB size limit validation. Add MIME type verification and file signature checking for security. Include malicious file detection and sanitization.",
+            "status": "pending",
+            "testStrategy": "Test file type validation with various formats. Verify size limit enforcement. Test malicious file detection and rejection."
+          },
+          {
+            "id": 3,
+            "title": "Integrate Vercel Blob storage service",
+            "description": "Set up Vercel Blob integration for secure cloud file storage with compression",
+            "dependencies": [
+              2
+            ],
+            "details": "Configure Vercel Blob client with authentication. Implement file upload to Blob storage with automatic compression for supported formats. Create utility functions for file URL generation, deletion, and metadata retrieval. Handle upload errors and retry logic.",
+            "status": "pending",
+            "testStrategy": "Test Blob upload and retrieval functionality. Verify file compression works correctly. Test error handling and retry mechanisms."
+          },
+          {
+            "id": 4,
+            "title": "Build duplicate filename detection and resolution",
+            "description": "Implement system to detect duplicate filenames and provide resolution options",
+            "dependencies": [
+              3
+            ],
+            "details": "Create duplicate detection logic that checks existing filenames within client/project scope. Implement resolution options: keep both (auto-rename with suffix), replace existing file (with confirmation), or cancel upload. Store original filename separately from storage filename.",
+            "status": "pending",
+            "testStrategy": "Test duplicate detection accuracy. Verify auto-rename functionality. Test replace option with proper file cleanup."
+          },
+          {
+            "id": 5,
+            "title": "Implement single file upload functionality",
+            "description": "Create single file upload interface with real-time progress and validation feedback",
+            "dependencies": [
+              4
+            ],
+            "details": "Build upload component with drag-and-drop support, progress bar, and immediate validation feedback. Integrate with validation system and Blob storage. Include upload cancellation, error handling, and success confirmation. Add metadata form for title and document type.",
+            "status": "pending",
+            "testStrategy": "Test upload progress tracking. Verify validation feedback and error messages. Test drag-and-drop functionality across browsers."
+          },
+          {
+            "id": 6,
+            "title": "Build bulk upload processing system",
+            "description": "Create bulk upload functionality supporting up to 10 files with sequential processing",
+            "dependencies": [
+              5
+            ],
+            "details": "Implement bulk upload interface with file queue management. Process files sequentially to avoid overwhelming storage service. Show individual file progress and overall progress. Handle partial failures gracefully with retry options for failed files. Limit to 10 files maximum.",
+            "status": "pending",
+            "testStrategy": "Test bulk upload with maximum file count. Verify sequential processing and error handling. Test partial failure scenarios and retry functionality."
+          },
+          {
+            "id": 7,
+            "title": "Create document preview and listing system",
+            "description": "Build document list views with filtering, pagination, and native PDF preview functionality",
+            "dependencies": [
+              6
+            ],
+            "details": "Create document listing interface with filtering by document type, client, project, and date range. Implement pagination with configurable page sizes. Build native PDF preview modal with zoom controls. Add thumbnail generation for image files. Include search functionality by filename and metadata.",
+            "status": "pending",
+            "testStrategy": "Test filtering and pagination performance. Verify PDF preview functionality across browsers. Test search accuracy and thumbnail generation."
+          },
+          {
+            "id": 8,
+            "title": "Implement document security and access controls",
+            "description": "Build comprehensive security testing and access control validation for document management",
+            "dependencies": [
+              7
+            ],
+            "details": "Implement role-based access controls ensuring clients can only access their documents. Add download logging and access audit trails. Test for common security vulnerabilities: path traversal, unauthorized access, file inclusion attacks. Implement secure file serving with temporary URLs and access tokens.",
+            "status": "pending",
+            "testStrategy": "Test access controls with different user roles. Verify file security against common attack vectors. Test audit logging and temporary URL generation."
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "title": "Build updates system with rich text editor",
+        "description": "Create client communication system with rich text updates supporting media content",
+        "details": "Create updates table with client_id, project_id (nullable), title, content, published_at, admin_id. Implement rich text editor supporting: bold, italic, lists, links, images, videos, GIFs, YouTube embeds. Build update management UI: create/edit forms, client-level vs project-level assignment, publish/draft states. Create update feed views for admin and client portals. Handle media upload and embedding with proper validation and storage.",
+        "testStrategy": "Test rich text editor functionality with all media types. Verify update creation and editing workflows. Test client vs project assignment logic. Validate media upload and embedding.",
+        "priority": "high",
+        "dependencies": [
+          14
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create updates database table schema",
+            "description": "Design and implement the updates table with all required fields for storing client communications",
+            "dependencies": [],
+            "details": "Create updates table with client_id (foreign key), project_id (nullable foreign key), title (varchar 255), content (text), published_at (timestamp nullable), admin_id (foreign key), created_at, updated_at. Add proper indexes on client_id, project_id, and published_at for query performance. Include soft delete functionality with deleted_at field.",
+            "status": "pending",
+            "testStrategy": "Test table creation, foreign key constraints, and basic CRUD operations. Verify indexes improve query performance."
+          },
+          {
+            "id": 2,
+            "title": "Integrate rich text editor with media support",
+            "description": "Implement and configure a rich text editor component supporting all required formatting and media types",
+            "dependencies": [
+              1
+            ],
+            "details": "Integrate TipTap or Quill editor with support for bold, italic, lists, links, images, videos, GIFs, and YouTube embeds. Configure editor toolbar with all formatting options. Implement custom extensions for media embedding with proper validation. Add drag-and-drop support for media files. Ensure editor output is properly sanitized.",
+            "status": "pending",
+            "testStrategy": "Test all formatting options and media embedding. Verify drag-and-drop functionality. Test content sanitization against XSS attacks."
+          },
+          {
+            "id": 3,
+            "title": "Build media upload and storage system",
+            "description": "Create secure media upload functionality with validation and cloud storage integration",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement media upload endpoint with file type validation (images: jpg, png, gif, webp; videos: mp4, webm). Set file size limits and implement virus scanning. Configure AWS S3 or similar for storage with proper access controls. Generate optimized thumbnails for images. Implement progress tracking for large uploads.",
+            "status": "pending",
+            "testStrategy": "Test file upload with various formats and sizes. Verify validation rules and security measures. Test thumbnail generation and storage functionality."
+          },
+          {
+            "id": 4,
+            "title": "Create update management UI forms",
+            "description": "Build comprehensive forms for creating and editing updates with all required functionality",
+            "dependencies": [
+              3
+            ],
+            "details": "Create update creation/editing forms with rich text editor, title input, client/project assignment dropdowns, and publish/draft toggle. Implement auto-save functionality to prevent data loss. Add preview mode for content review before publishing. Include media management within the form with upload progress indicators.",
+            "status": "pending",
+            "testStrategy": "Test form validation, auto-save functionality, and preview mode. Verify client/project assignment logic and publish/draft workflows."
+          },
+          {
+            "id": 5,
+            "title": "Implement client vs project assignment logic",
+            "description": "Build the business logic for assigning updates to clients or specific projects",
+            "dependencies": [
+              4
+            ],
+            "details": "Implement update assignment logic where updates can be client-level (visible across all projects) or project-specific. Create validation to ensure project belongs to selected client. Build filtering system for update feeds based on assignment. Implement permissions checking for update visibility.",
+            "status": "pending",
+            "testStrategy": "Test assignment validation and permissions. Verify correct filtering in update feeds. Test edge cases with project reassignment."
+          },
+          {
+            "id": 6,
+            "title": "Build admin update management interface",
+            "description": "Create comprehensive admin interface for managing updates with listing, filtering, and bulk operations",
+            "dependencies": [
+              5
+            ],
+            "details": "Build admin updates listing page with search, filtering by client/project/status, and sorting options. Implement bulk operations for publishing/unpublishing updates. Add quick edit functionality and duplicate update feature. Include update statistics and engagement metrics display.",
+            "status": "pending",
+            "testStrategy": "Test search and filtering functionality. Verify bulk operations work correctly. Test performance with large numbers of updates."
+          },
+          {
+            "id": 7,
+            "title": "Create client portal update feed",
+            "description": "Build the client-facing update feed with proper filtering and responsive design",
+            "dependencies": [
+              6
+            ],
+            "details": "Create responsive update feed for client portal showing only published updates assigned to their account or projects. Implement infinite scroll or pagination for performance. Add filtering by project and date range. Include media lightbox for images and embedded video players. Ensure mobile-friendly display.",
+            "status": "pending",
+            "testStrategy": "Test update visibility permissions. Verify responsive design across devices. Test media display and interaction functionality."
+          },
+          {
+            "id": 8,
+            "title": "Implement content validation and security",
+            "description": "Add comprehensive content validation, sanitization, and security measures for update content",
+            "dependencies": [
+              7
+            ],
+            "details": "Implement HTML sanitization to prevent XSS attacks while preserving rich text formatting. Add content validation for YouTube URLs and embed codes. Implement rate limiting for update creation and media uploads. Add content moderation hooks and audit logging for all update operations.",
+            "status": "pending",
+            "testStrategy": "Test XSS prevention and content sanitization. Verify YouTube embed validation. Test rate limiting and audit logging functionality."
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "title": "Create admin dashboard interface",
+        "description": "Build main admin dashboard with navigation, statistics, and timezone-aware displays",
+        "details": "Design admin dashboard layout with navigation sidebar, main content area, user profile dropdown. Display key statistics: total clients, active projects, recent activity, sync status. Implement timezone-aware date/time displays using Luxon library. Create responsive navigation with mobile support. Build quick action buttons and recent activity feed. Include Linear integration status indicators and quick sync controls.",
+        "testStrategy": "Test dashboard responsiveness across devices. Verify timezone-aware displays with different agency timezones. Test navigation functionality and quick actions. Validate statistics accuracy.",
+        "priority": "medium",
+        "dependencies": [
+          13,
+          15
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design and implement dashboard layout structure",
+            "description": "Create the main dashboard layout with navigation sidebar, header, and content area components",
+            "dependencies": [],
+            "details": "Build the overall dashboard layout structure including navigation sidebar with menu items, top header with user profile dropdown, main content area for statistics and widgets. Implement proper CSS Grid/Flexbox layout for responsive behavior. Create reusable layout components following existing design patterns.",
+            "status": "pending",
+            "testStrategy": "Test layout responsiveness across desktop, tablet, and mobile viewports. Verify proper navigation behavior and header functionality."
+          },
+          {
+            "id": 2,
+            "title": "Implement dashboard statistics aggregation and display",
+            "description": "Build statistics widgets showing total clients, active projects, recent activity, and sync status",
+            "dependencies": [
+              1
+            ],
+            "details": "Create API endpoints to aggregate dashboard statistics from the database. Build dashboard widgets to display key metrics: total clients count, active projects count, recent activity timeline, Linear sync status indicators. Implement real-time updates where appropriate and caching for performance.",
+            "status": "pending",
+            "testStrategy": "Verify statistics accuracy by comparing with actual database counts. Test widget loading states and error handling. Validate real-time updates functionality."
+          },
+          {
+            "id": 3,
+            "title": "Create timezone-aware date and time components",
+            "description": "Implement Luxon-based timezone handling for all dashboard timestamps and dates",
+            "dependencies": [],
+            "details": "Integrate Luxon library for timezone management. Create reusable date/time components that display timestamps in the agency's configured timezone. Build timezone selector for user preferences. Implement relative time displays (e.g., '2 hours ago') and absolute timestamps with proper formatting.",
+            "status": "pending",
+            "testStrategy": "Test timezone displays with different agency timezones. Verify correct timestamp formatting and relative time calculations. Test timezone switching functionality."
+          },
+          {
+            "id": 4,
+            "title": "Build responsive navigation with mobile support",
+            "description": "Implement responsive navigation system with mobile-friendly sidebar and menu interactions",
+            "dependencies": [
+              1
+            ],
+            "details": "Create responsive navigation that collapses to hamburger menu on mobile devices. Implement smooth animations for sidebar open/close states. Add keyboard navigation support and accessibility features. Build breadcrumb navigation for deeper pages and active state indicators for current page.",
+            "status": "pending",
+            "testStrategy": "Test navigation responsiveness across all device sizes. Verify touch interactions and keyboard navigation. Test accessibility compliance with screen readers."
+          },
+          {
+            "id": 5,
+            "title": "Implement quick actions and recent activity feed",
+            "description": "Build quick action buttons and real-time activity feed with Linear integration status",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Create quick action buttons for common tasks: add new client, sync Linear data, view reports. Build recent activity feed showing latest client actions, document uploads, Linear sync events. Include Linear integration status indicators and quick sync controls. Implement activity filtering and pagination.",
+            "status": "pending",
+            "testStrategy": "Test quick action functionality and proper routing. Verify activity feed real-time updates and filtering. Test Linear integration status display and manual sync controls."
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "title": "Build client portal interface foundation",
+        "description": "Create client-facing portal with routing, authentication, and navigation structure",
+        "details": "Implement client portal routing: portal.storespark.co/[subdomain]. Create client authentication middleware with magic link session validation. Build client portal navigation: left sidebar (collapsible on mobile), dashboard, projects, tasks, documents, updates sections. Implement timezone detection and display (client's local timezone). Create portal header with client info and logout functionality. Add loading states and error boundaries.",
+        "testStrategy": "Test client portal routing with subdomain capture. Verify authentication middleware and session handling. Test navigation responsiveness and mobile collapsing. Validate timezone detection and display.",
+        "priority": "high",
+        "dependencies": [
+          4
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement subdomain routing for client portal",
+            "description": "Set up Next.js routing to handle portal.storespark.co/[subdomain] pattern and extract client subdomain from URL",
+            "dependencies": [],
+            "details": "Configure Next.js routing with dynamic subdomain capture using middleware or custom routing. Extract subdomain from request headers, validate against client database, and set up routing context for the entire portal application. Handle edge cases like www subdomain and invalid subdomains.",
+            "status": "pending",
+            "testStrategy": "Test subdomain extraction with various URL patterns. Verify routing works with valid and invalid subdomains. Test middleware performance and error handling."
+          },
+          {
+            "id": 2,
+            "title": "Create client authentication middleware",
+            "description": "Build authentication middleware for magic link session validation and client session management",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement middleware to validate magic link sessions, check authentication state, and redirect unauthenticated users. Integrate with existing auth system, handle session expiration, and provide client context to authenticated pages. Include CSRF protection and secure session handling.",
+            "status": "pending",
+            "testStrategy": "Test magic link validation flow. Verify session management and expiration handling. Test authentication redirects and middleware performance."
+          },
+          {
+            "id": 3,
+            "title": "Build responsive portal navigation sidebar",
+            "description": "Create collapsible left sidebar navigation with dashboard, projects, tasks, documents, and updates sections",
+            "dependencies": [
+              2
+            ],
+            "details": "Build responsive sidebar component with navigation menu items: Dashboard, Projects, Tasks, Documents, Updates. Implement mobile-first collapsible behavior with hamburger toggle. Add active state highlighting, smooth transitions, and accessibility features. Ensure proper z-index layering and touch interactions.",
+            "status": "pending",
+            "testStrategy": "Test sidebar responsiveness across devices. Verify mobile collapse functionality and touch interactions. Test navigation state persistence and accessibility compliance."
+          },
+          {
+            "id": 4,
+            "title": "Implement timezone detection and handling",
+            "description": "Add client timezone detection and display functionality for all dates and times",
+            "dependencies": [],
+            "details": "Implement timezone detection using browser Intl API and store client timezone preference. Use Luxon library for timezone-aware date formatting and display. Create utility functions for consistent date/time formatting across the portal. Handle timezone changes and daylight saving transitions.",
+            "status": "pending",
+            "testStrategy": "Test timezone detection accuracy. Verify date formatting in different timezones. Test daylight saving transitions and timezone preference persistence."
+          },
+          {
+            "id": 5,
+            "title": "Create portal header with client info",
+            "description": "Build portal header component displaying client information and logout functionality",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Create header component with client name/company display, current timezone indicator, and logout button. Include portal branding and responsive design. Add user avatar placeholder, last login time display, and smooth logout flow with session cleanup. Ensure header remains fixed during scroll.",
+            "status": "pending",
+            "testStrategy": "Test header display with client data. Verify logout functionality and session cleanup. Test responsive behavior and scroll positioning."
+          },
+          {
+            "id": 6,
+            "title": "Add loading states and error boundaries",
+            "description": "Implement loading states for all portal sections and error boundaries for graceful error handling",
+            "dependencies": [
+              3
+            ],
+            "details": "Create loading components for navigation, page transitions, and data fetching. Implement React error boundaries to catch and display user-friendly error messages. Add skeleton loaders for content areas, loading spinners for actions, and retry mechanisms for failed requests. Include fallback UI for network errors.",
+            "status": "pending",
+            "testStrategy": "Test loading states during slow connections. Verify error boundary functionality with intentional errors. Test retry mechanisms and fallback UI display."
+          },
+          {
+            "id": 7,
+            "title": "Integrate portal layout and routing structure",
+            "description": "Combine all portal components into cohesive layout with proper routing and state management",
+            "dependencies": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "details": "Integrate sidebar navigation, header, and main content area into unified portal layout. Set up Next.js routing structure for all portal sections. Implement layout persistence across route changes, proper loading states during navigation, and responsive breakpoint handling. Add portal-wide context providers for client data and timezone.",
+            "status": "pending",
+            "testStrategy": "Test complete portal navigation flow. Verify layout persistence and responsive behavior. Test state management across route changes and component integration."
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "title": "Implement client portal dashboard",
+        "description": "Build client dashboard with project overview, recent activity, and key metrics in client timezone",
+        "details": "Create client dashboard showing: welcome message with client name, active projects overview with progress bars, recent updates feed, upcoming due dates, document counts, last login tracking. Display all dates/times in client's timezone using Luxon. Implement responsive card layout for statistics. Show project status badges and completion percentages. Include quick navigation to projects and recent documents.",
+        "testStrategy": "Test dashboard data accuracy for client context. Verify timezone display in client's local timezone. Test responsive layout across devices. Validate project progress calculations and recent activity feeds.",
+        "priority": "high",
+        "dependencies": [
+          17
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create dashboard layout and structure",
+            "description": "Set up the main dashboard page component with responsive card layout structure and basic routing",
+            "dependencies": [],
+            "details": "Create dashboard page component with responsive CSS Grid/Flexbox layout. Implement card containers for different metrics sections: welcome, projects overview, recent activity, upcoming dates. Set up proper routing and navigation integration. Use mobile-first responsive design approach with breakpoints for tablet and desktop views.",
+            "status": "pending",
+            "testStrategy": "Test responsive layout across different screen sizes. Verify proper card arrangement and spacing on mobile, tablet, and desktop viewports."
+          },
+          {
+            "id": 2,
+            "title": "Implement client-specific data aggregation",
+            "description": "Build data fetching functions to aggregate client-specific metrics including project counts, document counts, and last login tracking",
+            "dependencies": [
+              1
+            ],
+            "details": "Create database queries and API endpoints to fetch client-specific data: total projects count, active projects count, document counts by project, last login timestamp, upcoming due dates. Implement data aggregation functions that calculate statistics based on client context. Ensure proper error handling and loading states.",
+            "status": "pending",
+            "testStrategy": "Test data aggregation accuracy for different client scenarios. Verify correct counts and calculations. Test error handling for missing or invalid client data."
+          },
+          {
+            "id": 3,
+            "title": "Build project progress calculation system",
+            "description": "Implement logic to calculate and display project completion percentages with status badges and progress bars",
+            "dependencies": [
+              2
+            ],
+            "details": "Create functions to calculate project completion based on status, dates, and milestones. Implement progress bar components with visual indicators. Design status badge system with appropriate colors and labels. Calculate overall portfolio progress and individual project percentages. Handle edge cases for projects without clear completion metrics.",
+            "status": "pending",
+            "testStrategy": "Test progress calculations for various project states. Verify accuracy of completion percentages. Test visual components (progress bars, badges) render correctly with different values."
+          },
+          {
+            "id": 4,
+            "title": "Create recent activity feed component",
+            "description": "Build component to display recent project updates, document uploads, and system activities in chronological order",
+            "dependencies": [
+              2
+            ],
+            "details": "Create activity feed component that displays recent activities: project status changes, document uploads, notes additions. Implement proper sorting by timestamp, activity type filtering, and pagination for large activity lists. Design activity items with icons, descriptions, and timestamps. Include links to related projects or documents.",
+            "status": "pending",
+            "testStrategy": "Test activity feed displays recent items correctly. Verify sorting and filtering functionality. Test pagination and link navigation to related entities."
+          },
+          {
+            "id": 5,
+            "title": "Implement timezone-aware date displays",
+            "description": "Integrate Luxon library to display all dates and times in the client's configured timezone",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Install and configure Luxon for timezone handling. Create utility functions to convert UTC timestamps to client timezone. Update all date displays (last login, due dates, activity timestamps, project dates) to show in client's local timezone. Implement timezone detection or allow timezone configuration in client settings. Format dates consistently across the dashboard.",
+            "status": "pending",
+            "testStrategy": "Test timezone conversion accuracy for various client timezones. Verify date formatting consistency. Test edge cases like daylight saving time transitions."
+          },
+          {
+            "id": 6,
+            "title": "Integrate navigation and polish dashboard",
+            "description": "Add quick navigation links, finalize styling, and optimize dashboard performance with loading states",
+            "dependencies": [
+              5
+            ],
+            "details": "Implement quick navigation buttons to projects list, recent documents, and settings. Add loading states and skeleton screens for data fetching. Optimize dashboard performance with proper data caching and efficient re-rendering. Polish visual design with consistent spacing, typography, and color scheme. Add hover states and animations for interactive elements.",
+            "status": "pending",
+            "testStrategy": "Test navigation links work correctly. Verify loading states display appropriately during data fetching. Test dashboard performance with large datasets. Validate visual design consistency and accessibility."
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "title": "Build client portal projects and tasks views",
+        "description": "Create client-facing project list and task detail views with Linear task data",
+        "details": "Implement client projects list: show only active/completed projects (hide archived), display project titles, status badges, progress bars, start/end dates in client timezone. Build project detail view: project information, task list from Linear sync, progress visualization, associated documents and updates. Create task list with filtering by status, labels as badges, due dates in client timezone. NO task comments (Linear comments not synced). Include project timeline and completion status.",
+        "testStrategy": "Test project visibility rules (archived projects hidden). Verify task data from Linear sync. Test filtering and timezone displays. Validate progress calculations and status badges.",
+        "priority": "high",
+        "dependencies": [
+          11,
+          18
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create project listing page with filtering and display",
+            "description": "Build the main projects list view showing only active/completed projects with status filtering, progress bars, and client timezone dates",
+            "dependencies": [],
+            "details": "Implement projects list component with filtering to hide archived projects. Display project titles, status badges (Active/Completed), progress bars showing completion percentage, start/end dates formatted in client timezone using Luxon. Add responsive card/table layout with proper loading states and empty states when no projects exist.",
+            "status": "pending",
+            "testStrategy": "Test project visibility rules ensure archived projects are hidden. Verify status badges display correctly. Test progress bar calculations and timezone date formatting. Validate responsive layout on mobile devices."
+          },
+          {
+            "id": 2,
+            "title": "Build project detail view with information display",
+            "description": "Create detailed project view showing comprehensive project information, metadata, and navigation structure",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement project detail page component displaying project title, description, status, start/end dates, client information, and project metadata. Include breadcrumb navigation and back to projects link. Show project timeline with key milestones and completion status indicators.",
+            "status": "pending",
+            "testStrategy": "Test project detail page loads correctly with all metadata. Verify breadcrumb navigation functions properly. Test timeline display and completion status accuracy."
+          },
+          {
+            "id": 3,
+            "title": "Integrate Linear task data into project views",
+            "description": "Connect Linear sync data to display tasks within project context with proper data mapping",
+            "dependencies": [
+              2
+            ],
+            "details": "Integrate with existing Linear sync system to fetch and display task data for each project. Map Linear task statuses to client-friendly status labels. Ensure task data is properly filtered and associated with correct projects. Handle cases where Linear sync may be unavailable or delayed.",
+            "status": "pending",
+            "testStrategy": "Test Linear task data integration with various project states. Verify task-to-project associations are correct. Test error handling when Linear sync is unavailable."
+          },
+          {
+            "id": 4,
+            "title": "Create task list component with filtering capabilities",
+            "description": "Build task listing component with status filtering, label badges, and due date display in client timezone",
+            "dependencies": [
+              3
+            ],
+            "details": "Implement task list component displaying tasks from Linear sync data. Add filtering by task status (To Do, In Progress, Done, etc.). Show task labels as colored badges, due dates formatted in client timezone, and task priorities. Include sorting options by due date, status, and creation date.",
+            "status": "pending",
+            "testStrategy": "Test task filtering by all available statuses. Verify label badges display with correct colors. Test due date timezone conversion accuracy. Validate sorting functionality works properly."
+          },
+          {
+            "id": 5,
+            "title": "Implement progress visualization and status badges",
+            "description": "Build visual progress indicators and status badge components for projects and tasks",
+            "dependencies": [
+              4
+            ],
+            "details": "Create reusable progress bar component with percentage display and color coding based on project status. Implement status badge component with consistent styling for different states (Active, Completed, In Progress, etc.). Add progress calculations based on task completion rates and project milestones.",
+            "status": "pending",
+            "testStrategy": "Test progress calculations match actual task completion rates. Verify status badges use consistent colors and styling. Test progress visualization updates when task statuses change."
+          },
+          {
+            "id": 6,
+            "title": "Handle timezone display and formatting throughout views",
+            "description": "Implement consistent timezone handling for all dates and times displayed in projects and tasks views",
+            "dependencies": [
+              5
+            ],
+            "details": "Use Luxon library to format all dates and times in client's configured timezone. Implement timezone-aware date formatting functions for start dates, end dates, due dates, and creation timestamps. Ensure consistent date format across all project and task views.",
+            "status": "pending",
+            "testStrategy": "Test timezone conversion accuracy for various timezones. Verify date formatting consistency across all views. Test edge cases like daylight saving time transitions."
+          },
+          {
+            "id": 7,
+            "title": "Add project timeline and completion tracking",
+            "description": "Create project timeline visualization showing key milestones and overall completion status tracking",
+            "dependencies": [
+              6
+            ],
+            "details": "Implement project timeline component showing project start, key milestones, current progress, and completion dates. Add completion percentage tracking based on task completion rates. Include visual indicators for project phases and important deadlines. Integrate with existing project data to show accurate progress.",
+            "status": "pending",
+            "testStrategy": "Test timeline displays correctly with project milestones. Verify completion tracking reflects actual progress. Test timeline responsiveness and visual clarity on different screen sizes."
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "title": "Implement client portal documents and updates views",
+        "description": "Build client document browser and updates feed with preview functionality",
+        "details": "Create documents section: list all client and project documents, filter by type and project, show upload dates in client timezone, implement PDF preview (browser native), download functionality. Build updates feed: chronological list of client and project updates, rich text content display, filter by project, show publish dates in client timezone. Implement search functionality for documents and updates. Add pagination with user-selectable page sizes (10/25/50).",
+        "testStrategy": "Test document filtering and preview functionality. Verify PDF preview in various browsers. Test updates feed display and filtering. Validate search functionality and pagination.",
+        "priority": "high",
+        "dependencies": [
+          14,
+          15,
+          19
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create documents table and data model",
+            "description": "Design and implement the documents database table with proper relationships to clients and projects, including all required fields for document metadata and storage references.",
+            "dependencies": [],
+            "details": "Create documents table with fields: id, client_id, project_id (nullable), title, document_type, file_url, file_size, mime_type, uploaded_by, upload_date, created_at, updated_at. Add foreign key constraints to clients and projects tables. Create indexes for efficient querying by client_id, project_id, and document_type. Implement proper data validation and constraints.",
+            "status": "pending",
+            "testStrategy": "Test table creation and constraints. Verify foreign key relationships work correctly. Test data insertion with various combinations of client_id and project_id values."
+          },
+          {
+            "id": 2,
+            "title": "Build document listing and filtering UI",
+            "description": "Create the document browser interface with filtering capabilities by type, project, and upload date, including proper timezone display for upload timestamps.",
+            "dependencies": [
+              1
+            ],
+            "details": "Build document list component with filtering options: document type dropdown, project filter, date range picker. Display documents in a table/grid with title, type, upload date (in client timezone using Luxon), file size. Implement real-time filtering without page refresh. Add sorting capabilities by upload date, title, and file size. Include visual indicators for different document types.",
+            "status": "pending",
+            "testStrategy": "Test filtering functionality with various combinations. Verify timezone display shows correct client local time. Test sorting operations and visual rendering of document metadata."
+          },
+          {
+            "id": 3,
+            "title": "Implement PDF preview functionality",
+            "description": "Add browser-native PDF preview capability for document viewing without requiring downloads, with fallback handling for unsupported browsers.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement PDF preview using browser's native PDF viewer via iframe or embed tags. Add preview modal/overlay with document title and navigation controls. Implement fallback handling for browsers that don't support native PDF preview. Add loading states and error handling for failed preview attempts. Ensure preview works with Vercel Blob storage URLs.",
+            "status": "pending",
+            "testStrategy": "Test PDF preview across different browsers (Chrome, Firefox, Safari, Edge). Verify preview modal functionality and navigation controls. Test fallback behavior for unsupported file types or browsers."
+          },
+          {
+            "id": 4,
+            "title": "Build updates feed data model and backend",
+            "description": "Create the updates database table and backend API endpoints for managing client and project updates with rich text content support.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create updates table with fields: id, client_id, project_id (nullable), title, content (rich text), publish_date, created_at, updated_at, published_by. Implement API endpoints for fetching updates with filtering by client_id, project_id, and date range. Add support for rich text content storage and retrieval. Create indexes for efficient querying and sorting by publish_date.",
+            "status": "pending",
+            "testStrategy": "Test updates table creation and data insertion. Verify API endpoints return correct filtered data. Test rich text content storage and retrieval accuracy."
+          },
+          {
+            "id": 5,
+            "title": "Create updates feed UI with rich text display",
+            "description": "Build the chronological updates feed interface with rich text rendering, project filtering, and proper timezone display for publish dates.",
+            "dependencies": [
+              4
+            ],
+            "details": "Create updates feed component displaying chronological list of updates. Implement rich text content rendering using appropriate HTML display. Add project filter dropdown for updates. Display publish dates in client timezone using Luxon. Include visual indicators for different update types and project association. Add infinite scroll or pagination for performance.",
+            "status": "pending",
+            "testStrategy": "Test rich text content rendering with various formatting. Verify chronological ordering and project filtering. Test timezone display accuracy for publish dates."
+          },
+          {
+            "id": 6,
+            "title": "Implement search functionality for documents and updates",
+            "description": "Add comprehensive search capability across both documents and updates with real-time filtering and result highlighting.",
+            "dependencies": [
+              3,
+              5
+            ],
+            "details": "Implement search functionality that queries both documents (by title, type) and updates (by title, content). Add search input with real-time results and debouncing. Include search result highlighting and categorization (documents vs updates). Implement advanced search options like date range and type filters. Add search history and recent searches for better UX.",
+            "status": "pending",
+            "testStrategy": "Test search functionality across different content types. Verify search result accuracy and highlighting. Test search performance with large datasets and real-time filtering behavior."
+          },
+          {
+            "id": 7,
+            "title": "Add pagination controls with customizable page sizes",
+            "description": "Implement pagination for both documents and updates views with user-selectable page sizes (10/25/50) and proper navigation controls.",
+            "dependencies": [
+              6
+            ],
+            "details": "Add pagination component with page size selector (10, 25, 50 items per page). Implement page navigation controls (first, previous, next, last, direct page input). Store user's page size preference in browser storage. Add total count display and current page indicators. Ensure pagination works with filtering and search functionality. Implement URL parameter support for bookmarkable pages.",
+            "status": "pending",
+            "testStrategy": "Test pagination functionality with different page sizes. Verify pagination works correctly with filtering and search. Test user preference persistence and URL parameter handling."
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "title": "Implement responsive design and mobile optimization",
+        "description": "Ensure full responsive design across all interfaces with mobile-first approach and touch optimization",
+        "details": "Implement responsive breakpoints: mobile (320px+), tablet (768px+), desktop (1024px+). Optimize admin and client portal navigation for mobile: collapsible sidebars, touch-friendly interactions, readable fonts. Create mobile-optimized forms with proper input types and validation. Implement touch gestures for document preview and list interactions. Test across devices and browsers. Ensure accessibility standards (WCAG 2.1 AA compliance).",
+        "testStrategy": "Test responsive design across device sizes and orientations. Verify touch interactions and mobile navigation. Test form usability on mobile devices. Validate accessibility with screen readers and keyboard navigation.",
+        "priority": "high",
+        "dependencies": [
+          20
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Establish responsive breakpoint strategy and CSS organization",
+            "description": "Set up mobile-first responsive design foundation with breakpoints for mobile (320px+), tablet (768px+), and desktop (1024px+)",
+            "dependencies": [],
+            "details": "Define CSS custom properties for breakpoints, establish mobile-first media query strategy, organize CSS architecture with responsive utilities, implement fluid typography scale, and create responsive grid system. Set up CSS variables for consistent spacing and sizing across breakpoints.",
+            "status": "pending",
+            "testStrategy": "Test breakpoint transitions across different screen sizes. Verify CSS organization allows for maintainable responsive code. Validate fluid typography scales properly."
+          },
+          {
+            "id": 2,
+            "title": "Optimize admin and client portal navigation for mobile",
+            "description": "Transform desktop navigation into mobile-friendly collapsible sidebars with touch-optimized interactions",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement hamburger menu for mobile navigation, create collapsible sidebar with smooth animations, optimize touch targets (minimum 44px), improve readability with larger fonts, add swipe gestures for navigation, and ensure proper focus management for keyboard users.",
+            "status": "pending",
+            "testStrategy": "Test navigation usability on various mobile devices. Verify touch targets meet accessibility guidelines. Test keyboard navigation and focus management."
+          },
+          {
+            "id": 3,
+            "title": "Create mobile-optimized forms with proper input validation",
+            "description": "Redesign all forms for mobile with appropriate input types, validation, and touch-friendly interactions",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement mobile-specific input types (tel, email, date), optimize form layout for vertical screens, add proper autocomplete attributes, implement inline validation with clear error messaging, ensure proper keyboard types display, and optimize form spacing for touch interaction.",
+            "status": "pending",
+            "testStrategy": "Test form usability across mobile devices. Verify proper keyboard types appear for different input fields. Test validation messaging and error handling on mobile."
+          },
+          {
+            "id": 4,
+            "title": "Implement touch gestures for document and list interactions",
+            "description": "Add touch-friendly gestures for document preview, list navigation, and interactive elements",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement pinch-to-zoom for document previews, add swipe gestures for list item actions, create touch-friendly scroll behavior, optimize drag-and-drop for mobile, implement pull-to-refresh where appropriate, and ensure touch feedback with proper visual states.",
+            "status": "pending",
+            "testStrategy": "Test touch gestures across different mobile devices and operating systems. Verify gesture conflicts don't interfere with native browser behaviors. Test document preview interactions."
+          },
+          {
+            "id": 5,
+            "title": "Implement WCAG 2.1 AA accessibility compliance",
+            "description": "Ensure all responsive design changes meet accessibility standards with proper focus management and screen reader support",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Implement proper heading hierarchy, ensure sufficient color contrast ratios, add proper ARIA labels and roles, implement skip navigation links, ensure keyboard navigation works on mobile, add screen reader announcements for dynamic content, and provide alternative text for all images.",
+            "status": "pending",
+            "testStrategy": "Test with screen readers (VoiceOver, TalkBack). Verify keyboard navigation on mobile devices. Run automated accessibility audits and manual testing for WCAG 2.1 AA compliance."
+          },
+          {
+            "id": 6,
+            "title": "Conduct comprehensive cross-device and browser testing",
+            "description": "Perform thorough testing across multiple devices, browsers, and orientations to ensure consistent responsive behavior",
+            "dependencies": [
+              4,
+              5
+            ],
+            "details": "Test on iOS Safari, Android Chrome, mobile Firefox, and mobile Edge. Verify functionality across different screen sizes and orientations. Test performance on lower-end devices, validate touch interactions, check form submissions, and ensure consistent visual appearance across platforms.",
+            "status": "pending",
+            "testStrategy": "Create testing matrix for device/browser combinations. Use browser developer tools and real devices for testing. Document any device-specific issues and their resolutions."
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "title": "Add loading states, error handling, and user feedback",
+        "description": "Implement comprehensive loading states, error boundaries, and user feedback systems",
+        "details": "Create loading skeletons for all data-loading interfaces. Implement toast notification system for success/error messages. Build custom 404 and 500 error pages with helpful messaging and navigation. Add confirmation dialogs for destructive actions (delete, archive). Implement optimistic updates where appropriate. Create error boundaries with fallback UI. Add progress indicators for file uploads and sync operations. Include empty states with helpful CTAs.",
+        "testStrategy": "Test loading states during slow network conditions. Verify error handling and user feedback. Test confirmation dialogs and optimistic updates. Validate error boundary functionality and custom error pages.",
+        "priority": "medium",
+        "dependencies": [
+          21
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement loading skeletons and progress indicators",
+            "description": "Create reusable loading skeleton components for data-loading interfaces and implement progress indicators for file uploads and sync operations",
+            "dependencies": [],
+            "details": "Build skeleton components for lists, cards, and detail views. Implement progress bars for file uploads with percentage display. Add spinner components for async operations. Create loading states for all data fetching scenarios including client lists, project details, and document views.",
+            "status": "pending",
+            "testStrategy": "Test loading states during slow network conditions and verify skeleton components render correctly before data loads"
+          },
+          {
+            "id": 2,
+            "title": "Build toast notification system",
+            "description": "Implement comprehensive toast notification system for success, error, warning, and info messages throughout the application",
+            "dependencies": [],
+            "details": "Create toast component with different variants (success, error, warning, info). Implement toast provider context for global state management. Add auto-dismiss functionality with configurable duration. Include action buttons for undo operations. Ensure toasts are accessible and properly positioned.",
+            "status": "pending",
+            "testStrategy": "Test toast notifications for all user actions and verify proper styling, positioning, and auto-dismiss functionality"
+          },
+          {
+            "id": 3,
+            "title": "Create error boundaries and custom error pages",
+            "description": "Implement React error boundaries with fallback UI and build custom 404 and 500 error pages with helpful messaging and navigation",
+            "dependencies": [],
+            "details": "Build error boundary components that catch JavaScript errors and display fallback UI. Create custom 404 page with navigation suggestions and search functionality. Design 500 error page with contact information and retry options. Implement error reporting to admin dashboard.",
+            "status": "pending",
+            "testStrategy": "Test error boundary functionality by triggering JavaScript errors and verify custom error pages display correctly with proper navigation"
+          },
+          {
+            "id": 4,
+            "title": "Implement confirmation dialogs for destructive actions",
+            "description": "Build reusable confirmation dialog components for delete, archive, and other destructive operations with proper warning messages",
+            "dependencies": [],
+            "details": "Create modal confirmation dialog component with customizable title, message, and action buttons. Implement specific confirmation flows for client deletion, project archiving, document removal. Add warning indicators and require explicit confirmation. Include keyboard navigation and accessibility features.",
+            "status": "pending",
+            "testStrategy": "Test confirmation dialogs for all destructive actions and verify they prevent accidental deletions while maintaining good UX"
+          },
+          {
+            "id": 5,
+            "title": "Add empty states and optimistic updates",
+            "description": "Create helpful empty state components with CTAs and implement optimistic updates for better perceived performance",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Design empty state components for client lists, project dashboards, document folders with helpful messaging and action buttons. Implement optimistic updates for form submissions, status changes, and data mutations. Add rollback functionality for failed optimistic updates with error handling.",
+            "status": "pending",
+            "testStrategy": "Test empty states display correctly when no data exists and verify optimistic updates provide immediate feedback with proper error recovery"
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "title": "Implement performance optimization and caching",
+        "description": "Optimize application performance with caching, database query optimization, and asset optimization",
+        "details": "Optimize database queries with proper indexing, connection pooling, pagination strategies. Implement caching for Linear sync data, client portal data with appropriate TTL. Optimize images and assets with Next.js optimization features. Implement lazy loading for large lists and documents. Add database query optimization with Prisma query analysis. Configure CDN for static assets. Implement proper error handling for API calls with retry logic.",
+        "testStrategy": "Test application performance with Lighthouse audits (target: 90+ score). Verify caching effectiveness and TTL behavior. Test large dataset handling and pagination performance. Validate API response times under load.",
+        "priority": "medium",
+        "dependencies": [
+          22
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Analyze and optimize database queries with indexing",
+            "description": "Conduct comprehensive database query analysis to identify slow queries and implement proper indexing strategies for optimal performance.",
+            "dependencies": [],
+            "details": "Use Prisma query analysis tools to identify slow queries. Create database indexes for frequently queried columns (client_id, project_id, created_at, status fields). Implement connection pooling configuration. Add query performance monitoring and logging. Optimize N+1 queries with proper includes and selects.",
+            "status": "pending",
+            "testStrategy": "Test query performance before and after optimization. Verify index usage with query explain plans. Benchmark database response times under load."
+          },
+          {
+            "id": 2,
+            "title": "Implement caching strategy for Linear sync and portal data",
+            "description": "Design and implement a comprehensive caching system for Linear synchronization data and client portal information with appropriate TTL policies.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement Redis caching for Linear sync data (TTL: 5-10 minutes), client dashboard data (TTL: 30 minutes), project lists (TTL: 15 minutes). Create cache invalidation strategies for data updates. Implement cache warming for frequently accessed data. Add cache hit/miss monitoring.",
+            "status": "pending",
+            "testStrategy": "Test cache effectiveness and TTL behavior. Verify cache invalidation on data updates. Monitor cache hit rates and performance improvements."
+          },
+          {
+            "id": 3,
+            "title": "Optimize images and assets with Next.js features",
+            "description": "Implement Next.js Image optimization and configure static asset optimization for improved loading performance.",
+            "dependencies": [],
+            "details": "Configure Next.js Image component with proper sizing and lazy loading. Implement WebP format conversion and responsive images. Optimize static assets (CSS, JS) with compression and minification. Configure proper image caching headers and formats.",
+            "status": "pending",
+            "testStrategy": "Test image loading performance and format optimization. Verify lazy loading behavior and responsive image delivery."
+          },
+          {
+            "id": 4,
+            "title": "Implement lazy loading for large lists and documents",
+            "description": "Add lazy loading functionality for document lists, project lists, and other large datasets to improve initial page load performance.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement virtual scrolling for large document lists. Add pagination with infinite scroll for project lists. Implement lazy loading for document previews and thumbnails. Create loading states and skeleton components for better UX.",
+            "status": "pending",
+            "testStrategy": "Test lazy loading behavior with large datasets. Verify smooth scrolling and loading performance. Test loading states and error handling."
+          },
+          {
+            "id": 5,
+            "title": "Configure CDN for static assets",
+            "description": "Set up and configure Content Delivery Network for static assets to improve global loading performance.",
+            "dependencies": [
+              3
+            ],
+            "details": "Configure Vercel Edge Network for static asset delivery. Implement proper cache headers for different asset types. Set up asset versioning and cache busting strategies. Configure geographic distribution and edge caching policies.",
+            "status": "pending",
+            "testStrategy": "Test asset loading times from different geographic locations. Verify cache headers and asset versioning. Monitor CDN performance metrics."
+          },
+          {
+            "id": 6,
+            "title": "Implement API optimization with retry logic",
+            "description": "Optimize API calls with proper error handling, retry mechanisms, and request/response optimization.",
+            "dependencies": [
+              2
+            ],
+            "details": "Implement exponential backoff retry logic for failed API calls. Add request deduplication for duplicate calls. Implement API response caching where appropriate. Add proper error handling and user feedback for API failures. Optimize API payload sizes and response formats.",
+            "status": "pending",
+            "testStrategy": "Test API retry logic under failure conditions. Verify request deduplication and error handling. Monitor API response times and success rates."
+          },
+          {
+            "id": 7,
+            "title": "Setup performance monitoring and measurement",
+            "description": "Implement comprehensive performance monitoring system and conduct Lighthouse audits to measure optimization effectiveness.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "details": "Set up Core Web Vitals monitoring and reporting. Configure Lighthouse CI for automated performance audits (target: 90+ score). Implement real user monitoring (RUM) for performance metrics. Create performance dashboards and alerting for regression detection.",
+            "status": "pending",
+            "testStrategy": "Conduct comprehensive Lighthouse audits across all pages. Test Core Web Vitals metrics under various conditions. Verify monitoring accuracy and alert functionality."
+          }
+        ]
+      },
+      {
+        "id": 24,
+        "title": "Setup deployment and production configuration",
+        "description": "Configure production deployment to Vercel with database, environment variables, and domain setup",
+        "details": "Configure Vercel deployment with proper environment variables, database connection (Supabase production), domain configuration for portal.storespark.co. Set up production Linear webhook endpoint configuration. Configure Resend for production email delivery. Implement proper security headers, CORS policies, rate limiting. Set up monitoring and error tracking. Configure automatic deployments from git repository. Test production environment thoroughly.",
+        "testStrategy": "Test full deployment pipeline from development to production. Verify all integrations work in production environment. Test domain routing and SSL certificates. Validate webhook functionality and email delivery in production.",
+        "priority": "high",
+        "dependencies": [
+          23
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 25,
+        "title": "Create comprehensive testing and documentation",
+        "description": "Implement testing suite and create user documentation for production launch",
+        "details": "Create unit tests for core functions, integration tests for API endpoints, end-to-end tests for user workflows. Test Linear integration thoroughly with various scenarios. Create user documentation with screenshots: admin guide (client management, Linear setup, document uploads), client guide (portal navigation, document access). Create deployment guide and troubleshooting documentation. Implement security testing and vulnerability scanning. Prepare launch checklist and rollback procedures.",
+        "testStrategy": "Run full test suite with 95%+ coverage. Execute end-to-end tests for all user workflows. Perform security audit and penetration testing. Validate documentation accuracy with actual user scenarios.",
+        "priority": "high",
+        "dependencies": [
+          24
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set up testing framework and basic test structure",
+            "description": "Initialize testing framework with Jest/Vitest, set up test configuration, create basic test file structure and testing utilities",
+            "dependencies": [],
+            "details": "Install and configure testing framework (Jest or Vitest), set up test configuration files, create test directory structure with folders for unit, integration, and e2e tests. Set up testing utilities, mocks, and helper functions. Configure test scripts in package.json and ensure tests can run in CI/CD environment.",
+            "status": "pending",
+            "testStrategy": "Verify test framework runs correctly and can execute sample tests"
+          },
+          {
+            "id": 2,
+            "title": "Implement unit tests for core authentication and user management",
+            "description": "Create comprehensive unit tests for authentication middleware, user management functions, and security utilities",
+            "dependencies": [
+              1
+            ],
+            "details": "Write unit tests for authentication middleware, JWT token handling, password hashing/validation, user creation/update functions, permission checking utilities. Mock external dependencies and database calls. Achieve 95%+ coverage for core auth functions. Test edge cases like expired tokens, invalid credentials, and malformed data.",
+            "status": "pending",
+            "testStrategy": "Run unit tests with coverage reporting, ensure 95%+ coverage for auth modules"
+          },
+          {
+            "id": 3,
+            "title": "Create unit tests for client management and CRUD operations",
+            "description": "Develop unit tests for client CRUD operations, subdomain generation, validation logic, and business rules",
+            "dependencies": [
+              1
+            ],
+            "details": "Write unit tests for client creation, update, archive functions, subdomain generation and uniqueness validation, email format validation, timezone handling. Test client filtering, sorting, and pagination logic. Mock database operations and test error handling for duplicate emails, invalid data, and constraint violations.",
+            "status": "pending",
+            "testStrategy": "Verify all client management functions work correctly with edge cases and validation rules"
+          },
+          {
+            "id": 4,
+            "title": "Build integration tests for API endpoints",
+            "description": "Create integration tests for all REST API endpoints including authentication, client management, and Linear sync APIs",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Set up test database and API test environment. Write integration tests for all API endpoints: authentication (login/logout), client CRUD operations, Linear integration endpoints, file upload/download, admin dashboard APIs. Test request/response formats, status codes, error handling, and authentication middleware. Use supertest or similar for HTTP testing.",
+            "status": "pending",
+            "testStrategy": "Run integration tests against test database, verify API contracts and error responses"
+          },
+          {
+            "id": 5,
+            "title": "Implement comprehensive Linear integration testing",
+            "description": "Create extensive test suite for Linear API integration, sync operations, error handling, and data mapping",
+            "dependencies": [
+              4
+            ],
+            "details": "Write tests for Linear API authentication, project mapping, task synchronization, webhook handling, error recovery mechanisms. Mock Linear API responses for various scenarios: successful syncs, API failures, rate limiting, network timeouts. Test sync history tracking, status updates, and manual sync triggering. Verify data integrity and mapping accuracy.",
+            "status": "pending",
+            "testStrategy": "Mock Linear API and test all sync scenarios including failure cases and recovery"
+          },
+          {
+            "id": 6,
+            "title": "Create end-to-end test scenarios for user workflows",
+            "description": "Develop automated E2E tests covering complete user journeys for both admin and client portals",
+            "dependencies": [
+              4
+            ],
+            "details": "Set up Playwright or Cypress for E2E testing. Create test scenarios: admin login and client management workflow, client portal navigation and document access, Linear integration setup and sync monitoring, file upload and download processes. Test responsive design across devices and browsers. Include screenshot comparison for UI consistency.",
+            "status": "pending",
+            "testStrategy": "Run E2E tests in multiple browsers, verify complete user workflows function correctly"
+          },
+          {
+            "id": 7,
+            "title": "Perform security testing and vulnerability scanning",
+            "description": "Conduct comprehensive security audit including penetration testing, vulnerability scanning, and security compliance validation",
+            "dependencies": [
+              5,
+              6
+            ],
+            "details": "Implement automated security scanning with tools like OWASP ZAP or Snyk. Test for common vulnerabilities: SQL injection, XSS, CSRF, authentication bypass, authorization flaws. Verify secure file handling, data encryption, and API security. Test rate limiting and brute force protection. Document security findings and remediation steps.",
+            "status": "pending",
+            "testStrategy": "Use automated security tools and manual testing to identify vulnerabilities"
+          },
+          {
+            "id": 8,
+            "title": "Create admin user documentation with screenshots",
+            "description": "Develop comprehensive admin guide covering client management, Linear setup, and system administration",
+            "dependencies": [
+              7
+            ],
+            "details": "Create detailed admin documentation with step-by-step guides: client onboarding process, Linear integration configuration, document management, user permissions, troubleshooting common issues. Include annotated screenshots for each major workflow. Cover advanced features like bulk operations, reporting, and system monitoring. Format as searchable HTML or PDF guide.",
+            "status": "pending",
+            "testStrategy": "Validate documentation accuracy by following guides with real user scenarios"
+          },
+          {
+            "id": 9,
+            "title": "Develop client user documentation and portal guide",
+            "description": "Create user-friendly client portal guide with navigation instructions and feature explanations",
+            "dependencies": [
+              8
+            ],
+            "details": "Write client-focused documentation covering: portal navigation, document access and download, project viewing, contact information updates, troubleshooting login issues. Include visual guides with screenshots, FAQ section, and quick reference cards. Create both detailed guide and quick-start tutorial. Ensure language is non-technical and accessible.",
+            "status": "pending",
+            "testStrategy": "Test documentation with actual client users and gather feedback on clarity"
+          },
+          {
+            "id": 10,
+            "title": "Prepare deployment guides and launch procedures",
+            "description": "Create comprehensive deployment documentation, launch checklist, and rollback procedures for production deployment",
+            "dependencies": [
+              9
+            ],
+            "details": "Document complete deployment process: environment setup, database migrations, configuration requirements, security hardening steps. Create production launch checklist with pre-launch testing, go-live procedures, post-launch monitoring. Develop rollback procedures for various failure scenarios. Include monitoring setup, backup procedures, and incident response protocols.",
+            "status": "pending",
+            "testStrategy": "Validate deployment procedures in staging environment matching production setup"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-11-11T00:06:34.197Z",
+      "updated": "2025-11-11T00:06:34.198Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+# Task ID: 20
+# Title: Implement client portal documents and updates views
+# Status: pending
+# Dependencies: 14, 15, 19
+# Priority: high
+# Description: Build client document browser and updates feed with preview functionality
+# Details:
+Create documents section: list all client and project documents, filter by type and project, show upload dates in client timezone, implement PDF preview (browser native), download functionality. Build updates feed: chronological list of client and project updates, rich text content display, filter by project, show publish dates in client timezone. Implement search functionality for documents and updates. Add pagination with user-selectable page sizes (10/25/50).
+
+# Test Strategy:
+Test document filtering and preview functionality. Verify PDF preview in various browsers. Test updates feed display and filtering. Validate search functionality and pagination.
+
+# Subtasks:
+## 1. Create documents table and data model [pending]
+### Dependencies: None
+### Description: Design and implement the documents database table with proper relationships to clients and projects, including all required fields for document metadata and storage references.
+### Details:
+Create documents table with fields: id, client_id, project_id (nullable), title, document_type, file_url, file_size, mime_type, uploaded_by, upload_date, created_at, updated_at. Add foreign key constraints to clients and projects tables. Create indexes for efficient querying by client_id, project_id, and document_type. Implement proper data validation and constraints.
+
+## 2. Build document listing and filtering UI [pending]
+### Dependencies: 20.1
+### Description: Create the document browser interface with filtering capabilities by type, project, and upload date, including proper timezone display for upload timestamps.
+### Details:
+Build document list component with filtering options: document type dropdown, project filter, date range picker. Display documents in a table/grid with title, type, upload date (in client timezone using Luxon), file size. Implement real-time filtering without page refresh. Add sorting capabilities by upload date, title, and file size. Include visual indicators for different document types.
+
+## 3. Implement PDF preview functionality [pending]
+### Dependencies: 20.2
+### Description: Add browser-native PDF preview capability for document viewing without requiring downloads, with fallback handling for unsupported browsers.
+### Details:
+Implement PDF preview using browser's native PDF viewer via iframe or embed tags. Add preview modal/overlay with document title and navigation controls. Implement fallback handling for browsers that don't support native PDF preview. Add loading states and error handling for failed preview attempts. Ensure preview works with Vercel Blob storage URLs.
+
+## 4. Build updates feed data model and backend [pending]
+### Dependencies: 20.1
+### Description: Create the updates database table and backend API endpoints for managing client and project updates with rich text content support.
+### Details:
+Create updates table with fields: id, client_id, project_id (nullable), title, content (rich text), publish_date, created_at, updated_at, published_by. Implement API endpoints for fetching updates with filtering by client_id, project_id, and date range. Add support for rich text content storage and retrieval. Create indexes for efficient querying and sorting by publish_date.
+
+## 5. Create updates feed UI with rich text display [pending]
+### Dependencies: 20.4
+### Description: Build the chronological updates feed interface with rich text rendering, project filtering, and proper timezone display for publish dates.
+### Details:
+Create updates feed component displaying chronological list of updates. Implement rich text content rendering using appropriate HTML display. Add project filter dropdown for updates. Display publish dates in client timezone using Luxon. Include visual indicators for different update types and project association. Add infinite scroll or pagination for performance.
+
+## 6. Implement search functionality for documents and updates [pending]
+### Dependencies: 20.3, 20.5
+### Description: Add comprehensive search capability across both documents and updates with real-time filtering and result highlighting.
+### Details:
+Implement search functionality that queries both documents (by title, type) and updates (by title, content). Add search input with real-time results and debouncing. Include search result highlighting and categorization (documents vs updates). Implement advanced search options like date range and type filters. Add search history and recent searches for better UX.
+
+## 7. Add pagination controls with customizable page sizes [pending]
+### Dependencies: 20.6
+### Description: Implement pagination for both documents and updates views with user-selectable page sizes (10/25/50) and proper navigation controls.
+### Details:
+Add pagination component with page size selector (10, 25, 50 items per page). Implement page navigation controls (first, previous, next, last, direct page input). Store user's page size preference in browser storage. Add total count display and current page indicators. Ensure pagination works with filtering and search functionality. Implement URL parameter support for bookmarkable pages.
+

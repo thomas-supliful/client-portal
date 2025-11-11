@@ -1,0 +1,61 @@
+# Task ID: 10
+# Title: Build Linear project mapping with 1:1 enforcement
+# Status: pending
+# Dependencies: 9
+# Priority: high
+# Description: Create Linear project mapping system with strict 1:1 relationship enforcement and project sync initiation
+# Details:
+Fetch Linear projects for selected team via API. Implement 1:1 mapping enforcement: filter dropdown to show only unmapped Linear projects, database unique constraint on linear_project_id. Build project mapping UI: client selection, Linear project dropdown (unmapped only), option to create new portal project or map to existing. Handle mapping creation/update with immediate initial sync trigger. Display clear error messages for attempted duplicate mappings.
+
+# Test Strategy:
+Test Linear project fetching and filtering. Verify 1:1 mapping enforcement at database and UI level. Test both new project creation and existing project mapping scenarios. Validate initial sync triggering.
+
+# Subtasks:
+## 1. Set up Linear projects API fetching service [pending]
+### Dependencies: None
+### Description: Create service to fetch Linear projects for a selected team using the Linear API
+### Details:
+Implement a service that uses the Linear SDK to fetch all projects for a given team. Include proper error handling, pagination support if needed, and caching mechanism to avoid excessive API calls. The service should return project data including id, name, description, and status.
+
+## 2. Implement database schema for project mappings [pending]
+### Dependencies: 10.1
+### Description: Create database tables and constraints for storing Linear project mappings with 1:1 enforcement
+### Details:
+Create project_mappings table with columns: id, client_id, linear_project_id (unique), portal_project_id (unique), created_at, updated_at. Add unique constraints on linear_project_id to enforce 1:1 mapping. Include foreign key relationships and proper indexing for performance.
+
+## 3. Build Linear project filtering logic [pending]
+### Dependencies: 10.2
+### Description: Implement logic to filter Linear projects to show only unmapped projects in dropdowns
+### Details:
+Create a service that compares fetched Linear projects with existing mappings in the database. Filter out already mapped projects and return only available projects for new mappings. Include efficient querying to minimize database calls.
+
+## 4. Create project mapping UI form [pending]
+### Dependencies: 10.3
+### Description: Build user interface for creating new project mappings with client and Linear project selection
+### Details:
+Create a form with client selection dropdown, filtered Linear project dropdown (showing only unmapped projects), and radio buttons for 'Create new portal project' vs 'Map to existing project'. Include form validation, loading states, and proper error message display.
+
+## 5. Implement new portal project creation flow [pending]
+### Dependencies: 10.4
+### Description: Build functionality to create new portal projects when mapping Linear projects
+### Details:
+Implement service to create new portal projects with data from Linear project (name, description). Include project setup with default settings, proper permission assignment, and integration with existing project creation workflows.
+
+## 6. Build existing project mapping functionality [pending]
+### Dependencies: 10.4
+### Description: Implement ability to map Linear projects to existing portal projects
+### Details:
+Create dropdown for existing portal projects (excluding already mapped ones). Implement validation to prevent mapping conflicts and ensure proper project selection. Include project preview/details to help users make informed mapping decisions.
+
+## 7. Implement mapping validation and error handling [pending]
+### Dependencies: 10.5, 10.6
+### Description: Add comprehensive validation and error handling for project mapping operations
+### Details:
+Implement server-side validation for all mapping operations. Create clear error messages for duplicate mapping attempts, invalid project selections, and API failures. Include rollback mechanisms for failed mapping creations and proper logging for debugging.
+
+## 8. Build initial sync triggering system [pending]
+### Dependencies: 10.7
+### Description: Implement immediate sync initiation when new project mappings are created
+### Details:
+Create service to automatically trigger initial Linear task sync when a new project mapping is established. Include job queuing for background processing, progress tracking, and notification system to inform users when sync completes. Ensure sync can handle large projects efficiently.
+

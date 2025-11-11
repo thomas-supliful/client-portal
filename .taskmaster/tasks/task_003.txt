@@ -1,0 +1,49 @@
+# Task ID: 3
+# Title: Implement Google OAuth authentication for admin
+# Status: pending
+# Dependencies: 2
+# Priority: high
+# Description: Set up NextAuth.js with Google OAuth provider for admin authentication with session management
+# Details:
+Configure NextAuth.js with Google OAuth provider. Create admin allowlist (Mia's email). Implement middleware protection for /admin routes. Set up 30-day sliding session expiry. Store admin profile in database (google_id, email, name, avatar_url, last_login_at). Handle first-time login (create admin record) vs returning user (update timestamp). Add logout functionality with session cleanup.
+
+# Test Strategy:
+Test Google OAuth flow end-to-end. Verify only allowlisted emails can access admin panel. Test session persistence and expiry. Validate middleware protection on admin routes.
+
+# Subtasks:
+## 1. Set up NextAuth.js configuration with Google OAuth provider [pending]
+### Dependencies: None
+### Description: Install NextAuth.js and configure it with Google OAuth provider, including environment variables setup
+### Details:
+Install next-auth package. Create [...nextauth].ts API route. Configure Google OAuth provider with client ID and secret. Set up NEXTAUTH_SECRET and NEXTAUTH_URL environment variables. Configure callback URLs in Google Cloud Console.
+
+## 2. Create admin allowlist and authorization logic [pending]
+### Dependencies: 3.1
+### Description: Implement admin allowlist system to restrict access to specific email addresses
+### Details:
+Create admin allowlist configuration with Mia's email. Implement authorization callback in NextAuth configuration to check if user email is in allowlist. Handle unauthorized login attempts with appropriate error messages.
+
+## 3. Set up middleware for admin route protection [pending]
+### Dependencies: 3.2
+### Description: Create NextAuth middleware to protect /admin routes from unauthorized access
+### Details:
+Create middleware.ts file to protect /admin routes. Configure matcher patterns for admin pages. Implement session verification and redirect logic for unauthenticated users. Handle edge cases for API routes under /admin.
+
+## 4. Configure session management with 30-day sliding expiry [pending]
+### Dependencies: 3.1
+### Description: Set up NextAuth session configuration with 30-day sliding expiry mechanism
+### Details:
+Configure NextAuth session strategy and maxAge to 30 days. Implement sliding session renewal on activity. Set up proper JWT configuration if using JWT strategy. Configure session update frequency and renewal logic.
+
+## 5. Create admin profile database schema and operations [pending]
+### Dependencies: 3.2
+### Description: Design and implement admin profile database table with CRUD operations for user data
+### Details:
+Create admin_profiles table with google_id, email, name, avatar_url, last_login_at fields. Implement database operations for profile creation and updates. Add unique constraints and indexes. Create TypeScript types for admin profile data.
+
+## 6. Implement login flow and logout functionality [pending]
+### Dependencies: 3.3, 3.4, 3.5
+### Description: Build complete login/logout flow with first-time user handling and session cleanup
+### Details:
+Implement signIn callback to handle first-time vs returning user login. Create or update admin profile record on successful login. Update last_login_at timestamp. Implement logout functionality with proper session cleanup and redirect to login page.
+

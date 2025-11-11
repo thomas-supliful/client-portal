@@ -1,0 +1,55 @@
+# Task ID: 8
+# Title: Implement project management system
+# Status: pending
+# Dependencies: 5
+# Priority: high
+# Description: Build project management with CRUD operations, status tracking, and Linear project mapping preparation
+# Details:
+Create projects table with client_id, title, description, status (not_started/in_progress/completed/archived), start_date, end_date, linear_project_id (unique, nullable), completion_date. Build project CRUD operations: creation form with client dropdown, edit functionality, soft delete with impact warnings (documents become client-level). Implement project list with filtering by status/client, sorting, pagination. Create project detail view with statistics and related data sections.
+
+# Test Strategy:
+Test project CRUD operations. Verify status transitions and completion_date handling. Test relationship management (client association). Validate project list filtering and sorting functionality.
+
+# Subtasks:
+## 1. Create projects database table and Prisma schema [pending]
+### Dependencies: None
+### Description: Design and implement the projects table with all required fields including client relationships and Linear integration preparation
+### Details:
+Create projects table with client_id (foreign key), title (string, required), description (text), status enum (not_started/in_progress/completed/archived), start_date, end_date, linear_project_id (unique, nullable), completion_date, created_at, updated_at. Define Prisma schema with proper relationships to clients table and indexes for performance. Include soft delete fields (deleted_at, deleted_by).
+
+## 2. Implement project creation form with client dropdown [pending]
+### Dependencies: 8.1
+### Description: Build project creation interface with client selection, form validation, and proper error handling
+### Details:
+Create project creation form with client dropdown (populated from active clients), title field, description textarea, status selection, start/end date pickers. Implement form validation for required fields, date logic (end date after start date), and client selection. Add proper error handling and success feedback. Include form reset functionality.
+
+## 3. Build project edit functionality with validation [pending]
+### Dependencies: 8.1, 8.2
+### Description: Implement project editing interface with pre-populated data and comprehensive validation
+### Details:
+Create project edit form with pre-populated fields, client change capability (with warnings if documents exist), status transitions with business logic (completion_date auto-set when status becomes completed). Implement validation for status transitions and date constraints. Add change tracking and audit functionality.
+
+## 4. Implement project status management and transitions [pending]
+### Dependencies: 8.1
+### Description: Build status tracking system with proper transitions, completion date handling, and business logic
+### Details:
+Implement status transition logic with validation rules (e.g., archived projects can't become active without reason). Auto-set completion_date when status changes to completed, clear when changed from completed. Add status change audit trail. Implement status badges and visual indicators throughout the UI.
+
+## 5. Create project list with filtering, sorting, and pagination [pending]
+### Dependencies: 8.1, 8.4
+### Description: Build comprehensive project listing interface with advanced filtering and navigation capabilities
+### Details:
+Implement project list view with filtering by status, client, date ranges. Add sorting by title, status, start_date, end_date, created_at. Implement pagination with configurable page sizes. Include search functionality for project titles and descriptions. Add bulk status update capabilities for admin users.
+
+## 6. Build project detail view with statistics and related data [pending]
+### Dependencies: 8.1, 8.4
+### Description: Create comprehensive project detail page showing statistics, related documents, and project timeline
+### Details:
+Design project detail view showing project information, client details, timeline visualization, related documents count and quick links, project notes section, status history. Include project statistics (duration, days remaining, completion percentage if applicable). Add quick actions for common tasks (edit, change status, archive).
+
+## 7. Implement soft delete with impact analysis and warnings [pending]
+### Dependencies: 8.1, 8.6
+### Description: Build project archival system with comprehensive impact analysis and user warnings
+### Details:
+Implement soft delete functionality for projects with impact analysis showing related documents that will become client-level, notes that will be orphaned, and other affected data. Create confirmation dialogs with detailed impact summaries. Implement restore functionality for recently deleted projects. Add admin audit trail for deletion actions.
+

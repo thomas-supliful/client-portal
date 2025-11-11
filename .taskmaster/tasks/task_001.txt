@@ -1,0 +1,43 @@
+# Task ID: 1
+# Title: Setup development environment and project structure
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Initialize Next.js project with TypeScript, configure development tools, and set up basic project structure
+# Details:
+Create Next.js 14+ project with TypeScript and App Router. Install shadcn/ui component library with black/white design system. Configure Tailwind CSS, ESLint, Prettier. Set up folder structure: app/, lib/, components/, types/. Install necessary dependencies: NextAuth.js, Prisma, @vercel/blob, Linear SDK, Luxon for timezones, Resend for email. Configure environment variables structure.
+
+# Test Strategy:
+Verify project builds successfully with npm run build. Test development server starts without errors. Validate TypeScript compilation and linting passes.
+
+# Subtasks:
+## 1. Create Next.js project with TypeScript and App Router [pending]
+### Dependencies: None
+### Description: Initialize a new Next.js 14+ project with TypeScript configuration and App Router enabled
+### Details:
+Run `npx create-next-app@latest client-portal --typescript --tailwind --eslint --app --src-dir --import-alias '@/*'`. Verify TypeScript configuration is properly set up with strict mode. Ensure App Router is enabled and working. Clean up default files and components that won't be needed.
+
+## 2. Install and configure core dependencies [pending]
+### Dependencies: 1.1
+### Description: Install essential project dependencies including NextAuth.js, Prisma, and other required packages
+### Details:
+Install NextAuth.js for authentication, Prisma for database ORM, @vercel/blob for file storage, Linear SDK for API integration, Luxon for timezone handling, and Resend for email services. Run `npm install next-auth prisma @vercel/blob @linear/sdk luxon resend` and their TypeScript types where needed.
+
+## 3. Set up shadcn/ui with black/white design system [pending]
+### Dependencies: 1.1
+### Description: Install and configure shadcn/ui component library with a monochrome design system
+### Details:
+Run `npx shadcn-ui@latest init` to set up the component library. Configure the design tokens for a black and white theme in the CSS variables. Install initial components that will be commonly used: Button, Input, Card, Dialog, Dropdown, Badge. Ensure Tailwind CSS is properly configured to work with shadcn/ui.
+
+## 4. Configure development tools and code quality [pending]
+### Dependencies: 1.1
+### Description: Set up ESLint, Prettier, and TypeScript configuration for code quality and consistency
+### Details:
+Configure ESLint with Next.js and TypeScript rules. Set up Prettier with consistent formatting rules (2 spaces, single quotes, trailing commas). Create .eslintrc.json, .prettierrc, and .prettierignore files. Configure TypeScript with strict mode enabled in tsconfig.json. Add scripts to package.json for linting and formatting.
+
+## 5. Create project folder structure and environment configuration [pending]
+### Dependencies: 1.2
+### Description: Establish organized folder structure and set up environment variables template
+### Details:
+Create folder structure: app/ (Next.js App Router), lib/ (utilities and configurations), components/ (reusable UI components), types/ (TypeScript type definitions). Set up environment variables structure in .env.example with placeholders for: NEXTAUTH_URL, NEXTAUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, DATABASE_URL, LINEAR_API_KEY, RESEND_API_KEY, BLOB_READ_WRITE_TOKEN.
+

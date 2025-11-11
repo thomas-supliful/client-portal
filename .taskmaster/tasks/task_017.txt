@@ -1,0 +1,55 @@
+# Task ID: 17
+# Title: Build client portal interface foundation
+# Status: pending
+# Dependencies: 4
+# Priority: high
+# Description: Create client-facing portal with routing, authentication, and navigation structure
+# Details:
+Implement client portal routing: portal.storespark.co/[subdomain]. Create client authentication middleware with magic link session validation. Build client portal navigation: left sidebar (collapsible on mobile), dashboard, projects, tasks, documents, updates sections. Implement timezone detection and display (client's local timezone). Create portal header with client info and logout functionality. Add loading states and error boundaries.
+
+# Test Strategy:
+Test client portal routing with subdomain capture. Verify authentication middleware and session handling. Test navigation responsiveness and mobile collapsing. Validate timezone detection and display.
+
+# Subtasks:
+## 1. Implement subdomain routing for client portal [pending]
+### Dependencies: None
+### Description: Set up Next.js routing to handle portal.storespark.co/[subdomain] pattern and extract client subdomain from URL
+### Details:
+Configure Next.js routing with dynamic subdomain capture using middleware or custom routing. Extract subdomain from request headers, validate against client database, and set up routing context for the entire portal application. Handle edge cases like www subdomain and invalid subdomains.
+
+## 2. Create client authentication middleware [pending]
+### Dependencies: 17.1
+### Description: Build authentication middleware for magic link session validation and client session management
+### Details:
+Implement middleware to validate magic link sessions, check authentication state, and redirect unauthenticated users. Integrate with existing auth system, handle session expiration, and provide client context to authenticated pages. Include CSRF protection and secure session handling.
+
+## 3. Build responsive portal navigation sidebar [pending]
+### Dependencies: 17.2
+### Description: Create collapsible left sidebar navigation with dashboard, projects, tasks, documents, and updates sections
+### Details:
+Build responsive sidebar component with navigation menu items: Dashboard, Projects, Tasks, Documents, Updates. Implement mobile-first collapsible behavior with hamburger toggle. Add active state highlighting, smooth transitions, and accessibility features. Ensure proper z-index layering and touch interactions.
+
+## 4. Implement timezone detection and handling [pending]
+### Dependencies: None
+### Description: Add client timezone detection and display functionality for all dates and times
+### Details:
+Implement timezone detection using browser Intl API and store client timezone preference. Use Luxon library for timezone-aware date formatting and display. Create utility functions for consistent date/time formatting across the portal. Handle timezone changes and daylight saving transitions.
+
+## 5. Create portal header with client info [pending]
+### Dependencies: 17.2, 17.4
+### Description: Build portal header component displaying client information and logout functionality
+### Details:
+Create header component with client name/company display, current timezone indicator, and logout button. Include portal branding and responsive design. Add user avatar placeholder, last login time display, and smooth logout flow with session cleanup. Ensure header remains fixed during scroll.
+
+## 6. Add loading states and error boundaries [pending]
+### Dependencies: 17.3
+### Description: Implement loading states for all portal sections and error boundaries for graceful error handling
+### Details:
+Create loading components for navigation, page transitions, and data fetching. Implement React error boundaries to catch and display user-friendly error messages. Add skeleton loaders for content areas, loading spinners for actions, and retry mechanisms for failed requests. Include fallback UI for network errors.
+
+## 7. Integrate portal layout and routing structure [pending]
+### Dependencies: 17.1, 17.2, 17.3, 17.5, 17.6
+### Description: Combine all portal components into cohesive layout with proper routing and state management
+### Details:
+Integrate sidebar navigation, header, and main content area into unified portal layout. Set up Next.js routing structure for all portal sections. Implement layout persistence across route changes, proper loading states during navigation, and responsive breakpoint handling. Add portal-wide context providers for client data and timezone.
+

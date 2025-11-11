@@ -1,0 +1,61 @@
+# Task ID: 15
+# Title: Build updates system with rich text editor
+# Status: pending
+# Dependencies: 14
+# Priority: high
+# Description: Create client communication system with rich text updates supporting media content
+# Details:
+Create updates table with client_id, project_id (nullable), title, content, published_at, admin_id. Implement rich text editor supporting: bold, italic, lists, links, images, videos, GIFs, YouTube embeds. Build update management UI: create/edit forms, client-level vs project-level assignment, publish/draft states. Create update feed views for admin and client portals. Handle media upload and embedding with proper validation and storage.
+
+# Test Strategy:
+Test rich text editor functionality with all media types. Verify update creation and editing workflows. Test client vs project assignment logic. Validate media upload and embedding.
+
+# Subtasks:
+## 1. Create updates database table schema [pending]
+### Dependencies: None
+### Description: Design and implement the updates table with all required fields for storing client communications
+### Details:
+Create updates table with client_id (foreign key), project_id (nullable foreign key), title (varchar 255), content (text), published_at (timestamp nullable), admin_id (foreign key), created_at, updated_at. Add proper indexes on client_id, project_id, and published_at for query performance. Include soft delete functionality with deleted_at field.
+
+## 2. Integrate rich text editor with media support [pending]
+### Dependencies: 15.1
+### Description: Implement and configure a rich text editor component supporting all required formatting and media types
+### Details:
+Integrate TipTap or Quill editor with support for bold, italic, lists, links, images, videos, GIFs, and YouTube embeds. Configure editor toolbar with all formatting options. Implement custom extensions for media embedding with proper validation. Add drag-and-drop support for media files. Ensure editor output is properly sanitized.
+
+## 3. Build media upload and storage system [pending]
+### Dependencies: 15.2
+### Description: Create secure media upload functionality with validation and cloud storage integration
+### Details:
+Implement media upload endpoint with file type validation (images: jpg, png, gif, webp; videos: mp4, webm). Set file size limits and implement virus scanning. Configure AWS S3 or similar for storage with proper access controls. Generate optimized thumbnails for images. Implement progress tracking for large uploads.
+
+## 4. Create update management UI forms [pending]
+### Dependencies: 15.3
+### Description: Build comprehensive forms for creating and editing updates with all required functionality
+### Details:
+Create update creation/editing forms with rich text editor, title input, client/project assignment dropdowns, and publish/draft toggle. Implement auto-save functionality to prevent data loss. Add preview mode for content review before publishing. Include media management within the form with upload progress indicators.
+
+## 5. Implement client vs project assignment logic [pending]
+### Dependencies: 15.4
+### Description: Build the business logic for assigning updates to clients or specific projects
+### Details:
+Implement update assignment logic where updates can be client-level (visible across all projects) or project-specific. Create validation to ensure project belongs to selected client. Build filtering system for update feeds based on assignment. Implement permissions checking for update visibility.
+
+## 6. Build admin update management interface [pending]
+### Dependencies: 15.5
+### Description: Create comprehensive admin interface for managing updates with listing, filtering, and bulk operations
+### Details:
+Build admin updates listing page with search, filtering by client/project/status, and sorting options. Implement bulk operations for publishing/unpublishing updates. Add quick edit functionality and duplicate update feature. Include update statistics and engagement metrics display.
+
+## 7. Create client portal update feed [pending]
+### Dependencies: 15.6
+### Description: Build the client-facing update feed with proper filtering and responsive design
+### Details:
+Create responsive update feed for client portal showing only published updates assigned to their account or projects. Implement infinite scroll or pagination for performance. Add filtering by project and date range. Include media lightbox for images and embedded video players. Ensure mobile-friendly display.
+
+## 8. Implement content validation and security [pending]
+### Dependencies: 15.7
+### Description: Add comprehensive content validation, sanitization, and security measures for update content
+### Details:
+Implement HTML sanitization to prevent XSS attacks while preserving rich text formatting. Add content validation for YouTube URLs and embed codes. Implement rate limiting for update creation and media uploads. Add content moderation hooks and audit logging for all update operations.
+

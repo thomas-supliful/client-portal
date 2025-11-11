@@ -1,0 +1,1900 @@
+<PRD>
+
+# PortalPro - Stage 1 Product Requirements Document
+
+**Version:** 1.3  
+**Last Updated:** January 2025  
+**Project Type:** Single-Agency MVP Development  
+**Document Owner:** Product Management  
+**Status:** Approved for Development
+
+---
+
+## 1. Introduction
+
+### 1.1 Document purpose
+
+This Product Requirements Document (PRD) defines the complete functional and technical specifications for Stage 1 of PortalPro - a modern client portal platform designed specifically for agencies to deliver exceptional client experiences. This document serves as the single source of truth for all stakeholders including developers, designers, QA engineers, and project managers throughout the development lifecycle.
+
+Stage 1 focuses on building a production-ready Minimum Viable Product (MVP) for single-agency use, specifically tailored for StoreSpark agency to service their own clients. The scope deliberately excludes multi-agency complexity, user permissions systems, and advanced features to ensure rapid delivery of core functionality.
+
+### 1.2 Document scope
+
+This PRD covers:
+- Complete feature specifications and acceptance criteria
+- Technical architecture and technology stack decisions
+- User interface and experience requirements
+- Integration specifications (Linear, Google OAuth, email)
+- Security and authentication requirements
+- Testing and quality assurance criteria
+- Deployment and infrastructure specifications
+
+This document does NOT cover:
+- Stage 2+ features (multi-agency support, white-labeling, advanced integrations)
+- Marketing or go-to-market strategies
+- Pricing or business model considerations
+- Post-launch support procedures
+
+### 1.3 Project background
+
+Agencies struggle to provide professional, centralized experiences for their clients. Information is scattered across email threads, Slack messages, Google Drives, and various project management tools. Clients frequently ask "What's the status?" or "Where can I find that invoice?" This fragmentation creates friction, reduces client satisfaction, and increases support burden on agency teams.
+
+PortalPro solves this by providing a beautiful, branded portal where clients can access everything in one place: project updates, task progress, documents, invoices, and contracts. The platform integrates with Linear for project management, uses Vercel Blob for secure file storage, and provides timezone-aware displays for global clients.
+
+Stage 1 is being developed for StoreSpark, a digital agency, with a single administrator (Mia) managing multiple client portals. Each client receives a unique URL (e.g., portal.storespark.co/acme-corp) and accesses their portal via secure magic links, viewing all information in their local timezone.
+
+---
+
+## 2. Product overview
+
+### 2.1 Product vision
+
+PortalPro transforms how agencies deliver client experiences by providing a centralized, professional portal that makes clients feel valued and informed. The vision is to become the standard client portal solution for agencies worldwide, starting with a rock-solid single-agency foundation.
+
+**For Stage 1:** Build a reliable, beautiful, and functional client portal that StoreSpark can use immediately to service 10-20 clients, establishing the technical foundation and UX patterns that will scale to thousands of agencies in future stages.
+
+### 2.2 Key differentiators
+
+**Versus building custom portals:**
+- 12 weeks to launch vs 6+ months custom development
+- $26K-$32K vs $100K+ custom build
+- Maintained and improved continuously
+- Modern tech stack with best practices built-in
+
+**Versus generic client portals:**
+- Purpose-built for agency workflows
+- Deep Linear integration for task management
+- Unique portal URLs per client (portal.storespark.co/client-name)
+- Timezone-aware displays for global clients
+- Magic link authentication (no password friction)
+- Clean, minimalistic design with shadcn/ui
+
+**Versus project management tools (Monday, Asana, ClickUp):**
+- Client-focused experience (not team collaboration tools)
+- Professional branded portal (not cluttered PM interface)
+- Combines tasks + documents + updates in one place
+- No learning curve for clients
+
+### 2.3 Success criteria
+
+**Technical success metrics:**
+- 95%+ system uptime
+- <2s page load time (p95)
+- <200ms API response time (p95)
+- 90+ Lighthouse performance score
+- Zero critical security vulnerabilities
+- WCAG 2.1 AA accessibility compliance
+
+**Business success metrics:**
+- Client onboarding time <5 minutes
+- Clients can navigate portal without support
+- Agency admin can manage 10+ clients efficiently
+- 100% of clients use portal weekly
+- Positive client feedback on design and usability
+
+**User experience metrics:**
+- Mobile responsive (320px-1024px+)
+- Touch-optimized interactions
+- Clear visual hierarchy and navigation
+- Fast document previews and downloads
+- Intuitive left-side navigation
+
+---
+
+## 3. Goals and objectives
+
+### 3.1 Business goals
+
+**Primary goals:**
+1. **Launch production-ready portal for StoreSpark** within 12 weeks
+2. **Enable management of 10-20 concurrent clients** smoothly
+3. **Reduce client support burden** by 50% (fewer "where is X?" questions)
+4. **Improve client satisfaction** through centralized information access
+5. **Establish technical foundation** for future multi-agency expansion
+
+**Secondary goals:**
+1. Demonstrate ROI through time savings (client onboarding, information sharing)
+2. Gather user feedback to inform Stage 2 priorities
+3. Validate technical architecture decisions
+4. Build reusable component library and design system
+5. Create comprehensive documentation for future development
+
+### 3.2 User goals
+
+**Agency administrator (Mia) goals:**
+- Onboard new clients in under 5 minutes
+- Share project updates, documents, and files efficiently
+- Track all actions with comprehensive activity logging
+- Sync Linear tasks automatically (reduce manual updates)
+- Manage multiple clients from single dashboard
+- Add private client notes for internal reference
+- Monitor project progress at a glance
+- Upload documents individually or in bulk (up to 10 files)
+
+**Client goals:**
+- Access all project information in one place
+- View task progress and Linear updates in real-time
+- Download invoices and contracts easily
+- See project updates without asking for status
+- Preview documents (PDFs) before downloading
+- Navigate intuitively on mobile and desktop
+- View all dates/times in their local timezone
+- Understand project status clearly (active, completed)
+
+### 3.3 Product objectives
+
+**Phase 1 objectives (Weeks 1-2):**
+- Establish development environment and database
+- Implement Google OAuth for admin authentication
+- Create magic link system for client authentication
+- Build basic routing and navigation structure
+- Set up shadcn/ui component library with black/white design
+
+**Phase 2 objectives (Weeks 3-4):**
+- Complete client management CRUD operations
+- Implement unique portal URL generation per client
+- Build client notes system (private, admin-only)
+- Create activity logging system (kept forever)
+- Implement confirmation dialogs and empty states
+- Build admin dashboard with timezone awareness
+
+**Phase 3 objectives (Weeks 5-6):**
+- Integrate Linear API with encrypted key storage
+- Build 1:1 project mapping interface (Linear → Portal)
+- Implement task, label, tag syncing (NO comments)
+- Create webhook receiver for real-time Linear updates
+- Build rich text editor for updates (images, videos, GIFs, YouTube)
+- Implement bulk document upload system (up to 10 files)
+- Add duplicate filename detection and handling
+
+**Phase 4 objectives (Weeks 7-8):**
+- Build complete client portal interface
+- Implement left-side vertical navigation (collapsible mobile)
+- Create dashboard with timezone-aware displays
+- Build project, task, document, and update views
+- Implement filtering and pagination (10, 25, 50 per page)
+- Add PDF preview (native browser viewer)
+- Create custom 404 and 500 error pages
+
+**Phase 5 objectives (Weeks 9-10):**
+- Refine Linear integration and error handling
+- Polish mobile responsive design
+- Implement loading states and skeletons
+- Add micro-interactions and animations
+- Optimize performance (queries, API calls, images)
+- Improve accessibility (keyboard nav, ARIA labels)
+
+**Phase 6 objectives (Weeks 11-12):**
+- Execute comprehensive testing (E2E, manual, security)
+- Fix bugs and address issues
+- Deploy to production (Vercel, Supabase)
+- Configure Linear webhooks and domain routing
+- Create user documentation with screenshots
+- Conduct final QA and launch readiness review
+
+---
+
+## 4. Target audience
+
+### 4.1 Primary users
+
+**Agency Administrator (Mia)**
+
+**Demographics:**
+- Role: Agency Owner / Project Manager
+- Age: 28-45
+- Tech savviness: High
+- Location: United States (timezone: America/New_York)
+
+**Characteristics:**
+- Manages 10-20 active client projects simultaneously
+- Comfortable with project management tools (Linear, Asana)
+- Values efficiency and automation
+- Needs to reduce time spent on client communication
+- Wants professional presentation to clients
+- Works across desktop and mobile devices
+
+**Pain points:**
+- Spending hours updating clients via email
+- Searching for files across Google Drive, Dropbox, email
+- Clients asking repetitive status questions
+- No centralized place to share invoices and contracts
+- Manual task status updates are time-consuming
+- Difficult to track what was shared with whom
+
+**Goals:**
+- Onboard clients quickly and professionally
+- Automate project status updates from Linear
+- Centralize all client information in one portal
+- Reduce support requests and "where is X?" emails
+- Present professional, branded experience to clients
+- Track all actions for accountability
+
+### 4.2 Secondary users
+
+**Agency Clients**
+
+**Demographics:**
+- Roles: Business Owners, Marketing Directors, Startup Founders
+- Age: 30-55
+- Tech savviness: Medium to High
+- Location: Global (various timezones)
+- Industries: E-commerce, SaaS, Professional Services
+
+**Characteristics:**
+- Busy professionals with limited time
+- Want project visibility without constant meetings
+- Need easy access to invoices and documents
+- Prefer self-service over asking questions
+- Access portal on mobile and desktop
+- May be in different timezones than agency
+
+**Pain points:**
+- Unclear project status (need to ask repeatedly)
+- Can't find invoices or contracts when needed
+- Information scattered across email, Slack, tools
+- Difficult to track task progress
+- Time-consuming to request updates
+- Timezone confusion for deadlines and meetings
+
+**Goals:**
+- See project progress at a glance
+- Download invoices and contracts quickly
+- View task status without asking
+- Access all project info in one place
+- Understand timeline and deliverables clearly
+- View dates/times in their local timezone
+
+### 4.3 User personas
+
+**Persona 1: Mia (Agency Administrator)**
+
+> "I need to keep clients informed without spending hours on status updates."
+
+- **Background:** Runs a 5-person digital agency, manages 15 active clients, uses Linear for project management
+- **Daily activities:** Client meetings, project planning, reviewing deliverables, team coordination
+- **Portal usage:** 2-3 hours daily, primarily desktop (MacBook), some mobile (iPhone)
+- **Technical comfort:** Very high - uses Linear, Figma, Notion, Google Workspace daily
+- **Priorities:** Client satisfaction, operational efficiency, professional presentation
+- **Frustrations:** Manual status updates, scattered information, clients asking same questions
+
+**Persona 2: David (E-commerce Client)**
+
+> "I just want to see what's happening with my project without bothering the team."
+
+- **Background:** Runs $5M/year e-commerce brand, hired StoreSpark for website redesign
+- **Daily activities:** Managing operations, marketing strategy, supplier coordination
+- **Portal usage:** 2-3 times per week, 5-10 minutes per session, 60% mobile (iPhone)
+- **Technical comfort:** Medium - comfortable with Shopify, Google Analytics, basic tools
+- **Priorities:** Project visibility, budget control, timeline adherence
+- **Frustrations:** Unclear status, difficult to find documents, time-consuming to get updates
+
+**Persona 3: Sarah (SaaS Startup Founder)**
+
+> "With our team distributed globally, I need to see deadlines in our timezone."
+
+- **Background:** Founded B2B SaaS startup, raised seed round, hired StoreSpark for product marketing
+- **Daily activities:** Product development, fundraising, customer conversations
+- **Portal usage:** Weekly check-ins, primarily desktop (Windows), occasional mobile (Android)
+- **Technical comfort:** High - uses Slack, Jira, Notion, various SaaS tools
+- **Priorities:** Fast iteration, clear communication, budget efficiency
+- **Frustrations:** Timezone confusion, manual status checks, interrupting agency team
+- **Location:** London (timezone: Europe/London) - 5 hours ahead of agency
+
+---
+
+## 5. Features and requirements
+
+### 5.1 Feature overview
+
+**Core features:**
+1. **Authentication System** - Google OAuth (admin), Magic links (clients)
+2. **Client Management** - CRUD operations, unique portal URLs, timezone handling
+3. **Client Notes** - Private admin notes, project assignment, pinning
+4. **Project Management** - Multiple projects per client, status tracking, Linear mapping
+5. **Linear Integration** - 1:1 project mapping, task/label/tag sync, webhook support
+6. **Document Management** - Single & bulk upload, duplicate detection, 30-day recycle bin
+7. **Updates Feed** - Rich text editor, client-level & project-level updates
+8. **Activity Log** - Comprehensive action tracking, kept forever, export capability
+9. **Client Portal** - Dashboard, projects, tasks, documents, updates views
+10. **Navigation** - Left-side vertical nav, mobile collapsible, timezone-aware displays
+
+**Supporting features:**
+- Confirmation dialogs for destructive actions
+- Empty states with helpful CTAs
+- Custom 404 and 500 error pages
+- Pagination with selectable page sizes (10, 25, 50)
+- PDF preview (native browser viewer)
+- Responsive design (mobile, tablet, desktop)
+- Loading states and skeletons
+- Toast notifications for actions
+
+### 5.2 Authentication and access control
+
+#### 5.2.1 Admin authentication (Google OAuth)
+
+**Requirement ID:** AUTH-101  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin logs in using "Sign in with Google" button
+- System validates Google OAuth credentials
+- On first login, create admin profile in database (google_id, email, name, avatar_url)
+- On subsequent logins, update last_login_at timestamp
+- Session duration: 30 days (sliding expiry - extends on each request)
+- No session expiry warnings shown to user
+- Session never expires during active usage
+- Admin panel URL: portal.storespark.co/admin
+- Only authorized Google accounts can access (Mia's email in allowlist)
+
+**Technical requirements:**
+- Implement NextAuth.js with Google Provider
+- Store Google ID, email, name, avatar in admins table
+- JWT token management with secure cookies
+- Middleware protection for /admin routes
+- CSRF protection enabled
+- Redirect to admin dashboard after successful login
+- Logout functionality (clears session, redirects to login)
+
+**Non-functional requirements:**
+- OAuth redirect completes in <2 seconds
+- Session tokens encrypted and HTTP-only
+- Secure cookie settings (SameSite=Lax, Secure in production)
+
+**Acceptance criteria:**
+- ✅ Admin can click "Sign in with Google" and authorize
+- ✅ System creates or updates admin profile
+- ✅ Admin redirected to dashboard after login
+- ✅ Session persists for 30 days with activity
+- ✅ Session extends on each authenticated request
+- ✅ Unauthorized Google accounts are rejected
+- ✅ Admin can logout and session is cleared
+- ✅ /admin routes are protected (redirect to login if not authenticated)
+
+---
+
+#### 5.2.2 Client authentication (magic links)
+
+**Requirement ID:** AUTH-102  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Clients authenticate via magic link sent to email
+- **Two magic link types:**
+  - **Login link:** 1-hour expiry, single-use, sent when client requests access
+  - **Invite link:** 24-hour expiry, single-use, sent when client is created
+- Magic link contains unique token stored in auth_tokens table
+- Token includes: email, token, token_type (login/invite), expires_at, used_at
+- On click, validate token (not expired, not used, email matches)
+- Create client session (7-day sliding expiry)
+- Session extends on each authenticated request
+- No session expiry warnings shown to user
+- Session never expires during active usage
+- Mark token as used (used_at timestamp) after first use
+- Client portal URL format: portal.storespark.co/client-subdomain
+
+**Expired link behavior:**
+- Redirect to login screen with message: "This link has expired. Please request a new one."
+- Show "Send new magic link" button
+- Client can enter email to receive new 1-hour login link
+
+**Technical requirements:**
+- Generate cryptographically secure random tokens (32 bytes)
+- Store tokens in auth_tokens table with expiry and type
+- Validate token on /api/auth/verify endpoint
+- Create session with NextAuth.js (7-day expiry, sliding)
+- Single-use enforcement (check used_at field)
+- Row-level security (clients only see their data)
+- Email sending via Resend API
+
+**Non-functional requirements:**
+- Magic link email delivered within 30 seconds
+- Token validation completes in <200ms
+- Secure token generation (crypto.randomBytes)
+
+**Acceptance criteria:**
+- ✅ New client receives 24-hour invite magic link via email
+- ✅ Returning client can request 1-hour login magic link
+- ✅ Magic link creates valid session on first use
+- ✅ Token marked as used after first click
+- ✅ Expired tokens redirect to login with clear message
+- ✅ Used tokens cannot be reused (show error)
+- ✅ Session persists for 7 days with activity
+- ✅ Session extends on each authenticated request
+- ✅ Client can only access their own data (row-level security)
+- ✅ Client can logout and session is cleared
+
+---
+
+### 5.3 Client management
+
+#### 5.3.1 Create client
+
+**Requirement ID:** CLT-101  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to Clients section and clicks "Add Client"
+- Modal/page displays client creation form with fields:
+  - **Full name** (required, text, max 100 chars)
+  - **Email** (required, unique, format validation only - no verification)
+  - **Company name** (optional, text, max 100 chars)
+  - **Phone number** (optional, text, international format)
+  - **Timezone** (required, dropdown with IANA timezone names)
+  - **Portal subdomain** (required, auto-generated from company name, editable on creation)
+  - **Profile photo** (optional, image upload, max 2MB)
+- System auto-generates portal subdomain from company name (e.g., "Acme Corp" → "acme-corp")
+- Admin can edit subdomain before saving (URL-safe validation: lowercase, hyphens, no spaces)
+- **Subdomain is immutable after creation** (cannot be changed later)
+- System validates subdomain uniqueness (case-insensitive)
+- On submit, create client record with status "active"
+- Generate unique portal URL: portal.storespark.co/[subdomain]
+- Send 24-hour invite magic link to client email
+- Create activity log entry: "Client [name] created"
+- Show success toast: "Client created successfully. Invite sent to [email]."
+- Redirect to client detail page
+
+**Email bounce handling:**
+- If email bounces, notify admin via email
+- Show warning in admin dashboard
+- Allow admin to update client email and resend invite
+
+**Technical requirements:**
+- Validate email format using regex (RFC 5322 compliant)
+- Check subdomain uniqueness (case-insensitive query)
+- Validate subdomain format (lowercase, hyphens only, 3-50 chars)
+- Store timezone as IANA name (e.g., "America/Los_Angeles")
+- Upload profile photo to Vercel Blob (if provided)
+- Send invite email via Resend API
+- Create activity_log entry with admin_id, action, entity details
+- Use Prisma transaction to ensure atomicity
+
+**Non-functional requirements:**
+- Form submission completes in <1 second
+- Subdomain validation happens in real-time (as admin types)
+- Email validation happens on blur
+- Clear error messages for validation failures
+
+**Acceptance criteria:**
+- ✅ Admin can access client creation form
+- ✅ All required fields are validated
+- ✅ Email format is validated (no verification)
+- ✅ Subdomain auto-generates from company name
+- ✅ Admin can edit subdomain before saving
+- ✅ System prevents duplicate subdomains (case-insensitive)
+- ✅ Subdomain format validated (URL-safe characters only)
+- ✅ Timezone dropdown shows all IANA timezones
+- ✅ Client created with status "active"
+- ✅ Unique portal URL generated (portal.storespark.co/subdomain)
+- ✅ 24-hour invite magic link sent to client email
+- ✅ Activity log entry created
+- ✅ Success toast displayed
+- ✅ Redirected to client detail page
+- ✅ If email bounces, admin is notified and can update email
+
+---
+
+#### 5.3.2 Edit client
+
+**Requirement ID:** CLT-102  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to client detail page and clicks "Edit Client"
+- Modal/page displays client edit form with current values pre-filled
+- Editable fields:
+  - Full name
+  - Email (unique, format validation only)
+  - Company name
+  - Phone number
+  - Timezone
+  - Profile photo
+- **Non-editable fields:**
+  - Portal subdomain (displayed but disabled/grayed out)
+  - Created date
+  - Client ID
+- On submit, update client record
+- If email changed, send new 24-hour invite magic link to new email
+- Create activity log entry: "Client [name] updated (fields: [list])"
+- Show success toast: "Client updated successfully"
+- Return to client detail page with updated information
+
+**Email change handling:**
+- If email changes, show confirmation dialog: "Change client email? A new invite will be sent."
+- On confirm, update email and send new invite link
+- Old magic links remain valid until expiry
+
+**Technical requirements:**
+- Pre-fill form with existing client data
+- Validate email uniqueness (exclude current client)
+- Validate email format
+- Update client record via Prisma
+- Send new invite if email changed (Resend API)
+- Create activity log with changed fields listed
+- Use optimistic locking to prevent concurrent edit conflicts
+
+**Non-functional requirements:**
+- Form loads with existing data in <500ms
+- Update completes in <1 second
+- Real-time validation as admin edits
+
+**Acceptance criteria:**
+- ✅ Admin can access client edit form
+- ✅ Form pre-filled with current client data
+- ✅ All editable fields can be updated
+- ✅ Portal subdomain is displayed but not editable
+- ✅ Email format and uniqueness validated
+- ✅ Timezone can be changed
+- ✅ Profile photo can be replaced
+- ✅ If email changes, confirmation dialog shown
+- ✅ New invite link sent if email changed
+- ✅ Activity log entry created with changed fields
+- ✅ Success toast displayed
+- ✅ Client detail page shows updated information
+
+---
+
+#### 5.3.3 Archive client
+
+**Requirement ID:** CLT-103  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin navigates to client detail page and clicks "Archive Client"
+- Confirmation dialog appears with message:
+  - "Archive [client name]?"
+  - "Client will be hidden from active list but data will be preserved."
+  - "Projects, documents, and activity logs will remain accessible."
+- Dialog shows two buttons: "Cancel" (secondary) and "Archive" (primary, red)
+- On confirm, update client status to "archived"
+- Client removed from active clients list
+- Client data remains in database (never hard deleted for GDPR compliance)
+- Projects remain but marked as associated with archived client
+- Documents remain accessible but associated with archived client
+- Activity log entries remain forever (never deleted)
+- Create activity log entry: "Client [name] archived"
+- Show success toast: "Client archived successfully"
+- Redirect to clients list
+
+**Access to archived clients:**
+- Admin can view archived clients via filter toggle: "Show archived"
+- Archived clients displayed with "Archived" badge
+- Admin can reactivate archived client (change status back to "active")
+
+**Technical requirements:**
+- Update client.status to "archived" (soft delete)
+- Do not delete any related data (projects, documents, notes, logs)
+- Create activity log entry
+- Ensure archived clients excluded from default queries
+- Add "archived_at" timestamp field
+
+**Non-functional requirements:**
+- Archive operation completes in <500ms
+- Confirmation dialog prevents accidental archives
+- Clear messaging about data preservation
+
+**Acceptance criteria:**
+- ✅ Admin can click "Archive Client" button
+- ✅ Confirmation dialog appears with clear message
+- ✅ On confirm, client status changes to "archived"
+- ✅ Client removed from active clients list
+- ✅ Client data preserved (projects, documents, notes, logs)
+- ✅ Admin can view archived clients with filter toggle
+- ✅ Archived clients show "Archived" badge
+- ✅ Admin can reactivate archived client
+- ✅ Activity log entry created
+- ✅ Success toast displayed
+- ✅ Redirected to clients list
+
+---
+
+#### 5.3.4 View client list
+
+**Requirement ID:** CLT-104  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to Clients section to view list of all clients
+- Display clients in card or table layout (table recommended for density)
+- Each client row shows:
+  - Profile photo or avatar
+  - Full name
+  - Company name
+  - Email
+  - Number of active projects
+  - Last activity date (agency timezone)
+  - Status badge (Active or Archived)
+  - Actions: View, Edit, Archive
+- **Filtering options:**
+  - Status: Active (default), Archived, All
+  - No search functionality in Stage 1
+- **Sorting options:**
+  - Name (A-Z, Z-A)
+  - Created date (newest first, oldest first)
+  - Last activity (most recent first)
+- **Pagination:**
+  - Selectable page size: 10, 25, 50 (default: 25)
+  - Max 50 per page
+  - Show page numbers and Previous/Next buttons
+  - Display count: "Showing 1-25 of 142 clients"
+- **Empty state:**
+  - If no clients, show illustration with message: "No clients yet"
+  - Display "Add Client" button as primary CTA
+
+**Technical requirements:**
+- Query clients from database with filters and sorting
+- Paginate using limit/offset
+- Count total clients for pagination
+- Display dates in agency timezone using Luxon
+- Fetch active project counts via join or aggregation
+- Order by selected sort option
+
+**Non-functional requirements:**
+- List loads in <1 second for up to 100 clients
+- Pagination controls clearly visible
+- Responsive on mobile (cards stack vertically)
+- Smooth transitions when filtering or sorting
+
+**Acceptance criteria:**
+- ✅ Admin can view list of all clients
+- ✅ Clients displayed in table layout with key info
+- ✅ Profile photos or avatars displayed
+- ✅ Active project count shown per client
+- ✅ Last activity date in agency timezone
+- ✅ Status badges displayed (Active/Archived)
+- ✅ Admin can filter by status (Active, Archived, All)
+- ✅ Admin can sort by name, created date, last activity
+- ✅ Pagination works with selectable page size (10, 25, 50)
+- ✅ Page count and navigation displayed
+- ✅ Empty state shown when no clients exist
+- ✅ Actions (View, Edit, Archive) accessible per client
+- ✅ Clicking client name navigates to detail page
+
+---
+
+#### 5.3.5 View client detail
+
+**Requirement ID:** CLT-105  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin clicks on client name or "View" action to access detail page
+- Page displays comprehensive client information in sections:
+
+**Header section:**
+- Profile photo or avatar (large)
+- Full name (large heading)
+- Company name (subheading)
+- Status badge (Active/Archived)
+- Quick actions: Edit Client, Archive Client, Send Portal Link, Copy Portal URL
+
+**Contact information section:**
+- Email (with email icon and "Send email" link)
+- Phone number (if provided)
+- Timezone (IANA name, e.g., "America/Los_Angeles")
+- Portal URL (clickable link with copy button)
+- Created date (agency timezone)
+- Last activity date (agency timezone)
+
+**Statistics section:**
+- Number of active projects
+- Number of completed projects
+- Number of documents
+- Number of updates
+- Last portal login (client timezone, relative: "2 days ago")
+
+**Client notes section:**
+- List of admin notes (private, not visible to client)
+- Each note shows: content, admin name, timestamp, pinned status, associated project
+- "Add Note" button
+- Inline edit/delete actions per note
+- Empty state: "No notes yet. Add a note to track internal information."
+
+**Projects section:**
+- List of associated projects (active and completed)
+- Each project shows: name, status badge, progress bar, start/end dates
+- "Create Project" button
+- Click project to navigate to project detail
+
+**Activity log section:**
+- Recent activity related to this client (last 10 entries)
+- Each entry shows: timestamp (agency timezone), action, admin, description
+- "View All Activity" button to see full log
+
+**Technical requirements:**
+- Query client by ID with related data (projects, documents, updates, notes, logs)
+- Calculate statistics via aggregations
+- Display dates in agency timezone using Luxon
+- Display relative times ("2 days ago") for last login
+- Fetch notes ordered by pinned (first) then created_at (desc)
+- Implement row-level security
+
+**Non-functional requirements:**
+- Page loads in <1 second
+- Responsive layout on mobile (sections stack)
+- Clear visual hierarchy and spacing
+
+**Acceptance criteria:**
+- ✅ Admin can navigate to client detail page
+- ✅ Header displays profile photo, name, company, status
+- ✅ Quick actions accessible (Edit, Archive, Send Link, Copy URL)
+- ✅ Contact information displayed with icons
+- ✅ Portal URL is clickable and copyable
+- ✅ Statistics section shows project/document/update counts
+- ✅ Last portal login displayed (relative time in client TZ)
+- ✅ Client notes listed with content, admin, timestamp
+- ✅ Notes show pinned status and project association
+- ✅ Admin can add, edit, delete notes
+- ✅ Projects section lists all associated projects
+- ✅ Activity log section shows recent actions
+- ✅ All dates displayed in agency timezone
+- ✅ Empty states shown for sections with no data
+
+---
+
+### 5.4 Client notes (private, admin-only)
+
+#### 5.4.1 Add client note
+
+**Requirement ID:** NOTE-101  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin navigates to client detail page, scrolls to Notes section
+- Clicks "Add Note" button
+- Modal or inline form appears with fields:
+  - **Content** (required, rich text editor with simplified formatting)
+  - **Assign to project** (optional dropdown, null = client-level note)
+  - **Pin note** (optional checkbox)
+- Rich text editor supports:
+  - Bold, italic
+  - Bullet lists, numbered lists
+  - Links (hyperlinks)
+  - **No images, videos, or advanced formatting** (simpler than main updates editor)
+- **No character limit** on note content
+- On submit, create note record in client_notes table
+- Note includes: client_id, project_id (nullable), admin_id, content, is_pinned, created_at
+- Create activity log entry: "Note added to client [name]"
+- Close modal and show success toast: "Note added successfully"
+- Note appears in notes list (pinned notes at top if pinned)
+
+**Technical requirements:**
+- Implement simple rich text editor (TipTap or similar)
+- Store content as JSON or HTML
+- Link to client via client_id
+- Link to project via project_id (nullable)
+- Track admin who created note via admin_id
+- Create activity log entry
+- Order notes by is_pinned desc, created_at desc
+
+**Non-functional requirements:**
+- Note creation completes in <500ms
+- Rich text editor loads instantly
+- Clear UI for pinning functionality
+- No character limit enforced
+
+**Acceptance criteria:**
+- ✅ Admin can click "Add Note" button
+- ✅ Modal/form appears with content field and options
+- ✅ Rich text editor supports bold, italic, lists, links
+- ✅ No character limit enforced on content
+- ✅ Admin can optionally assign note to project
+- ✅ Admin can optionally pin note
+- ✅ Note created with client_id, project_id, admin_id, content, is_pinned
+- ✅ Activity log entry created
+- ✅ Success toast displayed
+- ✅ Note appears in notes list (pinned at top if pinned)
+- ✅ Note shows admin name and timestamp (agency TZ)
+
+---
+
+#### 5.4.2 Edit client note
+
+**Requirement ID:** NOTE-102  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin views client notes list in client detail page
+- Clicks "Edit" icon on note
+- Modal or inline form appears with current note content pre-filled
+- Editable fields:
+  - Content (rich text)
+  - Assign to project (dropdown)
+  - Pin note (checkbox)
+- On submit, update note record
+- Update updated_at timestamp
+- Create activity log entry: "Note updated for client [name]"
+- Show success toast: "Note updated successfully"
+- Note appears in list with updated content
+
+**Technical requirements:**
+- Pre-fill form with existing note data
+- Update note via Prisma
+- Update updated_at timestamp
+- Create activity log entry
+- Re-order notes if pin status changed
+
+**Non-functional requirements:**
+- Update completes in <500ms
+- Form pre-fills instantly
+
+**Acceptance criteria:**
+- ✅ Admin can click "Edit" on existing note
+- ✅ Form pre-filled with current content and settings
+- ✅ Admin can edit content, project assignment, pin status
+- ✅ Note updated with new content
+- ✅ updated_at timestamp updated
+- ✅ Activity log entry created
+- ✅ Success toast displayed
+- ✅ Note list re-ordered if pin status changed
+
+---
+
+#### 5.4.3 Delete client note
+
+**Requirement ID:** NOTE-103  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin views client notes list in client detail page
+- Clicks "Delete" icon on note
+- Confirmation dialog appears:
+  - "Delete this note?"
+  - "This action cannot be undone."
+- Dialog shows: "Cancel" (secondary) and "Delete" (primary, red)
+- On confirm, delete note record from database
+- Create activity log entry: "Note deleted from client [name]" (log kept forever even after deletion)
+- Show success toast: "Note deleted successfully"
+- Note removed from list
+
+**Technical requirements:**
+- Hard delete note from client_notes table (notes are internal only, not client-facing)
+- Create activity log entry before deletion
+- Keep activity log entry even after note deleted
+
+**Non-functional requirements:**
+- Deletion completes in <500ms
+- Confirmation prevents accidental deletes
+- Activity log preserves record of deletion
+
+**Acceptance criteria:**
+- ✅ Admin can click "Delete" on existing note
+- ✅ Confirmation dialog appears with warning
+- ✅ On confirm, note deleted from database
+- ✅ Activity log entry created (preserved forever)
+- ✅ Success toast displayed
+- ✅ Note removed from list
+- ✅ Activity log shows deletion even after note gone
+
+---
+
+#### 5.4.4 View client notes
+
+**Requirement ID:** NOTE-104  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Notes section displayed on client detail page
+- List shows all notes for this client, ordered by:
+  1. Pinned notes first (is_pinned = true)
+  2. Then by created_at descending (newest first)
+- Each note displays:
+  - **Content** (rich text formatted)
+  - **Admin name and avatar** who created note
+  - **Timestamp** (agency timezone, relative: "2 hours ago")
+  - **Project badge** if assigned to project (e.g., "Project: Website Redesign")
+  - **Pin icon** if note is pinned
+  - **Edit and Delete actions**
+- **Empty state:**
+  - If no notes, show message: "No notes yet"
+  - Show "Add a note to track internal information about this client"
+  - Display "Add Note" button
+
+**Technical requirements:**
+- Query client_notes filtered by client_id
+- Order by is_pinned desc, created_at desc
+- Join with admins table for admin name/avatar
+- Join with projects table for project name (if project_id not null)
+- Display timestamps in agency timezone using Luxon
+- Render rich text content as HTML (sanitized)
+
+**Non-functional requirements:**
+- Notes load with client detail page (<1 second)
+- Rich text rendering is safe (no XSS)
+- Clear visual distinction for pinned notes
+
+**Acceptance criteria:**
+- ✅ Notes section displayed on client detail page
+- ✅ Notes ordered by pinned first, then newest first
+- ✅ Each note shows content, admin, timestamp, project badge
+- ✅ Pinned notes show pin icon
+- ✅ Timestamps displayed in agency timezone (relative)
+- ✅ Rich text content rendered correctly
+- ✅ Edit and Delete actions accessible per note
+- ✅ Empty state shown when no notes exist
+- ✅ Empty state displays helpful message and "Add Note" button
+
+---
+
+### 5.5 Activity log
+
+#### 5.5.1 Log admin actions
+
+**Requirement ID:** LOG-101  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- System automatically logs ALL significant admin actions in activity_log table
+- **Logged actions include:**
+  - **Create actions:** Client created, project created, document uploaded, update published, note added
+  - **Update actions:** Client updated, project updated, update edited, note edited, settings changed
+  - **Delete actions:** Project deleted, document deleted, update deleted, note deleted, client archived
+  - **Read actions:** Admin viewed client profile, admin viewed project details, admin viewed document
+  - **Failed actions:** Upload failed, sync failed, email bounce, API error
+  - **Settings actions:** Linear integration configured, project mapped, sync triggered
+- Each log entry includes:
+  - admin_id (who performed action)
+  - action (created, updated, deleted, read, failed, etc.)
+  - entity_type (client, project, document, update, note, linear_project, etc.)
+  - entity_id (ID of affected entity)
+  - description (human-readable: "Client Acme Corp created")
+  - metadata (JSON: changed fields, error messages, etc.)
+  - created_at (agency timezone)
+- **Logs are kept forever** (never deleted, even if client/entity is archived or deleted)
+- For failed actions, include error message in metadata
+- For update actions, include list of changed fields in metadata
+
+**Technical requirements:**
+- Create activity log entry in every relevant API route
+- Use database transaction to ensure log entry persists even if action fails
+- Store metadata as JSON (Prisma Json type)
+- Index by created_at, admin_id, entity_type for fast queries
+- Never delete logs (no cascade on entity deletion)
+
+**Non-functional requirements:**
+- Log creation adds <10ms to operation time
+- Log entries never deleted (retention: forever)
+- Failed actions logged even when operation fails
+
+**Acceptance criteria:**
+- ✅ All create actions logged automatically
+- ✅ All update actions logged with changed fields
+- ✅ All delete actions logged (log persists after entity deleted)
+- ✅ Read actions logged (view operations)
+- ✅ Failed actions logged with error messages
+- ✅ Settings actions logged (Linear config, mapping, sync)
+- ✅ Log entries include admin_id, action, entity_type, entity_id, description, metadata, created_at
+- ✅ Logs preserved forever (never deleted)
+- ✅ Timestamps stored in UTC, displayed in agency TZ
+- ✅ Metadata JSON includes relevant details (changed fields, errors)
+
+---
+
+#### 5.5.2 View activity log
+
+**Requirement ID:** LOG-102  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin navigates to Activity Log section in admin panel
+- Display list of all activity log entries, ordered by created_at desc (newest first)
+- Each entry shows:
+  - **Timestamp** (agency timezone, e.g., "Jan 10, 2025 at 2:30 PM EST")
+  - **Admin name and avatar**
+  - **Action icon** (create=plus, update=pencil, delete=trash, read=eye, failed=alert)
+  - **Description** (human-readable: "Client Acme Corp created")
+  - **Entity type badge** (Client, Project, Document, Update, etc.)
+  - **Expandable details** (click to view metadata JSON)
+- **Filtering options:**
+  - Date range (last 7 days, last 30 days, last 90 days, custom range)
+  - Action type (created, updated, deleted, read, failed, all)
+  - Entity type (client, project, document, update, note, all)
+  - Admin (filter by specific admin - future: multiple admins)
+- **Pagination:**
+  - Selectable page size: 10, 25, 50 (default: 25)
+  - Max 50 per page
+  - Show page numbers and Previous/Next buttons
+  - Display count: "Showing 1-25 of 1,342 entries"
+- **Export functionality:**
+  - "Export to CSV" button
+  - Exports filtered results (respects current filters)
+  - CSV includes: timestamp, admin, action, entity_type, entity_id, description
+
+**Technical requirements:**
+- Query activity_log with filters and pagination
+- Join with admins table for admin name/avatar
+- Order by created_at desc
+- Display timestamps in agency timezone using Luxon
+- Paginate using limit/offset
+- Generate CSV export with filtered data
+
+**Non-functional requirements:**
+- Activity log loads in <1 second for up to 10,000 entries
+- Filters applied instantly
+- CSV export generates in <5 seconds
+- Responsive on mobile (entries stack vertically)
+
+**Acceptance criteria:**
+- ✅ Admin can navigate to Activity Log section
+- ✅ Entries displayed in chronological order (newest first)
+- ✅ Each entry shows timestamp, admin, action icon, description, entity badge
+- ✅ Timestamps displayed in agency timezone
+- ✅ Admin can expand entry to view metadata JSON
+- ✅ Admin can filter by date range, action type, entity type, admin
+- ✅ Pagination works with selectable page size (10, 25, 50)
+- ✅ Page count and navigation displayed
+- ✅ Admin can export filtered results to CSV
+- ✅ CSV includes all relevant fields
+- ✅ Activity log loads quickly (<1 second)
+
+---
+
+#### 5.5.3 Activity log retention
+
+**Requirement ID:** LOG-103  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- **Activity logs are NEVER deleted** (retention: forever)
+- Logs persist even when:
+  - Client is archived
+  - Project is deleted
+  - Document is hard-deleted after 30 days
+  - Update is deleted
+  - Note is deleted
+  - Admin account is removed (future: multiple admins)
+- **Exception:** GDPR anonymization requests
+  - If client requests data deletion, replace personal data in logs with "Anonymized User"
+  - Keep log structure intact (action, entity_type, timestamp) but remove PII
+  - Mark logs as anonymized in metadata
+- Logs serve as permanent audit trail for:
+  - Troubleshooting issues
+  - Accountability and compliance
+  - Understanding historical actions
+  - Identifying patterns or problems
+
+**Technical requirements:**
+- No cascade deletes on activity_log table
+- No automatic cleanup jobs for activity_log
+- Implement GDPR anonymization function (future)
+- Index activity_log for fast queries even with millions of entries
+
+**Non-functional requirements:**
+- Activity log queries remain fast (<1s) even with 1M+ entries
+- Database storage scales with log volume
+- Logs never deleted by system (manual intervention required for anonymization)
+
+**Acceptance criteria:**
+- ✅ Activity logs never auto-deleted
+- ✅ Logs persist when client archived
+- ✅ Logs persist when project deleted
+- ✅ Logs persist when document hard-deleted
+- ✅ Logs persist when update/note deleted
+- ✅ GDPR anonymization function exists (future)
+- ✅ Queries remain fast with large log volumes
+- ✅ Database indexes optimized for log queries
+
+---
+
+### 5.6 Project management
+
+#### 5.6.1 Create project
+
+**Requirement ID:** PRJ-101  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to Projects section and clicks "Create Project"
+- Modal/page displays project creation form with fields:
+  - **Client** (required, dropdown list of active clients)
+  - **Project title** (required, text, max 200 chars)
+  - **Description** (optional, rich text editor - same as updates)
+  - **Status** (required, dropdown: not_started, in_progress, completed, archived)
+  - **Start date** (optional, date picker)
+  - **End date** (optional, date picker, must be >= start date)
+  - **Map Linear project** (optional, dropdown of unmapped Linear projects - 1:1 enforcement)
+- **Status definitions:**
+  - **not_started:** Project created but not yet begun
+  - **in_progress:** Project actively being worked on
+  - **completed:** Project successfully finished
+  - **archived:** Project won't be completed (essentially deleted but hidden)
+- If Linear project selected, enforce 1:1 mapping:
+  - System checks if Linear project already mapped to another client
+  - If mapped, show error: "This Linear project is already mapped to [client name]"
+  - Only show unmapped Linear projects in dropdown
+- On submit, create project record
+- If Linear project selected, trigger initial sync (tasks, labels, tags)
+- Create activity log entry: "Project [title] created for client [name]"
+- Show success toast: "Project created successfully"
+- If Linear sync triggered, show: "Syncing tasks from Linear..."
+- Redirect to project detail page
+
+**Technical requirements:**
+- Validate client_id exists and is active
+- Validate dates (end >= start)
+- Store Linear project ID if mapping created (linear_project_id unique constraint)
+- Trigger Linear sync service if linear_project_id provided
+- Create activity log entry
+- Use Prisma transaction for atomicity
+
+**Non-functional requirements:**
+- Project creation completes in <1 second (excluding Linear sync)
+- Linear sync completes in background (async)
+- Date picker supports agency timezone
+
+**Acceptance criteria:**
+- ✅ Admin can access project creation form
+- ✅ All required fields validated
+- ✅ Client dropdown shows only active clients
+- ✅ Status dropdown shows 4 options (not_started, in_progress, completed, archived)
+- ✅ Rich text editor available for description
+- ✅ Start/end date pickers work correctly
+- ✅ End date must be >= start date (validated)
+- ✅ Linear project dropdown shows only unmapped projects
+- ✅ System enforces 1:1 Linear mapping (error if already mapped)
+- ✅ Project created with correct status
+- ✅ If Linear mapping, initial sync triggered in background
+- ✅ Activity log entry created
+- ✅ Success toast displayed
+- ✅ Redirected to project detail page
+
+---
+
+#### 5.6.2 Edit project
+
+**Requirement ID:** PRJ-102  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to project detail page and clicks "Edit Project"
+- Modal/page displays project edit form with current values pre-filled
+- Editable fields:
+  - Project title
+  - Description (rich text)
+  - Status (not_started, in_progress, completed, archived)
+  - Start date
+  - End date
+- **Non-editable fields:**
+  - Client (cannot change project's client - shown but disabled)
+  - Linear project mapping (cannot unmap or remap - shown but disabled)
+- On submit, update project record
+- If status changed to "completed", set completion_date to now
+- If status changed to "archived", hide project from client portal (clients never see archived)
+- Create activity log entry: "Project [title] updated (fields: [list])"
+- Show success toast: "Project updated successfully"
+- Return to project detail page with updated information
+
+**Status change implications:**
+- **to completed:** Project shown to client with "Completed" badge
+- **to archived:** Project hidden from client, admin can still view with filter
+- **to not_started/in_progress:** Project shown to client as "Active"
+
+**Technical requirements:**
+- Pre-fill form with existing project data
+- Validate dates (end >= start)
+- Update project record via Prisma
+- Set completion_date if status = completed
+- Create activity log with changed fields
+- Use optimistic locking to prevent concurrent edit conflicts
+
+**Non-functional requirements:**
+- Form loads with existing data in <500ms
+- Update completes in <1 second
+- Real-time validation as admin edits
+
+**Acceptance criteria:**
+- ✅ Admin can access project edit form
+- ✅ Form pre-filled with current project data
+- ✅ All editable fields can be updated
+- ✅ Client field displayed but not editable
+- ✅ Linear mapping displayed but not editable
+- ✅ Status can be changed to any of 4 options
+- ✅ If status = completed, completion_date set automatically
+- ✅ If status = archived, project hidden from client portal
+- ✅ Start/end dates validated (end >= start)
+- ✅ Activity log entry created with changed fields
+- ✅ Success toast displayed
+- ✅ Project detail page shows updated information
+
+---
+
+#### 5.6.3 Delete project
+
+**Requirement ID:** PRJ-103  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin navigates to project detail page and clicks "Delete Project"
+- Confirmation dialog appears with message:
+  - "Delete [project title]?"
+  - "This action cannot be undone."
+  - **Impact statement:**
+    - "Documents will be untied from project but remain at client level"
+    - "Tasks will remain linked to this project (cannot be untied)"
+    - "Updates will remain linked to this project"
+    - "Activity logs will be preserved"
+- Dialog shows: "Cancel" (secondary) and "Delete" (primary, red)
+- On confirm:
+  - Delete project record from database (hard delete)
+  - **Documents:** Update all project-associated documents (set project_id to null, become client-level)
+  - **Tasks:** Remain linked to deleted project (orphaned but preserved)
+  - **Updates:** Remain linked to deleted project (orphaned but preserved)
+  - **Activity logs:** Preserved forever (project_id points to deleted project)
+- Create activity log entry: "Project [title] deleted from client [name]"
+- Show success toast: "Project deleted. Documents moved to client level."
+- Redirect to client detail page
+
+**Technical requirements:**
+- Use database transaction for atomicity
+- Update documents: SET project_id = NULL WHERE project_id = [deleted_project_id]
+- Keep tasks, updates, logs (orphaned but preserved)
+- Hard delete project record
+- Create activity log before deletion (preserved after)
+
+**Non-functional requirements:**
+- Deletion completes in <2 seconds (includes document updates)
+- Confirmation prevents accidental deletes
+- Clear messaging about what happens to related data
+
+**Acceptance criteria:**
+- ✅ Admin can click "Delete Project" button
+- ✅ Confirmation dialog appears with impact statement
+- ✅ Dialog shows what happens to documents, tasks, updates, logs
+- ✅ On confirm, project deleted from database
+- ✅ All project documents untied (project_id set to null, become client-level)
+- ✅ Documents remain accessible to client at client level
+- ✅ Tasks remain in database (orphaned but preserved)
+- ✅ Updates remain in database (orphaned but preserved)
+- ✅ Activity logs preserved forever
+- ✅ Activity log entry created before deletion
+- ✅ Success toast displayed with clear message
+- ✅ Redirected to client detail page
+
+---
+
+#### 5.6.4 View project list
+
+**Requirement ID:** PRJ-104  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to Projects section to view list of all projects
+- Display projects in table layout
+- Each project row shows:
+  - Project title
+  - Client name (with avatar)
+  - Status badge (Not Started, In Progress, Completed, Archived)
+  - Progress bar (tasks: X done / Y total)
+  - Start date and end date (agency timezone)
+  - Linear sync status (synced icon if mapped, timestamp)
+  - Actions: View, Edit, Delete
+- **Filtering options:**
+  - Status: Active (not_started + in_progress), Completed, Archived, All
+  - Client: Filter by specific client or All clients
+  - Linear mapped: Only Linear-mapped projects, Non-mapped, All
+- **Sorting options:**
+  - Title (A-Z, Z-A)
+  - Start date (newest first, oldest first)
+  - Status (Active first, Completed, Archived)
+- **Pagination:**
+  - Selectable page size: 10, 25, 50 (default: 25)
+  - Max 50 per page
+- **Empty state:**
+  - If no projects, show: "No projects yet"
+  - Display "Create Project" button as primary CTA
+
+**Technical requirements:**
+- Query projects with filters and sorting
+- Join with clients table for client name/avatar
+- Aggregate task counts (done vs total) for progress
+- Display dates in agency timezone using Luxon
+- Paginate using limit/offset
+
+**Non-functional requirements:**
+- List loads in <1 second for up to 200 projects
+- Progress bars display accurately
+- Responsive on mobile (table scrolls horizontally or switches to cards)
+
+**Acceptance criteria:**
+- ✅ Admin can view list of all projects
+- ✅ Projects displayed in table with key info
+- ✅ Client name and avatar shown per project
+- ✅ Status badges displayed correctly (4 statuses)
+- ✅ Progress bars show task completion (X/Y)
+- ✅ Start/end dates in agency timezone
+- ✅ Linear sync status displayed if mapped
+- ✅ Admin can filter by status, client, Linear mapping
+- ✅ Admin can sort by title, start date, status
+- ✅ Pagination works with selectable page size
+- ✅ Empty state shown when no projects exist
+- ✅ Actions (View, Edit, Delete) accessible per project
+
+---
+
+#### 5.6.5 View project detail
+
+**Requirement ID:** PRJ-105  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin clicks on project title or "View" action to access detail page
+- Page displays comprehensive project information in sections:
+
+**Header section:**
+- Project title (large heading)
+- Client name and avatar (subheading, clickable to client detail)
+- Status badge (Not Started, In Progress, Completed, Archived)
+- Quick actions: Edit Project, Delete Project, View Client Portal Preview, Sync Linear
+
+**Project information section:**
+- Description (rich text rendered)
+- Start date and end date (agency timezone)
+- Created date and last updated date (agency timezone)
+- Linear project mapping (if mapped, show Linear project name and link)
+- Last synced timestamp (if Linear-mapped, agency timezone)
+
+**Progress section:**
+- Overall completion: X% complete (based on Linear task statuses)
+- Progress bar visualization
+- Task breakdown by status:
+  - Backlog: X tasks
+  - Todo: X tasks
+  - In Progress: X tasks
+  - Done: X tasks
+  - Cancelled: X tasks
+
+**Tasks section:**
+- List of all Linear tasks for this project (if mapped)
+- Each task shows: title, status badge, labels/tags as badges, due date, assignee
+- **NO comment count** (comments not synced from Linear)
+- Filter by status (all, todo, in progress, done, etc.)
+- Pagination (10, 25, 50 per page)
+- "Sync Linear Tasks" button
+- Empty state: "No tasks yet. Map a Linear project to sync tasks."
+
+**Updates section:**
+- List of project-specific updates (project_id = this project)
+- Each update shows: title, publish date, admin name
+- Click to view/edit update
+- "Create Update" button
+- Empty state: "No updates yet. Create an update to share progress."
+
+**Documents section:**
+- List of project-specific documents (project_id = this project)
+- Each document shows: title, type badge, upload date, file size
+- Click to preview (PDF) or download
+- "Upload Document" button
+- Empty state: "No documents yet. Upload files to associate with this project."
+
+**Activity log section:**
+- Recent activity related to this project (last 10 entries)
+- Each entry shows: timestamp (agency timezone), action, admin, description
+- "View All Activity" button
+
+**Technical requirements:**
+- Query project by ID with related data (tasks, updates, documents, logs)
+- Calculate progress from task statuses
+- Display dates in agency timezone using Luxon
+- Fetch tasks, updates, documents with pagination
+- Join with Linear sync data for last_synced_at
+
+**Non-functional requirements:**
+- Page loads in <1 second
+- Responsive on mobile (sections stack)
+- Clear visual hierarchy
+
+**Acceptance criteria:**
+- ✅ Admin can navigate to project detail page
+- ✅ Header displays title, client, status, quick actions
+- ✅ Project information shows description, dates, Linear mapping
+- ✅ Progress section shows completion percentage and task breakdown
+- ✅ Tasks section lists all Linear tasks (if mapped)
+- ✅ Tasks show title, status, labels/tags, due date, assignee
+- ✅ NO comment count shown on tasks
+- ✅ Admin can filter tasks by status
+- ✅ Updates section lists project-specific updates
+- ✅ Documents section lists project-specific documents
+- ✅ Activity log section shows recent actions
+- ✅ All dates displayed in agency timezone
+- ✅ Empty states shown for sections with no data
+- ✅ "Sync Linear Tasks" button triggers sync
+
+---
+
+### 5.7 Linear integration
+
+#### 5.7.1 Configure Linear integration
+
+**Requirement ID:** LNR-101  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to Settings → Linear Integration
+- Page displays Linear configuration form:
+  - **Linear API key** (required, password field, encrypted storage)
+  - **Linear team** (required, dropdown - fetched after API key validated)
+  - **Webhook URL** (display only, hard-coded for Stage 1: portal.storespark.co/api/webhooks/linear)
+  - **Webhook secret** (display only, generated by system)
+- **Initial setup flow:**
+  1. Admin enters Linear API key
+  2. System validates API key (test API call to Linear)
+  3. If valid, fetch available teams from Linear
+  4. Admin selects Linear team
+  5. System saves configuration (API key encrypted, team ID saved)
+  6. Show success: "Linear integration configured successfully"
+- **API key encryption:**
+  - Use Node.js crypto library (AES-256-GCM)
+  - Encryption key stored in environment variable (ENCRYPTION_KEY)
+  - Generate initialization vector (IV) per encryption
+  - Store encrypted API key and IV in agencies table
+  - Decrypt on-demand when making Linear API calls
+- Admin can update API key or team (re-triggers validation)
+- Admin can test connection (button: "Test Connection")
+- Display current sync status: Last sync time, Success/Failure
+
+**Webhook setup (manual for Stage 1):**
+- Display webhook URL to copy: portal.storespark.co/api/webhooks/linear
+- Display webhook secret to copy
+- Show instructions: "Add this webhook to your Linear workspace settings"
+- Link to Linear webhook documentation
+
+**Technical requirements:**
+- Validate Linear API key via Linear SDK test query
+- Fetch teams via Linear GraphQL API
+- Encrypt API key using crypto.createCipheriv (AES-256-GCM)
+- Store encrypted key and IV in agencies.linear_api_key and agencies.linear_encryption_key_iv
+- Store encryption key in env var (never in database)
+- Decrypt API key using crypto.createDecipheriv when needed
+- Generate webhook secret (crypto.randomBytes(32).toString('hex'))
+
+**Non-functional requirements:**
+- API key validation completes in <2 seconds
+- Encryption/decryption adds <10ms overhead
+- API key never logged or exposed in responses
+- Webhook secret shown only once (cannot be retrieved later)
+
+**Acceptance criteria:**
+- ✅ Admin can navigate to Linear Integration settings
+- ✅ Admin can enter Linear API key (password field)
+- ✅ System validates API key via test Linear API call
+- ✅ If valid, teams fetched and displayed in dropdown
+- ✅ Admin can select Linear team
+- ✅ API key encrypted using AES-256-GCM with crypto library
+- ✅ Encrypted key and IV stored in database
+- ✅ Encryption key stored in environment variable
+- ✅ Admin can update API key or team
+- ✅ Admin can test connection
+- ✅ Webhook URL and secret displayed for manual setup
+- ✅ Last sync status displayed (timestamp, success/failure)
+- ✅ Success toast shown after configuration saved
+
+---
+
+#### 5.7.2 Map Linear project to client (1:1 strict enforcement)
+
+**Requirement ID:** LNR-102  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to Linear Integration section and clicks "Map Project"
+- Modal displays project mapping form:
+  - **Client** (required, dropdown of active clients)
+  - **Linear project** (required, dropdown of unmapped Linear projects only)
+  - **Create new portal project** (checkbox, default: checked)
+  - **Portal project title** (required if creating new, text field)
+- **1:1 mapping enforcement:**
+  - System fetches all Linear projects for selected team
+  - **Filter out already-mapped Linear projects** (only show unmapped)
+  - If admin tries to map already-mapped Linear project, show error:
+    - "This Linear project is already mapped to [client name]"
+  - Database constraint enforces uniqueness on projects.linear_project_id
+- **Two mapping scenarios:**
+  1. **Create new portal project:** Checked (default)
+     - Admin enters portal project title
+     - System creates new project with Linear mapping
+  2. **Map to existing portal project:** Unchecked
+     - Dropdown shows existing projects for selected client
+     - Admin selects existing project
+     - System updates project with Linear mapping
+- On submit:
+  - Create or update project with linear_project_id
+  - Trigger initial sync (fetch all tasks, labels, tags from Linear - NO comments)
+  - **Sync all issues regardless of project size** (handle pagination)
+  - Create activity log entry: "Linear project [name] mapped to client [name]"
+  - Show success toast: "Linear project mapped successfully. Syncing tasks..."
+- Close modal and show sync progress indicator
+
+**Technical requirements:**
+- Query Linear API for projects in selected team
+- Query projects table for already-mapped linear_project_ids
+- Filter Linear projects to exclude mapped ones (only show unmapped)
+- Enforce unique constraint on projects.linear_project_id (database level)
+- Create or update project via Prisma
+- Trigger sync service asynchronously
+- Create activity log entry
+
+**Non-functional requirements:**
+- Linear projects fetch in <2 seconds
+- Dropdown only shows unmapped projects (prevents mapping errors)
+- Database constraint prevents duplicate mappings
+- Sync runs in background (async)
+
+**Acceptance criteria:**
+- ✅ Admin can access project mapping form
+- ✅ Client dropdown shows active clients
+- ✅ Linear project dropdown shows only unmapped projects
+- ✅ Already-mapped Linear projects excluded from dropdown
+- ✅ Database constraint prevents duplicate linear_project_id
+- ✅ Admin can create new portal project with mapping
+- ✅ Admin can map to existing portal project
+- ✅ On submit, project created/updated with linear_project_id
+- ✅ Initial sync triggered automatically (all tasks, labels, tags)
+- ✅ **Sync handles pagination for large projects (all issues synced)**
+- ✅ **NO comments synced from Linear**
+- ✅ Activity log entry created
+- ✅ Success toast displayed with sync progress message
+- ✅ Error shown if trying to map already-mapped Linear project
+
+---
+
+#### 5.7.3 Sync Linear tasks (one-way: Linear → Portal)
+
+**Requirement ID:** LNR-103  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- **One-way sync:** Linear is source of truth, portal is read-only mirror
+- **Sync triggers:**
+  1. **Initial sync:** When Linear project first mapped to client
+  2. **Webhook sync:** Real-time when Linear issue changes (created, updated, status changed, archived)
+  3. **Manual sync:** Admin clicks "Sync Now" button
+  4. **Scheduled sync:** Fallback polling every 15 minutes (in case webhook fails)
+- **Synced data from Linear issues:**
+  - Issue ID (stored as linear_issue_id, unique)
+  - Title
+  - Description (markdown)
+  - Status (backlog, todo, in_progress, done, cancelled)
+  - Due date
+  - Priority (low, medium, high, urgent - nullable)
+  - Assignee name (user's display name, not ID)
+  - Labels/tags (JSON array of label names and colors)
+  - Linear URL (direct link to issue in Linear)
+  - Created date and updated date
+- **NOT synced:**
+  - **Comments** (Linear comments stay in Linear, portal comments stay in portal - completely separate)
+  - **Subtasks** (Linear subtasks completely ignored)
+  - Attachments (future)
+  - Time tracking (future)
+- **Label/tag handling:**
+  - Fetch label name and color from Linear
+  - Store as JSON array: [{"name": "bug", "color": "#ff0000"}, {"name": "urgent", "color": null}]
+  - If label has no color, use grayish default (#9ca3af)
+  - No limit on number of labels per task
+  - Clients can view labels as badges (no filtering in Stage 1)
+- **Sync behavior:**
+  - **Create:** If Linear issue ID not in tasks table, create new task
+  - **Update:** If Linear issue ID exists, update task fields
+  - **Delete/Archive:** If Linear issue archived, mark portal task status as "cancelled"
+  - **Project archive:** If Linear project archived, auto-archive portal project (hide from clients)
+- **Pagination handling:**
+  - **Sync ALL issues regardless of project size**
+  - Use Linear's pagination (cursor-based)
+  - Make multiple API calls if needed (50-100 issues per call)
+  - Handle rate limits (wait and retry if rate limited)
+- **Sync logging:**
+  - Create linear_sync_log entry for each sync operation
+  - Include: sync_type (full, incremental, webhook), status (success, failed), records_synced, error_message, synced_at
+  - Create activity log entry: "Linear sync completed: X tasks synced"
+
+**Technical requirements:**
+- Use Linear SDK or GraphQL API
+- Query issues for mapped Linear project
+- Handle pagination (fetch all issues, not just first page)
+- Map Linear statuses to portal task statuses
+- Extract assignee display name from Linear user object
+- Parse labels/tags into JSON array
+- Store linear_issue_id with unique constraint
+- Upsert tasks (create if new, update if exists)
+- Handle archived issues (update status to "cancelled")
+- Handle archived projects (update project status to "archived")
+- Create sync log entry per sync operation
+- Implement retry logic for API failures
+
+**Non-functional requirements:**
+- Initial sync completes in <30 seconds for 100 tasks
+- Incremental sync completes in <5 seconds
+- Webhook sync processes in <2 seconds
+- Handle rate limits gracefully (exponential backoff)
+- Sync errors logged and don't block subsequent syncs
+
+**Acceptance criteria:**
+- ✅ Initial sync triggered when Linear project first mapped
+- ✅ Webhook sync processes real-time Linear changes
+- ✅ Manual sync triggered by "Sync Now" button
+- ✅ Scheduled sync runs every 15 minutes as fallback
+- ✅ All Linear issues synced (title, description, status, due date, priority, assignee, labels, URL)
+- ✅ **Comments NOT synced** (Linear comments stay in Linear)
+- ✅ **Subtasks completely ignored** (not fetched or stored)
+- ✅ Labels/tags stored as JSON array with names and colors
+- ✅ Labels without colors use grayish default (#9ca3af)
+- ✅ **ALL issues synced regardless of project size** (pagination handled)
+- ✅ New Linear issues create new portal tasks
+- ✅ Updated Linear issues update portal tasks
+- ✅ Archived Linear issues marked as "cancelled" in portal
+- ✅ Archived Linear projects auto-archive portal projects
+- ✅ Sync log entry created per sync operation
+- ✅ Activity log entry created after sync
+- ✅ Sync errors logged and don't block future syncs
+
+---
+
+#### 5.7.4 Receive Linear webhooks
+
+**Requirement ID:** LNR-104  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- **Webhook endpoint:** portal.storespark.co/api/webhooks/linear (hard-coded for Stage 1)
+- **Supported webhook events:**
+  - Issue created
+  - Issue updated
+  - Issue deleted/archived
+  - Project archived
+- **Webhook processing:**
+  1. Receive webhook POST from Linear
+  2. Verify webhook signature (Linear-Signature header)
+  3. Parse webhook payload (JSON)
+  4. Extract event type and issue/project data
+  5. If issue event: Sync single issue (create, update, or mark cancelled)
+  6. If project archived event: Auto-archive portal project
+  7. Create linear_sync_log entry (sync_type: webhook)
+  8. Return 200 OK response
+- **Signature verification:**
+  - Linear sends signature in Linear-Signature header
+  - Verify using webhook secret (stored in database)
+  - Reject webhook if signature invalid (prevent spoofing)
+- **Error handling:**
+  - If sync fails, log error but return 200 OK (prevent Linear retries)
+  - Create linear_sync_log entry with status "failed" and error message
+  - Admin can view failed syncs in Linear Integration dashboard
+
+**Technical requirements:**
+- Implement POST /api/webhooks/linear endpoint
+- Verify Linear-Signature header using webhook secret
+- Parse JSON payload
+- Extract Linear issue/project data
+- Call sync service to process single issue
+- Handle project archive event (update project.status to "archived")
+- Create sync log entry
+- Return appropriate HTTP status codes (200, 400, 401)
+
+**Non-functional requirements:**
+- Webhook processes in <2 seconds
+- Signature verification prevents unauthorized requests
+- Failed syncs logged but don't block webhook acknowledgment
+
+**Acceptance criteria:**
+- ✅ Webhook endpoint deployed at portal.storespark.co/api/webhooks/linear
+- ✅ Endpoint verifies Linear-Signature header
+- ✅ Invalid signatures rejected with 401 Unauthorized
+- ✅ Webhook processes issue created events (new task created)
+- ✅ Webhook processes issue updated events (task updated)
+- ✅ Webhook processes issue archived events (task marked cancelled)
+- ✅ Webhook processes project archived events (project auto-archived)
+- ✅ Sync log entry created for each webhook
+- ✅ Failed syncs logged with error message
+- ✅ Webhook returns 200 OK after processing
+- ✅ Webhook processes in <2 seconds
+
+---
+
+#### 5.7.5 View Linear sync status
+
+**Requirement ID:** LNR-105  
+**Priority:** P1 (High)
+
+**Functional requirements:**
+- Admin navigates to Linear Integration section
+- Page displays sync status dashboard with sections:
+
+**Current status section:**
+- **Last sync:** Timestamp in agency timezone (e.g., "Jan 10, 2025 at 2:30 PM EST")
+- **Status:** Success/Failed badge
+- **Records synced:** Count of tasks synced in last operation
+- **Next scheduled sync:** Timestamp (15 minutes from last sync)
+- **Manual sync button:** "Sync Now" (triggers immediate sync)
+
+**Mapped projects section:**
+- List of all Linear projects mapped to portal clients
+- Each row shows:
+  - Linear project name
+  - Client name
+  - Portal project name
+  - Last synced (timestamp in agency timezone)
+  - Task count (total tasks synced)
+  - Status (active/archived)
+  - Actions: View Project, Unmap (future), Sync Now
+
+**Sync history section:**
+- Table of recent sync operations (last 50)
+- Each entry shows:
+  - Timestamp (agency timezone)
+  - Sync type (full, incremental, webhook, manual)
+  - Status (success/failed)
+  - Records synced
+  - Error message (if failed)
+- Pagination: 10, 25, 50 per page
+- Filter by status (all, success, failed)
+
+**Technical requirements:**
+- Query linear_sync_log ordered by synced_at desc
+- Display timestamps in agency timezone using Luxon
+- Count tasks per mapped project
+- Show status badges with appropriate colors (green=success, red=failed)
+- Trigger manual sync via API call
+
+**Non-functional requirements:**
+- Dashboard loads in <1 second
+- Sync history paginated for performance
+- Manual sync triggers immediately (<500ms)
+
+**Acceptance criteria:**
+- ✅ Admin can view Linear sync status dashboard
+- ✅ Current status shows last sync time, status, records synced
+- ✅ Next scheduled sync time displayed
+- ✅ Manual "Sync Now" button triggers sync immediately
+- ✅ Mapped projects section lists all Linear mappings
+- ✅ Each mapped project shows client, portal project, last sync, task count
+- ✅ Sync history table shows recent sync operations
+- ✅ Sync history includes timestamp, type, status, records, error message
+- ✅ Failed syncs display error messages
+- ✅ Timestamps displayed in agency timezone
+- ✅ Admin can filter sync history by status
+- ✅ Pagination works for sync history
+
+---
+
+### 5.8 Document management
+
+#### 5.8.1 Upload single document
+
+**Requirement ID:** DOC-101  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to client detail page (or project detail page) and clicks "Upload Document"
+- Modal displays document upload form with fields:
+  - **Document type** (required, dropdown: Invoice, Contract, Proposal, Asset/File, Other)
+  - **Title** (optional, auto-generated from filename if empty)
+  - **Project** (optional, dropdown of client's projects - if empty, client-level document)
+  - **File upload** (required, drag-and-drop or browse)
+- **File validation:**
+  - **Supported types (whitelist):** PDF, DOC, DOCX, XLS, XLSX, JPEG, PNG, ZIP, TXT, CSV, MD
+  - **Max size:** 50 MB per file
+  - **MIME type and extension validation:** Check both for security
+  - **Filename validation:** Prevent path traversal characters
+- **Size limit enforcement:**
+  - If file >50 MB, prevent upload attempt
+  - Show clear error message BEFORE upload: "File exceeds 50 MB limit. Please choose a smaller file."
+  - Do not allow form submission
+- **Duplicate filename detection:**
+  - Check if filename already exists for this client (case-insensitive)
+  - If duplicate found, show dialog:
+    - "A file named '[filename]' already exists"
+    - Options: "Keep both" (add (2) in brackets) or "Replace existing"
+  - On "Keep both": Append (2), (3), etc. to filename before extension
+  - On "Replace existing": Delete old file, upload new one
+- On submit:
+  - Upload file to Vercel Blob (compressed and optimized)
+  - Store file URL, size, MIME type in documents table
+  - If title empty, use filename without extension
+  - Create activity log entry: "Document [title] uploaded to client [name]"
+  - Show success toast: "Document uploaded successfully"
+- Close modal and refresh documents list
+
+**Technical requirements:**
+- Validate file type using MIME type and extension
+- Check file size before upload (client-side and server-side)
+- Query documents table for duplicate filename (case-insensitive)
+- Upload to Vercel Blob using @vercel/blob SDK
+- Store signed URL (1-hour expiry for downloads)
+- Compress images if MIME type is image/* (optimize for web)
+- Create activity log entry
+- Use Prisma transaction for atomicity
+
+**Non-functional requirements:**
+- File validation instant (<100ms)
+- Upload completes in <10 seconds for 50 MB file
+- Progress bar shows upload status
+- Duplicate check completes in <200ms
+
+**Acceptance criteria:**
+- ✅ Admin can access document upload form
+- ✅ Document type dropdown shows 5 options
+- ✅ Title field optional (auto-fills from filename)
+- ✅ Project dropdown shows client's projects (optional)
+- ✅ File upload supports drag-and-drop and browse
+- ✅ Supported file types validated (whitelist)
+- ✅ Files >50 MB rejected with clear error BEFORE upload
+- ✅ Duplicate filename detection (case-insensitive)
+- ✅ Duplicate dialog shows with "Keep both" and "Replace" options
+- ✅ "Keep both" appends (2), (3) to filename
+- ✅ "Replace" deletes old file and uploads new one
+- ✅ File uploaded to Vercel Blob successfully
+- ✅ Document record created with file URL, size, MIME type
+- ✅ Activity log entry created
+- ✅ Success toast displayed
+- ✅ Documents list refreshed with new document
+
+---
+
+#### 5.8.2 Bulk upload documents (up to 10 files)
+
+**Requirement ID:** DOC-102  
+**Priority:** P0 (Critical)
+
+**Functional requirements:**
+- Admin navigates to client detail page and clicks "Bulk Upload Documents"
+- Modal displays bulk upload form with fields:
+  - **Document type** (required, dropdown - applies to ALL files)
+  - **Project** (optional, dropdown - applies to ALL files)
+  - **File upload** (required, drag-and-drop or browse, multiple selection)
+- **10-file limit enforcement:**
+  - If user selects >10 files, show error immediately:
+    - "You can only upload up to 10 files at once. Please select fewer files."
+  - Reject ALL files (don't accept any)
+  - Do not allow form submission
+- **Mixed document types allowed:**
+  - User can select multiple file types (PDF + JPEG + Word, etc.)
+  - All files assigned same document type from dropdown
+- **File validation per file:**
+  - Same as single upload (50 MB max, whitelist, MIME type check)
+  - Validate each file before upload starts
+- **Duplicate filename handling:**
+  - Check each filename against existing client files (case-insensitive)
+  - If duplicate(s) found, show dialog FOR EACH duplicate:
+    - "A file named '[filename]' already exists"
+    - Options: "Keep both" (add (2)) or "Replace existing"
+  - Handle each duplicate sequentially (dialog per file)
+- **Upload process:**
+  - Show progress bar for each file individually
+  - Upload files sequentially (not parallel - prevent Vercel Blob rate limits)
+  - If some files fail, upload successful ones and show error for failed
+  - Do not abort entire upload if one file fails
+- **Error handling:**
+  - If some files fail validation: Show error listing failed files, don't upload ANY
+  - If some files fail upload: Upload successful ones, show error listing failed files
+- On completion:
+  - Show summary: "X of Y files uploaded successfully"
+  - If failures: List failed filenames with error reasons
+  - Create activity log entry per uploaded file
+  - Close modal and refresh documents list
+
+**Technical requirements:**
+- Validate file count (max 10) client-side and server-side
+- Validate each file individually (type, size, filename)
+- Check duplicates per file (case-insensitive query)
+- Upload sequentially to Vercel Blob (prevent rate limits)
+- Track upload progress per file
+- Create document record per uploaded file
+- Create activity log entry per
